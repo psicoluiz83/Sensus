@@ -2,11 +2,13 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { SCHEMA } from "./client";
 
 /** Cliente com a sessão do usuário (respeita RLS). Use em Server Components e Server Actions. */
 export async function criarClienteServidor() {
   const store = await cookies();
   return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    db: { schema: SCHEMA },
     cookies: {
       getAll: () => store.getAll(),
       setAll: (lista) => {
@@ -26,6 +28,7 @@ export async function criarClienteServidor() {
  */
 export function criarClienteServico() {
   return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    db: { schema: SCHEMA },
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

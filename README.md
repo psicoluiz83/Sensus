@@ -21,11 +21,18 @@ Ver `docs/arquitetura.md` (estrutura de pastas, perfis, decisões de sigilo e mo
 | `npm run test:rls` | testes de RLS e sigilo (exige `DATABASE_URL` de um banco descartável com o schema aplicado) |
 
 ## Banco de dados
-Supabase, projeto próprio (a criar), região São Paulo (`sa-east-1`). Por tratar dados sensíveis de saúde (LGPD, art. 11), o Sensus não deve compartilhar o projeto `xyqhwcanlmfbsifseqni` usado por Hórus, Aptus e Pleitus.
-Ordem de aplicação: `supabase/migrations/*.sql` e depois `supabase/seed.sql`.
+Por enquanto, o Supabase compartilhado da Sagitas (projeto `xyqhwcanlmfbsifseqni`, o mesmo de Hórus, Aptus e Pleitus), com tudo isolado no schema `sensus` (tabelas, funções, tipos) e buckets prefixados (`sensus-evidencias`, `sensus-inventarios`). Nada é criado no `public`.
+Para ativar:
+1. SQL Editor do Supabase: rodar `supabase/migrations/20261130000001_schema_inicial.sql` e depois `supabase/seed.sql`.
+2. Settings > API > Exposed schemas: incluir `sensus`.
+3. Vercel: cadastrar `SUPABASE_SERVICE_ROLE_KEY` (Sensitive, só produção e preview).
+Migração futura para projeto próprio: como o schema é autocontido, basta aplicar os mesmos arquivos no projeto novo, copiar os dados do schema `sensus` e trocar as variáveis na Vercel. Recomendado antes de dados reais em escala, por se tratar de dado sensível de saúde (LGPD, art. 11).
+
+## Instrumento
+`SENSUS-FPT-v1` (Inventário Sensus de Fatores Psicossociais do Trabalho): 73 itens originais em 17 dimensões. São os 13 fatores do Guia MTE (2025), 3 complementares da ISO 45003 (exigências emocionais, jornada e conciliação, insegurança) e 1 indicador de saúde (esgotamento), além de 23 medidas preventivas para o plano de ação. Detalhes e fundamentação em `docs/instrumento.md`.
 
 ## Publicação
-Vercel, projeto `sensus` (a criar), domínio previsto `sensus.sagitas.com.br`.
+Vercel, projeto `sensus` (time luiz-77be), integração Git com este repositório, domínio `sensus.sagitas.com.br`.
 
 ## Variáveis de ambiente
 Ver `.env.example`. `SUPABASE_SERVICE_ROLE_KEY` só no servidor; ela é usada pelo motor de consolidação e nunca vai ao navegador.

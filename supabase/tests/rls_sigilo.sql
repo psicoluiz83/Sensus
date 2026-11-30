@@ -4,6 +4,7 @@
 -- Cada bloco lança exceção se a regra for violada.
 -- =============================================================================
 begin;
+set search_path = sensus, extensions;
 
 -- Identidades fixas para o teste
 \set admin  '''00000000-0000-0000-0000-0000000000a1'''
@@ -26,7 +27,7 @@ insert into ghes (id, tenant_id, nome_setor, total_colaboradores_ativos) values
   ('30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-00000000000a', 'Operação', 10);
 insert into campanhas_avaliacao (id, tenant_id, titulo, instrumento_base, data_inicio, data_fim, status) values
   ('40000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-00000000000a', 'Diagnóstico 2026',
-   'COPSOQ-III-BR', current_date - 1, current_date + 10, 'EM_COLETA');
+   'SENSUS-FPT-v1', current_date - 1, current_date + 10, 'EM_COLETA');
 insert into convites_disparo (tenant_id, campanha_id, ghe_id, email_ou_telefone, status_envio, token_acesso_hash, expira_em)
 select '20000000-0000-0000-0000-00000000000a', '40000000-0000-0000-0000-000000000001',
        '30000000-0000-0000-0000-000000000001', 'pessoa' || i || '@a', 'ENVIADO',
@@ -35,6 +36,7 @@ from generate_series(1, 6) i;
 
 -- 1. Colaborador (anon) responde 6 vezes com tokens distintos
 set local role anon;
+set local search_path = sensus, extensions;
 select count(*) as abre_ok from abrir_questionario('tok1');
 select registrar_respostas('tok' || i, true,
   (select jsonb_agg(jsonb_build_object('pergunta_id', p.id, 'valor', (i + p.ordem) % 5)) from perguntas p))
@@ -58,6 +60,7 @@ reset role;
 
 -- 4. Gestor RH da empresa A
 set local role authenticated;
+set local search_path = sensus, extensions;
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
 do $$ begin
   if (select count(*) from respostas_anonimas) <> 0 then raise exception 'FALHA: RH leu respostas brutas'; end if;
@@ -80,6 +83,7 @@ reset role;
 
 -- 5. Gestor RH da empresa B não enxerga a empresa A
 set local role authenticated;
+set local search_path = sensus, extensions;
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c2';
 do $$ begin
   if (select count(*) from campanhas_avaliacao) <> 0 then raise exception 'FALHA: vazamento entre empresas'; end if;
@@ -89,6 +93,7 @@ reset role;
 
 -- 6. Super Admin também não lê acolhimento nem respostas
 set local role authenticated;
+set local search_path = sensus, extensions;
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000a1';
 do $$ begin
   if (select count(*) from solicitacoes_acolhimento) <> 0 then raise exception 'FALHA: admin leu acolhimento'; end if;
@@ -98,6 +103,7 @@ reset role;
 
 -- 7. Psicólogo da clínica vinculada lê respostas e acolhimento
 set local role authenticated;
+set local search_path = sensus, extensions;
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b1';
 do $$ begin
   if (select count(distinct token_anonimo) from respostas_anonimas) <> 6 then raise exception 'FALHA: psicólogo sem acesso às respostas'; end if;
@@ -129,6 +135,7 @@ end $$;
 
 -- 9. RH não vê o inventário antes da assinatura
 set local role authenticated;
+set local search_path = sensus, extensions;
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
 do $$ begin
   if (select count(*) from inventarios_risco) <> 0 then raise exception 'FALHA: RH viu inventário não assinado'; end if;
@@ -137,6 +144,7 @@ reset role;
 
 -- 10. Psicólogo assina
 set local role authenticated;
+set local search_path = sensus, extensions;
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000b1';
 select assinar_inventario('50000000-0000-0000-0000-000000000001', repeat('a', 64),
   '20000000-0000-0000-0000-00000000000a/40000000-0000-0000-0000-000000000001/v1.pdf');
@@ -144,6 +152,7 @@ reset role;
 
 -- 11. RH agora vê; avaliação fica travada
 set local role authenticated;
+set local search_path = sensus, extensions;
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
 do $$ begin
   if (select count(*) from inventarios_risco where status = 'VALIDADO_E_ASSINADO') <> 1 then

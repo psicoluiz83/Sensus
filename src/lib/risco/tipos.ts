@@ -8,6 +8,8 @@ export type Polaridade = "NEGATIVA" | "POSITIVA";
 export type NivelRisco = "BAIXO" | "MEDIO" | "ALTO" | "CRITICO";
 export type Escopo = "GHE" | "AGRUPADO" | "DEMAIS_SETORES" | "EMPRESA";
 export type Classe = 1 | 2 | 3 | 4 | 5;
+/** FATOR_RISCO entra na matriz e no inventário. INDICADOR_SAUDE (ex.: esgotamento) só informa a análise clínica. */
+export type TipoDimensao = "FATOR_RISCO" | "INDICADOR_SAUDE";
 
 export interface Dimensao {
   id: string;
@@ -19,6 +21,8 @@ export interface Dimensao {
   pesoSeveridade: Classe;
   /** Assédio, violência e afins: qualquer relato relevante gera alerta próprio. */
   critica: boolean;
+  /** Padrão: FATOR_RISCO. */
+  tipo?: TipoDimensao;
 }
 
 export interface Pergunta {
@@ -56,6 +60,8 @@ export interface CriteriosMatriz {
   coberturaMinimaItens: number;
   /** % de respondentes com algum relato (escore >= 1) que dispara alerta em dimensão crítica. */
   alertaDimensaoCriticaPct: number;
+  /** % de respondentes em exposição alta num indicador de saúde que dispara alerta. */
+  alertaIndicadorSaudePct: number;
   /** Desvio-padrão acima do qual o grupo é sinalizado como polarizado. */
   limiarDispersao: number;
   /** Adesão (%) abaixo da qual o resultado é sinalizado como pouco representativo. */
@@ -90,11 +96,13 @@ export type Alerta =
   | "DIMENSAO_CRITICA_COM_RELATOS"
   | "GRUPO_POLARIZADO"
   | "BAIXA_ADESAO"
-  | "RESULTADO_AGRUPADO";
+  | "RESULTADO_AGRUPADO"
+  | "INDICADOR_SAUDE_ELEVADO";
 
 export interface ResultadoDimensao {
   grupo: GrupoAnonimo;
   dimensaoId: string;
+  tipo: TipoDimensao;
   nRespondentes: number;
   /** Média de exposição 0-4, duas casas. */
   mediaScore: number;
@@ -125,5 +133,7 @@ export interface EntradaMotor {
 export interface SaidaMotor {
   agrupamento: ResultadoAgrupamento;
   resultados: ResultadoDimensao[];
+  /** Linhas (grupo x dimensão) omitidas por supressão complementar na própria dimensão. */
+  suprimidosPorDimensao: { chaveGrupo: string; dimensaoId: string; motivo: "MENOS_DE_K" | "SUPRESSAO_COMPLEMENTAR" }[];
   criterios: CriteriosMatriz;
 }

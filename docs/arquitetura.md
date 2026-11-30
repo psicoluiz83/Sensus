@@ -103,7 +103,7 @@ Todos os cortes estão em `parametros_globais.matriz_risco` e em `CRITERIOS_PADR
 
 ## 5. Pendências conhecidas
 
-- Os itens do `seed.sql` são ilustrativos. É preciso carregar a versão brasileira validada do instrumento e conferir a licença de uso.
+- O instrumento SENSUS-FPT-v1 tem validade de conteúdo fundamentada no Guia MTE, mas ainda não tem estudo psicométrico próprio (ver `docs/instrumento.md`).
 - A assinatura atual registra CRP, nome, data e SHA-256 do PDF. Assinatura ICP-Brasil (padrão PAdES) fica para a fase do gerador de PDF.
-- O formulário do colaborador deve exigir todos os itens de cada dimensão. O motor aplica k também por dimensão, mas respostas parciais em grupos pequenos ainda merecem revisão antes de liberar respostas opcionais.
+- Respostas parciais e dimensões condicionais: resolvido. O motor aplica k e supressão complementar também dentro de cada dimensão.
 - Conferir no texto vigente da NR-1 e nos guias do MTE os prazos de revisão e o que é aceito como evidência.

@@ -17,6 +17,7 @@ export const CRITERIOS_PADRAO: CriteriosMatriz = {
   limitesNivel: { BAIXO: 4, MEDIO: 9, ALTO: 14 },
   coberturaMinimaItens: 0.5,
   alertaDimensaoCriticaPct: 5,
+  alertaIndicadorSaudePct: 25,
   limiarDispersao: 1.2,
   adesaoMinimaPct: 50,
   kMinimo: 5,

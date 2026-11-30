@@ -200,3 +200,42 @@ describe("aplicarAjusteClinico", () => {
     expect(r.severidadeCalculada).toBe(3);
   });
 });
+
+describe("supressão por dimensão e indicadores", () => {
+  const ghes: Ghe[] = [
+    { id: "A", nome: "Setor A", paiId: null },
+    { id: "B", nome: "Setor B", paiId: null },
+  ];
+  const dimsExt: Dimensao[] = [
+    ...dims,
+    { id: "ISO", codigo: "ISO", nome: "Remoto/isolado", polaridade: "NEGATIVA", pesoSeveridade: 3, critica: false },
+    { id: "ESG", codigo: "ESG", nome: "Esgotamento", polaridade: "NEGATIVA", pesoSeveridade: 4, critica: false, tipo: "INDICADOR_SAUDE" },
+  ];
+  const pergsExt: Pergunta[] = [...pergs, { id: "iso1", dimensaoId: "ISO", invertida: false }, { id: "esg1", dimensaoId: "ESG", invertida: false }];
+
+  it("impede descobrir um grupo pequeno de uma dimensão condicional por subtração do geral", () => {
+    // ISO: A tem 6 respondentes, B tem 2. Publicar A e o geral revelaria B.
+    const respostas = [
+      ...gerar("A", 6, { eq1: 2, eq2: 2, iso1: 1 }),
+      ...gerar("B", 4, { eq1: 2, eq2: 2 }, "b1"),
+      ...gerar("B", 2, { eq1: 2, eq2: 2, iso1: 4 }, "b2"),
+    ];
+    const s = calcularMatrizRisco({ dimensoes: dimsExt, perguntas: pergsExt, respostas, ghes });
+    const iso = s.resultados.filter((r) => r.dimensaoId === "ISO");
+    const publicados = iso.filter((r) => r.grupo.escopo !== "EMPRESA").reduce((t, r) => t + r.nRespondentes, 0);
+    const geral = iso.find((r) => r.grupo.escopo === "EMPRESA");
+    const resto = (geral?.nRespondentes ?? 0) - publicados;
+    expect(resto === 0 || resto >= 5 || !geral).toBe(true);
+    expect(s.suprimidosPorDimensao.some((x) => x.dimensaoId === "ISO")).toBe(true);
+  });
+
+  it("separa indicador de saúde da matriz e alerta prevalência elevada", () => {
+    const respostas = gerar("A", 6, { eq1: 1, eq2: 3, esg1: 4 });
+    const s = calcularMatrizRisco({ dimensoes: dimsExt, perguntas: pergsExt, respostas, ghes });
+    const esg = s.resultados.find((r) => r.dimensaoId === "ESG" && r.grupo.chave === "A")!;
+    expect(esg.tipo).toBe("INDICADOR_SAUDE");
+    expect(esg.alertas).toContain("INDICADOR_SAUDE_ELEVADO");
+    const fatores = s.resultados.filter((r) => r.tipo === "FATOR_RISCO").length;
+    expect(matriz5x5(s.resultados).flat().reduce((a, b) => a + b, 0)).toBe(fatores);
+  });
+});

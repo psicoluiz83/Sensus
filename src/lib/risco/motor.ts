@@ -119,10 +119,13 @@ export function classificarDimensao(
   const adesaoPct = totalColaboradores && totalColaboradores > 0 ? arred((100 * n) / totalColaboradores, 1) : null;
   if (adesaoPct !== null && adesaoPct < c.adesaoMinimaPct) alertas.push("BAIXA_ADESAO");
   if (grupo.escopo === "AGRUPADO" || grupo.escopo === "DEMAIS_SETORES") alertas.push("RESULTADO_AGRUPADO");
+  const tipo = dimensao.tipo ?? "FATOR_RISCO";
+  if (tipo === "INDICADOR_SAUDE" && prevalenciaAlta >= c.alertaIndicadorSaudePct) alertas.push("INDICADOR_SAUDE_ELEVADO");
 
   return {
     grupo,
     dimensaoId: dimensao.id,
+    tipo,
     nRespondentes: n,
     mediaScore: arred(media),
     prevalenciaAlta: arred(prevalenciaAlta),
@@ -156,21 +159,54 @@ export function calcularMatrizRisco(entrada: EntradaMotor): SaidaMotor {
   const gruposAlvo = [...agrupamento.grupos, ...(agrupamento.geral ? [agrupamento.geral] : [])];
   const gheTotal = new Map(entrada.ghes.map((g) => [g.id, g.totalColaboradoresAtivos ?? 0]));
 
-  const resultados: ResultadoDimensao[] = [];
-  for (const grupo of gruposAlvo) {
-    const membros = new Set(grupo.ghesIncluidos);
-    const doGrupo = [...respondentes.values()].filter((r) => membros.has(r.gheId));
-    const totalColab = grupo.ghesIncluidos.reduce((s, id) => s + (gheTotal.get(id) ?? 0), 0);
+  const membrosPorGrupo = gruposAlvo.map((g) => {
+    const membros = new Set(g.ghesIncluidos);
+    return { grupo: g, respondentes: [...respondentes.values()].filter((r) => membros.has(r.gheId)) };
+  });
 
-    for (const d of entrada.dimensoes) {
-      const valores = doGrupo.map((r) => r.escores.get(d.id)).filter((v): v is number => v !== undefined);
-      // k também por dimensão: respondentes que pularam a dimensão não contam.
-      if (valores.length < c.kMinimo) continue;
-      resultados.push(classificarDimensao(valores, d, grupo, c, totalColab || undefined));
+  const resultados: ResultadoDimensao[] = [];
+  const suprimidosPorDimensao: SaidaMotor["suprimidosPorDimensao"] = [];
+
+  for (const d of entrada.dimensoes) {
+    // Valores por grupo da partição (sem o geral)
+    const linhas = membrosPorGrupo
+      .filter((m) => m.grupo.escopo !== "EMPRESA")
+      .map((m) => ({ ...m, valores: m.respondentes.map((r) => r.escores.get(d.id)).filter((v): v is number => v !== undefined) }));
+    const totalDim = linhas.reduce((s, l) => s + l.valores.length, 0);
+
+    // Grupos com menos de k nesta dimensão (ex.: dimensão condicional ou itens pulados)
+    const publicaveis = linhas.filter((l) => {
+      if (l.valores.length >= c.kMinimo) return true;
+      if (l.valores.length > 0) suprimidosPorDimensao.push({ chaveGrupo: l.grupo.chave, dimensaoId: d.id, motivo: "MENOS_DE_K" });
+      return false;
+    });
+
+    // Supressão complementar na dimensão: o que fica de fora (total - publicados) precisa ser 0 ou >= k,
+    // senão seria descoberto por subtração a partir do geral.
+    const geralPublicavel = agrupamento.geral !== null && totalDim >= c.kMinimo;
+    if (geralPublicavel) {
+      publicaveis.sort((a, b) => a.valores.length - b.valores.length);
+      let resto = totalDim - publicaveis.reduce((s, l) => s + l.valores.length, 0);
+      while (resto > 0 && resto < c.kMinimo && publicaveis.length > 0) {
+        const menor = publicaveis.shift()!;
+        resto += menor.valores.length;
+        suprimidosPorDimensao.push({ chaveGrupo: menor.grupo.chave, dimensaoId: d.id, motivo: "SUPRESSAO_COMPLEMENTAR" });
+      }
+    }
+
+    for (const l of publicaveis) {
+      const totalColab = l.grupo.ghesIncluidos.reduce((s, id) => s + (gheTotal.get(id) ?? 0), 0);
+      resultados.push(classificarDimensao(l.valores, d, l.grupo, c, totalColab || undefined));
+    }
+    if (geralPublicavel) {
+      const geral = membrosPorGrupo.find((m) => m.grupo.escopo === "EMPRESA")!;
+      const valores = geral.respondentes.map((r) => r.escores.get(d.id)).filter((v): v is number => v !== undefined);
+      const totalColab = entrada.ghes.reduce((s, g) => s + (g.totalColaboradoresAtivos ?? 0), 0);
+      resultados.push(classificarDimensao(valores, d, geral.grupo, c, totalColab || undefined));
     }
   }
 
-  return { agrupamento, resultados, criterios: c };
+  return { agrupamento, resultados, suprimidosPorDimensao, criterios: c };
 }
 
 /**
@@ -193,9 +229,9 @@ export function aplicarAjusteClinico(
   return { ...r, probabilidade, severidade, scoreRisco, nivelRisco: nivelPorScore(scoreRisco, c) };
 }
 
-/** Contagem por célula da matriz 5x5 (para o mapa de calor do dashboard). */
+/** Contagem por célula da matriz 5x5 (mapa de calor do dashboard). Só fatores de risco entram. */
 export function matriz5x5(resultados: ResultadoDimensao[]): number[][] {
   const m = Array.from({ length: 5 }, () => Array<number>(5).fill(0));
-  for (const r of resultados) m[r.probabilidade - 1][r.severidade - 1] += 1;
+  for (const r of resultados) if (r.tipo === "FATOR_RISCO") m[r.probabilidade - 1][r.severidade - 1] += 1;
   return m; // m[probabilidade-1][severidade-1]
 }

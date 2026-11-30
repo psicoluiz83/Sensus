@@ -14,7 +14,13 @@
 --      clínica parceira vinculada à empresa.
 --   6. O inventário só pode ser baixado pelo RH após VALIDADO_E_ASSINADO; após a
 --      assinatura, avaliações e inventário ficam travados (versão imutável).
+--   7. Tudo fica no schema "sensus", para conviver com outros sistemas no mesmo
+--      projeto Supabase (nomes como users e planos não colidem com o public).
+--      No painel do Supabase: Settings > API > Exposed schemas, incluir "sensus".
 -- =============================================================================
+
+create schema if not exists sensus;
+set search_path = sensus, extensions;
 
 create schema if not exists extensions;
 create extension if not exists pgcrypto with schema extensions;
@@ -28,6 +34,10 @@ create type status_campanha    as enum ('RASCUNHO', 'EM_COLETA', 'COLETA_ENCERRA
 create type status_inventario  as enum ('EM_ANALISE_CLINICA', 'VALIDADO_E_ASSINADO', 'REVOGADO');
 create type status_envio       as enum ('PENDENTE', 'ENVIADO', 'FALHOU', 'EXPIRADO');
 create type nivel_risco        as enum ('BAIXO', 'MEDIO', 'ALTO', 'CRITICO');
+create type tipo_dimensao      as enum ('FATOR_RISCO', 'INDICADOR_SAUDE');
+create type hierarquia_medida  as enum ('ELIMINACAO', 'ORGANIZACIONAL', 'ADMINISTRATIVA', 'INDIVIDUAL');
+create type tipo_participacao  as enum ('CONSULTA_PREVIA', 'COMUNICACAO_RESULTADOS', 'REUNIAO_CIPA',
+                                        'GRUPO_FOCAL', 'ENTREVISTA_COLETIVA', 'TREINAMENTO', 'OUTRO');
 create type escopo_resultado   as enum ('GHE', 'AGRUPADO', 'DEMAIS_SETORES', 'EMPRESA');
 -- GHE: setor isolado (n >= k) | AGRUPADO: setor + subsetores pequenos | DEMAIS_SETORES: resíduo
 -- agrupado no nível da empresa | EMPRESA: total geral
@@ -118,7 +128,9 @@ create table ghes (
   tenant_id                   uuid not null references tenants(id) on delete cascade,
   ghe_pai_id                  uuid references ghes(id) on delete set null,
   nome_setor                  text not null,
-  descricao_atividades        text,
+  descricao_atividades        text,          -- NR-1 1.5.7.3.2 b
+  descricao_processos_ambientes text,        -- NR-1 1.5.7.3.2 a
+  medidas_prevencao_existentes  text,        -- medidas já implementadas
   total_colaboradores_ativos  integer not null default 0 check (total_colaboradores_ativos >= 0),
   ativo                       boolean not null default true,
   created_at                  timestamptz not null default now(),
@@ -132,15 +144,33 @@ comment on column ghes.ghe_pai_id is 'Departamento superior. Usado para agrupar 
 -- -----------------------------------------------------------------------------
 -- 5. Instrumentos: dimensões e perguntas (parametrizados pelo Super Admin)
 -- -----------------------------------------------------------------------------
+create table instrumentos (
+  codigo              text primary key,           -- ex.: 'SENSUS-FPT-v1'
+  nome                text not null,
+  versao              text not null,
+  descricao           text,
+  periodo_referencia  text not null,              -- ex.: 'últimos 6 meses'
+  instrucoes          text,
+  fontes              text[] not null default '{}',
+  ativo               boolean not null default true
+);
+
 create table questionarios_dimensoes (
   id               uuid primary key default gen_random_uuid(),
-  instrumento      text not null,                 -- ex.: 'COPSOQ-III-BR-CURTO'
+  instrumento      text not null references instrumentos(codigo),
   codigo           text not null,                 -- ex.: 'EQ', 'ASS'
   nome_dimensao    text not null,
   descricao        text,
   polaridade       polaridade_dim not null default 'NEGATIVA',
   peso_severidade  smallint not null check (peso_severidade between 1 and 5),
   dimensao_critica boolean not null default false, -- ex.: assédio e violência geram alerta próprio
+  tipo             tipo_dimensao not null default 'FATOR_RISCO',
+  fator_guia_mte   text,           -- fator correspondente do Guia MTE (2025), quando houver
+  consequencias    text[] not null default '{}', -- agravos possíveis (ex.: transtorno mental, DORT)
+  fundamentacao    text,           -- justificativa da severidade-base e referências
+  rotulos_escala   text[] not null default array['Nunca','Raramente','Às vezes','Frequentemente','Sempre'],
+  periodo_referencia text,         -- sobrescreve o do instrumento (ex.: assédio: 12 meses)
+  pergunta_filtro  text,           -- dimensão condicional (ex.: só para quem trabalha remoto/isolado)
   ordem            smallint not null default 0,
   ativo            boolean not null default true,
   unique (instrumento, codigo)
@@ -153,10 +183,25 @@ create table perguntas (
   ordem           smallint not null default 0,
   texto_pergunta  text not null,
   escala_likert   smallint not null default 4 check (escala_likert = 4), -- 0 a 4
+  codigo          text,
   invertida       boolean not null default false,
   ativa           boolean not null default true
 );
 create index perguntas_dimensao_idx on perguntas(dimensao_id);
+
+-- Biblioteca de medidas de prevenção por dimensão (base para o 5W2H).
+-- Segue a hierarquia da NR-1 (1.5.5.1.2): eliminação, medidas coletivas/organizacionais,
+-- administrativas e, por último, individuais.
+create table biblioteca_medidas (
+  id              uuid primary key default gen_random_uuid(),
+  dimensao_id     uuid not null references questionarios_dimensoes(id) on delete cascade,
+  hierarquia      hierarquia_medida not null,
+  titulo          text not null,
+  descricao       text not null,
+  indicador_eficacia text,        -- como aferir (NR-1 1.5.5.3)
+  ordem           smallint not null default 0
+);
+create index medidas_dimensao_idx on biblioteca_medidas(dimensao_id);
 
 -- -----------------------------------------------------------------------------
 -- 6. Campanhas e convites
@@ -165,7 +210,7 @@ create table campanhas_avaliacao (
   id               uuid primary key default gen_random_uuid(),
   tenant_id        uuid not null references tenants(id) on delete cascade,
   titulo           text not null,
-  instrumento_base text not null,
+  instrumento_base text not null references instrumentos(codigo),
   data_inicio      date not null,
   data_fim         date not null,
   status           status_campanha not null default 'RASCUNHO',
@@ -279,11 +324,15 @@ create table inventarios_risco (
   versao               integer not null default 1,
   status               status_inventario not null default 'EM_ANALISE_CLINICA',
   parecer_geral        text,
+  metodologia          text,          -- métodos usados (questionário, grupos, entrevistas, observação, AEP)
+  criterios_avaliacao  text,          -- NR-1 1.5.7.3.2: critérios de avaliação e tomada de decisão
+  revisar_ate          date,          -- revisão no máximo a cada 2 anos (NR-1 1.5.4.4.6)
+  guardar_ate          date,          -- guarda mínima de 20 anos
   psicologo_id         uuid references users(id),
   crp_assinatura       text,
   nome_assinante       text,
   hash_documento       text,          -- SHA-256 do PDF assinado
-  storage_path_pdf     text,          -- inventarios/{tenant_id}/{campanha_id}/v{versao}.pdf
+  storage_path_pdf     text,          -- sensus-inventarios/{tenant_id}/{campanha_id}/v{versao}.pdf
   assinado_em          timestamptz,
   revogado_em          timestamptz,
   motivo_revogacao     text,
@@ -307,8 +356,12 @@ create table planos_acao (
   quando_prazo            date not null,   -- When
   como_executar           text not null,   -- How
   quanto_custa            numeric(12,2),   -- How much
+  medida_id               uuid references biblioteca_medidas(id),
+  hierarquia              hierarquia_medida,
+  indicador_eficacia      text,            -- forma de aferição (NR-1 1.5.5.3)
+  resultado_afericao      text,
   status                  status_plano_acao not null default 'PENDENTE',
-  url_evidencia_storage   text,            -- evidencias/{tenant_id}/{plano_id}/arquivo
+  url_evidencia_storage   text,            -- sensus-evidencias/{tenant_id}/{plano_id}/arquivo
   concluido_em            date,
   created_by              uuid references users(id),
   created_at              timestamptz not null default now(),
@@ -334,6 +387,22 @@ create table solicitacoes_acolhimento (
 );
 create index acolhimento_tenant_idx on solicitacoes_acolhimento(tenant_id, status_atendimento);
 
+-- Participação e comunicação aos trabalhadores (NR-1 1.5.3.3 e 1.5.7.2)
+create table registros_participacao (
+  id                 uuid primary key default gen_random_uuid(),
+  tenant_id          uuid not null references tenants(id) on delete cascade,
+  campanha_id        uuid references campanhas_avaliacao(id) on delete set null,
+  ghe_id             uuid references ghes(id) on delete set null,
+  tipo               tipo_participacao not null,
+  data_registro      date not null,
+  descricao          text not null,
+  qtd_participantes  integer check (qtd_participantes is null or qtd_participantes >= 0),
+  url_evidencia_storage text,
+  created_by         uuid references users(id),
+  created_at         timestamptz not null default now()
+);
+create index participacao_tenant_idx on registros_participacao(tenant_id, data_registro desc);
+
 -- -----------------------------------------------------------------------------
 -- 11. Trilha de auditoria (append-only)
 -- -----------------------------------------------------------------------------
@@ -354,47 +423,47 @@ create index auditoria_tenant_idx on auditoria(tenant_id, criado_em desc);
 -- 12. Funções de apoio às políticas (SECURITY DEFINER, search_path fixo)
 -- =============================================================================
 create or replace function app_role() returns papel_usuario
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = sensus, extensions as $$
   select role from users where id = auth.uid() and ativo
 $$;
 
 create or replace function app_tenant_id() returns uuid
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = sensus, extensions as $$
   select tenant_id from users where id = auth.uid() and ativo
 $$;
 
 create or replace function app_clinica_id() returns uuid
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = sensus, extensions as $$
   select clinica_id from users where id = auth.uid() and ativo
 $$;
 
 create or replace function is_super_admin() returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = sensus, extensions as $$
   select coalesce((select role = 'SUPER_ADMIN' from users where id = auth.uid() and ativo), false)
 $$;
 
 -- Gestor RH ativo da empresa informada
 create or replace function is_gestor_do_tenant(p_tenant uuid) returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = sensus, extensions as $$
   select exists (select 1 from users
                  where id = auth.uid() and ativo and role = 'GESTOR_RH' and tenant_id = p_tenant)
 $$;
 
 -- Psicólogo ativo da clínica parceira vinculada à empresa informada
 create or replace function is_psicologo_do_tenant(p_tenant uuid) returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = sensus, extensions as $$
   select exists (select 1 from users u join tenants t on t.clinica_parceira_id = u.clinica_id
                  where u.id = auth.uid() and u.ativo and u.role = 'PSICOLOGO' and t.id = p_tenant)
 $$;
 
 -- Qualquer usuário autenticado com acesso legítimo aos dados da empresa
 create or replace function tem_acesso_tenant(p_tenant uuid) returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = sensus, extensions as $$
   select is_super_admin() or is_gestor_do_tenant(p_tenant) or is_psicologo_do_tenant(p_tenant)
 $$;
 
 create or replace function campanha_travada(p_campanha uuid) returns boolean
-language sql stable security definer set search_path = public as $$
+language sql stable security definer set search_path = sensus, extensions as $$
   select exists (select 1 from inventarios_risco
                  where campanha_id = p_campanha and status = 'VALIDADO_E_ASSINADO')
 $$;
@@ -405,7 +474,7 @@ $$;
 
 -- 13.1 Impede escalada de privilégio: só Super Admin muda papel e vínculos
 create or replace function trg_users_protege_papel() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = sensus, extensions as $$
 begin
   if (new.role, new.tenant_id, new.clinica_id, new.email, new.ativo, new.crp_registro)
      is distinct from (old.role, old.tenant_id, old.clinica_id, old.email, old.ativo, old.crp_registro)
@@ -419,7 +488,7 @@ create trigger users_protege_papel before update on users
 
 -- 13.2 GHE pai deve ser da mesma empresa e sem ciclo
 create or replace function trg_ghes_valida_pai() returns trigger
-language plpgsql set search_path = public as $$
+language plpgsql set search_path = sensus, extensions as $$
 declare v_tenant uuid; v_ciclo boolean;
 begin
   if new.ghe_pai_id is null then return new; end if;
@@ -441,7 +510,7 @@ create trigger ghes_valida_pai before insert or update of ghe_pai_id on ghes
 -- 13.3 k-anonimato garantido no banco (defesa em profundidade): nenhum resultado
 --      consolidado é gravado com menos de k respondentes.
 create or replace function trg_avaliacao_valida_k() returns trigger
-language plpgsql set search_path = public as $$
+language plpgsql set search_path = sensus, extensions as $$
 declare v_k smallint;
 begin
   select k_minimo into v_k from tenants where id = new.tenant_id;
@@ -459,7 +528,7 @@ create trigger avaliacao_valida_k before insert or update on avaliacoes_risco_co
 
 -- 13.4 Após a assinatura, avaliações da campanha ficam imutáveis
 create or replace function trg_avaliacao_trava() returns trigger
-language plpgsql set search_path = public as $$
+language plpgsql set search_path = sensus, extensions as $$
 begin
   if campanha_travada(coalesce(new.campanha_id, old.campanha_id)) then
     raise exception 'Inventário assinado: avaliações desta campanha não podem ser alteradas. Revogue e gere nova versão.';
@@ -471,7 +540,7 @@ create trigger avaliacao_trava before update or delete on avaliacoes_risco_conso
 
 -- 13.5 Inventário assinado só pode ser revogado (pelo Super Admin ou pelo próprio signatário)
 create or replace function trg_inventario_trava() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = sensus, extensions as $$
 begin
   if old.status = 'VALIDADO_E_ASSINADO' then
     if new.status <> 'REVOGADO'
@@ -501,7 +570,7 @@ create trigger acolhimento_updated before update on solicitacoes_acolhimento
 
 -- 13.7 Auditoria genérica (não registra respostas nem acolhimento, por sigilo)
 create or replace function trg_auditoria() returns trigger
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = sensus, extensions as $$
 declare v_tenant uuid; v_id text;
 begin
   v_tenant := coalesce((to_jsonb(new)->>'tenant_id')::uuid, (to_jsonb(old)->>'tenant_id')::uuid);
@@ -531,7 +600,7 @@ create trigger aud_users after insert or update or delete on users
 create or replace function abrir_questionario(p_token text)
 returns table (campanha_id uuid, titulo text, instrumento text, versao_termo text,
                empresa text, setor text, codigo_acolhimento text)
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql stable security definer set search_path = sensus, extensions as $$
 declare v_hash bytea := extensions.digest(p_token, 'sha256');
 begin
   return query
@@ -553,7 +622,7 @@ end $$;
 --      p_respostas: [{"pergunta_id": "...", "valor": 0..4}, ...]
 create or replace function registrar_respostas(p_token text, p_consentimento boolean, p_respostas jsonb)
 returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = sensus, extensions as $$
 declare
   v_hash     bytea := extensions.digest(p_token, 'sha256');
   v_convite  convites_disparo%rowtype;
@@ -605,7 +674,7 @@ end $$;
 -- 14.3 Pedido de acolhimento (anon). Usa o código da empresa, nunca o token da pesquisa.
 create or replace function solicitar_acolhimento(p_codigo text, p_nome text, p_contato text, p_motivo text)
 returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = sensus, extensions as $$
 declare v_tenant uuid;
 begin
   select id into v_tenant from tenants where codigo_acolhimento = p_codigo and plano_ativo;
@@ -621,7 +690,7 @@ end $$;
 create or replace function adesao_campanha(p_campanha uuid)
 returns table (ghe_id uuid, nome_setor text, colaboradores_ativos integer,
                convites_enviados bigint, respondentes bigint, adesao_pct numeric)
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql stable security definer set search_path = sensus, extensions as $$
 declare v_tenant uuid;
 begin
   select tenant_id into v_tenant from campanhas_avaliacao where id = p_campanha;
@@ -644,7 +713,7 @@ end $$;
 -- 14.5 Assinatura do inventário pelo psicólogo (workflow clínico)
 create or replace function assinar_inventario(p_inventario uuid, p_hash_documento text, p_storage_path text)
 returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = sensus, extensions as $$
 declare v_inv inventarios_risco%rowtype; v_user users%rowtype;
 begin
   select * into v_user from users where id = auth.uid() and ativo;
@@ -670,7 +739,9 @@ begin
   update inventarios_risco set
     status = 'VALIDADO_E_ASSINADO', psicologo_id = v_user.id, crp_assinatura = v_user.crp_registro,
     nome_assinante = v_user.nome, hash_documento = p_hash_documento,
-    storage_path_pdf = p_storage_path, assinado_em = now()
+    storage_path_pdf = p_storage_path, assinado_em = now(),
+    revisar_ate = coalesce(revisar_ate, (current_date + interval '2 years')::date),
+    guardar_ate = (current_date + interval '20 years')::date
   where id = p_inventario;
 
   update campanhas_avaliacao set status = 'VALIDADO_E_ASSINADO' where id = v_inv.campanha_id;
@@ -697,6 +768,9 @@ alter table inventarios_risco             enable row level security;
 alter table planos_acao                   enable row level security;
 alter table solicitacoes_acolhimento      enable row level security;
 alter table auditoria                     enable row level security;
+alter table instrumentos                  enable row level security;
+alter table biblioteca_medidas            enable row level security;
+alter table registros_participacao        enable row level security;
 
 -- Planos, parâmetros e instrumentos: leitura autenticada, escrita só Super Admin
 create policy planos_leitura   on planos for select to authenticated using (true);
@@ -713,6 +787,18 @@ create policy dimensoes_admin   on questionarios_dimensoes for all to authentica
 create policy perguntas_leitura on perguntas for select to anon, authenticated using (ativa);
 create policy perguntas_admin   on perguntas for all to authenticated
   using ((select is_super_admin())) with check ((select is_super_admin()));
+
+create policy instrumentos_leitura on instrumentos for select to anon, authenticated using (ativo);
+create policy instrumentos_admin   on instrumentos for all to authenticated
+  using ((select is_super_admin())) with check ((select is_super_admin()));
+create policy medidas_leitura on biblioteca_medidas for select to authenticated using (true);
+create policy medidas_admin   on biblioteca_medidas for all to authenticated
+  using ((select is_super_admin())) with check ((select is_super_admin()));
+
+create policy participacao_leitura on registros_participacao for select to authenticated
+  using ((select tem_acesso_tenant(tenant_id)));
+create policy participacao_gestor on registros_participacao for all to authenticated
+  using ((select is_gestor_do_tenant(tenant_id))) with check ((select is_gestor_do_tenant(tenant_id)));
 
 -- Clínicas: Super Admin gerencia; psicólogo vê a sua; gestor vê a clínica da empresa
 create policy clinicas_leitura on clinicas_parceiras for select to authenticated using (
@@ -819,8 +905,14 @@ create policy auditoria_leitura on auditoria for select to authenticated
 -- =============================================================================
 -- 16. Privilégios (camada adicional às políticas)
 -- =============================================================================
-revoke all on all tables in schema public from anon;
-revoke all on all functions in schema public from anon, public;
+-- Schema próprio não herda os grants padrão do Supabase: concedemos explicitamente.
+grant usage on schema sensus to anon, authenticated, service_role;
+grant select, insert, update, delete on all tables in schema sensus to authenticated;
+grant all on all tables in schema sensus to service_role;
+grant usage, select on all sequences in schema sensus to authenticated, service_role;
+grant execute on all functions in schema sensus to service_role;
+revoke all on all tables in schema sensus from anon;
+revoke all on all functions in schema sensus from anon, public;
 
 -- convites: o RH não lê hash nem data de uso
 revoke select on convites_disparo from authenticated;
@@ -835,7 +927,7 @@ revoke insert, update, delete on respostas_anonimas, consentimentos_anonimos fro
 revoke insert, update, delete on auditoria from authenticated;
 
 -- leitura pública apenas do catálogo de perguntas (questionário do colaborador)
-grant select on questionarios_dimensoes, perguntas to anon;
+grant select on instrumentos, questionarios_dimensoes, perguntas to anon;
 
 -- RPCs
 grant execute on function abrir_questionario(text)                              to anon, authenticated;
@@ -849,39 +941,39 @@ grant execute on function app_role(), app_tenant_id(), app_clinica_id(), is_supe
 
 -- =============================================================================
 -- 17. Storage: evidências do plano de ação e PDFs do inventário
---     Convenção de caminho: {tenant_id}/{...}
+--     Buckets sensus-evidencias e sensus-inventarios. Caminho: {tenant_id}/{...}
 -- =============================================================================
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values
-  ('evidencias',  'evidencias',  false, 20971520,
+  ('sensus-evidencias',  'sensus-evidencias',  false, 20971520,
      array['application/pdf','image/png','image/jpeg','image/webp',
            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet']),
-  ('inventarios', 'inventarios', false, 20971520, array['application/pdf'])
+  ('sensus-inventarios', 'sensus-inventarios', false, 20971520, array['application/pdf'])
 on conflict (id) do nothing;
 
-create policy evidencias_leitura on storage.objects for select to authenticated using (
-  bucket_id = 'evidencias' and (select tem_acesso_tenant(((storage.foldername(name))[1])::uuid))
+create policy sensus_evidencias_leitura on storage.objects for select to authenticated using (
+  bucket_id = 'sensus-evidencias' and (select sensus.tem_acesso_tenant(((storage.foldername(name))[1])::uuid))
 );
-create policy evidencias_gestor_ins on storage.objects for insert to authenticated with check (
-  bucket_id = 'evidencias' and (select is_gestor_do_tenant(((storage.foldername(name))[1])::uuid))
+create policy sensus_evidencias_gestor_ins on storage.objects for insert to authenticated with check (
+  bucket_id = 'sensus-evidencias' and (select sensus.is_gestor_do_tenant(((storage.foldername(name))[1])::uuid))
 );
-create policy evidencias_gestor_del on storage.objects for delete to authenticated using (
-  bucket_id = 'evidencias' and (select is_gestor_do_tenant(((storage.foldername(name))[1])::uuid))
+create policy sensus_evidencias_gestor_del on storage.objects for delete to authenticated using (
+  bucket_id = 'sensus-evidencias' and (select sensus.is_gestor_do_tenant(((storage.foldername(name))[1])::uuid))
 );
 
 -- PDF do inventário: psicólogo envia; RH baixa somente o arquivo de um inventário assinado
-create policy inventarios_psicologo_ins on storage.objects for insert to authenticated with check (
-  bucket_id = 'inventarios' and (select is_psicologo_do_tenant(((storage.foldername(name))[1])::uuid))
+create policy sensus_inventarios_psicologo_ins on storage.objects for insert to authenticated with check (
+  bucket_id = 'sensus-inventarios' and (select sensus.is_psicologo_do_tenant(((storage.foldername(name))[1])::uuid))
 );
-create policy inventarios_leitura on storage.objects for select to authenticated using (
-  bucket_id = 'inventarios' and (
-    (select is_psicologo_do_tenant(((storage.foldername(name))[1])::uuid))
+create policy sensus_inventarios_leitura on storage.objects for select to authenticated using (
+  bucket_id = 'sensus-inventarios' and (
+    (select sensus.is_psicologo_do_tenant(((storage.foldername(name))[1])::uuid))
     or exists (
-      select 1 from public.inventarios_risco i
+      select 1 from sensus.inventarios_risco i
       where i.storage_path_pdf = storage.objects.name
         and i.status = 'VALIDADO_E_ASSINADO'
-        and ((select public.is_gestor_do_tenant(i.tenant_id)) or (select public.is_super_admin()))
+        and ((select sensus.is_gestor_do_tenant(i.tenant_id)) or (select sensus.is_super_admin()))
     )
   )
 );
