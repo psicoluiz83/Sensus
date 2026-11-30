@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Fontes hospedadas no próprio app, como no site Sagitas. */
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2')}
+
+/*
+  Sensus: mesma base do ecossistema Sagitas (marinho institucional, Manrope nos títulos,
+  Inter no texto, IBM Plex Mono nos números). Cor de referência do produto: framboesa.
+  Tema escuro é o padrão; a escolha fica em localStorage "sagitas-tema", como nos demais.
+*/
+:root{
+  --sensus:#B0457A;--sensus-ink:#8A2F5D;--sensus-soft:#F6E3EC;--sensus-on:#EBA3C6;
+  --bg:#F5F7FA;--surface:#FFFFFF;--surface2:#EDF2F8;--ink:#0E1A2B;--muted:#4F5D73;--dim:#526078;--line:#DCE3EC;
+  --band:#0A1A30;--band2:#0F2440;--on-band:#EAF1FB;--band-muted:#A9B8CC;
+  --acc:var(--sensus);--acc-ink:var(--sensus-ink);--acc-soft:var(--sensus-soft);--acc-on:var(--sensus-on);--on-acc:#FFFFFF;
+  --ouro:#C9A24A;
+  /* Níveis de risco (matriz 5x5) */
+  --risco-baixo:#2E8060;--risco-medio:#C29234;--risco-alto:#D2692A;--risco-critico:#B3261E;
+  --font-d:'Manrope','Segoe UI',system-ui,sans-serif;--font-b:'Inter','Segoe UI',system-ui,sans-serif;--font-m:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(14,26,43,.05),0 12px 32px rgba(14,26,43,.08);
+  --r:16px;
+  color-scheme:light;
+}
+:root:not([data-theme="light"]){
+  --sensus:#D0659A;--sensus-ink:#E79BC0;--sensus-soft:#2C1622;
+  --bg:#0B1424;--surface:#111E33;--surface2:#0E192B;--ink:#E6EDF7;--muted:#9DAEC5;--dim:#7F90A8;--line:#22324A;
+  --band:#060F1E;--band2:#0B1A30;
+  --risco-baixo:#4CC384;--risco-medio:#E8BF6A;--risco-alto:#F0995A;--risco-critico:#FF8A80;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-acc: var(--acc);
+  --color-acc-ink: var(--acc-ink);
+  --color-acc-soft: var(--acc-soft);
+  --color-risco-baixo: var(--risco-baixo);
+  --color-risco-medio: var(--risco-medio);
+  --color-risco-alto: var(--risco-alto);
+  --color-risco-critico: var(--risco-critico);
+  --font-display: var(--font-d);
+  --font-sans: var(--font-b);
+  --font-mono: var(--font-m);
+}
+
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-d);font-weight:800;letter-spacing:-.025em;line-height:1.12}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--font-b);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-ink)}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;background:var(--acc);color:var(--on-acc)}
+.btn:hover{filter:brightness(1.07)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
