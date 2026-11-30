@@ -1,0 +1,1224 @@
+{
+ "instrumento": {
+  "codigo": "SENSUS-FPT-v1",
+  "nome": "Inventário Sensus de Fatores Psicossociais do Trabalho",
+  "versao": "1.0",
+  "periodo_referencia": "últimos 6 meses",
+  "instrucoes": "Responda pensando no seu trabalho nos últimos 6 meses. Não há respostas certas ou erradas. Suas respostas são anônimas: ninguém da empresa verá o que você respondeu, e os resultados só aparecem somados, em grupos de pelo menos 5 pessoas."
+ },
+ "dimensoes": [
+  {
+   "id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "codigo": "SOB",
+   "nome": "Sobrecarga de trabalho",
+   "descricao": "Volume, ritmo e prazos acima da capacidade de execução na jornada.",
+   "polaridade": "NEGATIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Sobrecarga",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho",
+    "DORT",
+    "Fadiga e acidentes"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 1
+  },
+  {
+   "id": "dfd5aad2-2f5c-4cca-a414-7cd2f784cf95",
+   "codigo": "SUB",
+   "nome": "Subcarga de trabalho",
+   "descricao": "Tarefas insuficientes, monótonas ou abaixo das competências do trabalhador.",
+   "polaridade": "NEGATIVA",
+   "peso_severidade": 2,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Subcarga",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 2
+  },
+  {
+   "id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "codigo": "CON",
+   "nome": "Controle e autonomia",
+   "descricao": "Margem de decisão sobre como, quando e em que ordem realizar o trabalho.",
+   "polaridade": "POSITIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Baixo controle no trabalho e falta de autonomia",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho",
+    "DORT"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 3
+  },
+  {
+   "id": "0418325c-4577-4438-aa43-74ef96aa01f1",
+   "codigo": "PAP",
+   "nome": "Clareza de papel",
+   "descricao": "Conhecimento das responsabilidades, expectativas e critérios de avaliação.",
+   "polaridade": "POSITIVA",
+   "peso_severidade": 2,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Baixa clareza de papel ou função",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 4
+  },
+  {
+   "id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "codigo": "SUP",
+   "nome": "Suporte no trabalho",
+   "descricao": "Apoio da chefia e dos colegas, recursos, informações e capacitação.",
+   "polaridade": "POSITIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Falta de suporte ou apoio no trabalho",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 5
+  },
+  {
+   "id": "2c72480a-fb46-4069-9d16-5e0e93830beb",
+   "codigo": "REC",
+   "nome": "Recompensas e reconhecimento",
+   "descricao": "Equilíbrio entre esforço e retorno: reconhecimento, remuneração e perspectivas.",
+   "polaridade": "POSITIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Baixas recompensas e reconhecimento",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 6
+  },
+  {
+   "id": "e0f9eb13-733c-4b65-876f-98baf1e82aca",
+   "codigo": "JUS",
+   "nome": "Justiça organizacional",
+   "descricao": "Imparcialidade das regras, das decisões e do tratamento dado aos trabalhadores.",
+   "polaridade": "POSITIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Baixa justiça organizacional",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 7
+  },
+  {
+   "id": "ede83443-7091-4b01-b27d-9612addc6ba0",
+   "codigo": "MUD",
+   "nome": "Gestão de mudanças",
+   "descricao": "Comunicação, participação e preparo nas mudanças organizacionais.",
+   "polaridade": "POSITIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Má gestão de mudanças organizacionais",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho",
+    "DORT"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 8
+  },
+  {
+   "id": "efe4ab27-a578-4c90-baca-9e6ac4237e5f",
+   "codigo": "REL",
+   "nome": "Relacionamentos no trabalho",
+   "descricao": "Conflitos, falta de cooperação e tensão nas relações com colegas e chefias.",
+   "polaridade": "NEGATIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Maus relacionamentos no local de trabalho",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 9
+  },
+  {
+   "id": "8547ac66-2b09-44a8-9388-1fe577d4d266",
+   "codigo": "COM",
+   "nome": "Comunicação no trabalho",
+   "descricao": "Acesso a informações claras e possibilidade de comunicação durante o trabalho.",
+   "polaridade": "POSITIVA",
+   "peso_severidade": 2,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Trabalho em condições de difícil comunicação",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho",
+    "Acidentes"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 10
+  },
+  {
+   "id": "d26cfa68-ef6d-405e-8bad-26d3c04359f2",
+   "codigo": "ISO",
+   "nome": "Trabalho remoto e isolado",
+   "descricao": "Isolamento social e operacional, acesso a ajuda e limites entre trabalho e descanso.",
+   "polaridade": "NEGATIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Trabalho remoto e isolado",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": "Você trabalha em teletrabalho ou sozinho(a), longe da equipe, em parte relevante da jornada?",
+   "ordem": 11
+  },
+  {
+   "id": "193eb84c-d617-4f3f-ac93-d04d8042f67a",
+   "codigo": "EVT",
+   "nome": "Eventos violentos ou traumáticos",
+   "descricao": "Agressões, assaltos, ameaças e exposição a acidentes graves ou mortes no trabalho.",
+   "polaridade": "NEGATIVA",
+   "peso_severidade": 5,
+   "critica": true,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Eventos violentos ou traumáticos",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho",
+    "Transtorno de estresse pós-traumático",
+    "Lesões"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Uma vez",
+    "Algumas vezes",
+    "Mensalmente",
+    "Semanalmente ou mais"
+   ],
+   "periodo_referencia": "últimos 12 meses",
+   "pergunta_filtro": null,
+   "ordem": 12
+  },
+  {
+   "id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "codigo": "ASS",
+   "nome": "Assédio e discriminação",
+   "descricao": "Assédio moral, assédio sexual e discriminação, sofridos ou presenciados.",
+   "polaridade": "NEGATIVA",
+   "peso_severidade": 5,
+   "critica": true,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": "Assédio de qualquer natureza",
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho",
+    "Risco de autolesão",
+    "Afastamentos"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Uma vez",
+    "Algumas vezes",
+    "Mensalmente",
+    "Semanalmente ou mais"
+   ],
+   "periodo_referencia": "últimos 12 meses",
+   "pergunta_filtro": null,
+   "ordem": 13
+  },
+  {
+   "id": "e546eb10-8107-44b9-9abb-03df2f275922",
+   "codigo": "EMO",
+   "nome": "Exigências emocionais",
+   "descricao": "Contato com sofrimento, hostilidade ou conflito de terceiros e necessidade de controlar emoções.",
+   "polaridade": "NEGATIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": null,
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho",
+    "Esgotamento profissional"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 14
+  },
+  {
+   "id": "e10282dd-832a-4e20-bf2d-92f3c520994f",
+   "codigo": "JOR",
+   "nome": "Jornada e conciliação trabalho-vida",
+   "descricao": "Horários, turnos, descanso e interferência do trabalho na vida pessoal.",
+   "polaridade": "NEGATIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": null,
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho",
+    "Distúrbios do sono",
+    "Fadiga"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 15
+  },
+  {
+   "id": "3d7134ce-79fc-4a86-9fd6-3602f787a2af",
+   "codigo": "INS",
+   "nome": "Insegurança no trabalho",
+   "descricao": "Preocupação com perda do emprego ou mudanças indesejadas nas condições de trabalho.",
+   "polaridade": "NEGATIVA",
+   "peso_severidade": 3,
+   "critica": false,
+   "tipo": "FATOR_RISCO",
+   "fator_guia_mte": null,
+   "consequencias": [
+    "Transtornos mentais relacionados ao trabalho"
+   ],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 16
+  },
+  {
+   "id": "818219a9-9e27-4c2b-8247-de59f297f030",
+   "codigo": "ESG",
+   "nome": "Sinais de esgotamento e sofrimento",
+   "descricao": "Indicador de efeitos à saúde. Não é fator de risco nem diagnóstico: orienta a severidade e a priorização clínica.",
+   "polaridade": "NEGATIVA",
+   "peso_severidade": 4,
+   "critica": false,
+   "tipo": "INDICADOR_SAUDE",
+   "fator_guia_mte": null,
+   "consequencias": [],
+   "rotulos_escala": [
+    "Nunca",
+    "Raramente",
+    "Às vezes",
+    "Frequentemente",
+    "Sempre"
+   ],
+   "periodo_referencia": null,
+   "pergunta_filtro": null,
+   "ordem": 17
+  }
+ ],
+ "perguntas": [
+  {
+   "id": "290d3036-80e1-416a-92c0-c7f7725c143b",
+   "codigo": "SOB.1",
+   "dimensao_id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "ordem": 1,
+   "texto": "O volume de trabalho que recebo é maior do que consigo realizar na jornada normal.",
+   "invertida": false
+  },
+  {
+   "id": "4eced9aa-269e-4b9c-a9d1-8c89fd627cc9",
+   "codigo": "SOB.2",
+   "dimensao_id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "ordem": 2,
+   "texto": "Preciso trabalhar em ritmo acelerado para dar conta das tarefas.",
+   "invertida": false
+  },
+  {
+   "id": "6809b9df-3331-4917-9b8a-ef0ef481f37f",
+   "codigo": "SOB.3",
+   "dimensao_id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "ordem": 3,
+   "texto": "Faço horas extras, levo trabalho para casa ou deixo de fazer pausas para cumprir prazos.",
+   "invertida": false
+  },
+  {
+   "id": "090082b7-07dc-4f40-96dd-56282532ecb8",
+   "codigo": "SOB.4",
+   "dimensao_id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "ordem": 4,
+   "texto": "Os prazos que recebo são realistas para o que é pedido.",
+   "invertida": true
+  },
+  {
+   "id": "30912889-7299-477e-9174-f41545fea4b3",
+   "codigo": "SOB.5",
+   "dimensao_id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "ordem": 5,
+   "texto": "Ao fim da jornada, fica trabalho importante sem fazer por falta de tempo.",
+   "invertida": false
+  },
+  {
+   "id": "64b52ab7-b366-4cd0-96a4-424f591d9c67",
+   "codigo": "SUB.1",
+   "dimensao_id": "dfd5aad2-2f5c-4cca-a414-7cd2f784cf95",
+   "ordem": 1,
+   "texto": "Passo boa parte da jornada sem ter o que fazer.",
+   "invertida": false
+  },
+  {
+   "id": "3cc68fec-4a9d-4668-a340-d88df0215617",
+   "codigo": "SUB.2",
+   "dimensao_id": "dfd5aad2-2f5c-4cca-a414-7cd2f784cf95",
+   "ordem": 2,
+   "texto": "Minhas tarefas são repetitivas e pouco aproveitam o que sei fazer.",
+   "invertida": false
+  },
+  {
+   "id": "711d7d4b-5441-4259-9759-c4d0c1846513",
+   "codigo": "SUB.3",
+   "dimensao_id": "dfd5aad2-2f5c-4cca-a414-7cd2f784cf95",
+   "ordem": 3,
+   "texto": "Sinto que minhas habilidades e minha formação são subaproveitadas.",
+   "invertida": false
+  },
+  {
+   "id": "a63d1c3d-b2d4-401b-9bde-ff1b94fcb788",
+   "codigo": "SUB.4",
+   "dimensao_id": "dfd5aad2-2f5c-4cca-a414-7cd2f784cf95",
+   "ordem": 4,
+   "texto": "Tenho tarefas que me desafiam e me fazem aprender.",
+   "invertida": true
+  },
+  {
+   "id": "998cf132-b815-45cc-834c-d909a1bd008a",
+   "codigo": "CON.1",
+   "dimensao_id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "ordem": 1,
+   "texto": "Posso decidir a ordem em que faço minhas tarefas.",
+   "invertida": false
+  },
+  {
+   "id": "11ceaa24-4793-4a6f-9742-ed23576f18c6",
+   "codigo": "CON.2",
+   "dimensao_id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "ordem": 2,
+   "texto": "Tenho influência sobre a forma como meu trabalho é feito.",
+   "invertida": false
+  },
+  {
+   "id": "e6556858-8e6f-4783-a422-6c3745af7dd2",
+   "codigo": "CON.3",
+   "dimensao_id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "ordem": 3,
+   "texto": "Posso fazer uma pausa curta quando sinto necessidade.",
+   "invertida": false
+  },
+  {
+   "id": "47689a4a-b7d8-4a45-803a-5d1a6029b761",
+   "codigo": "CON.4",
+   "dimensao_id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "ordem": 4,
+   "texto": "Sou consultado(a) antes de decisões que afetam o meu trabalho.",
+   "invertida": false
+  },
+  {
+   "id": "433e9e38-fb4f-430b-8c25-2cf781d41d67",
+   "codigo": "CON.5",
+   "dimensao_id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "ordem": 5,
+   "texto": "Meu ritmo é imposto por máquinas, sistemas ou metas, sem margem para ajuste.",
+   "invertida": true
+  },
+  {
+   "id": "ddb5bbe9-9803-4d8a-a615-aacbbeca45d4",
+   "codigo": "PAP.1",
+   "dimensao_id": "0418325c-4577-4438-aa43-74ef96aa01f1",
+   "ordem": 1,
+   "texto": "Sei exatamente quais são as minhas responsabilidades.",
+   "invertida": false
+  },
+  {
+   "id": "7559d609-a5d8-4ec3-bf52-730a51b3d34c",
+   "codigo": "PAP.2",
+   "dimensao_id": "0418325c-4577-4438-aa43-74ef96aa01f1",
+   "ordem": 2,
+   "texto": "Sei o que se espera de mim e como meu desempenho é avaliado.",
+   "invertida": false
+  },
+  {
+   "id": "a9af3649-3a07-4156-90b6-aa91c6cf34f5",
+   "codigo": "PAP.3",
+   "dimensao_id": "0418325c-4577-4438-aa43-74ef96aa01f1",
+   "ordem": 3,
+   "texto": "Recebo orientações contraditórias de pessoas diferentes.",
+   "invertida": true
+  },
+  {
+   "id": "efb84914-cdf1-4c32-9b07-4d2871e76cdf",
+   "codigo": "PAP.4",
+   "dimensao_id": "0418325c-4577-4438-aa43-74ef96aa01f1",
+   "ordem": 4,
+   "texto": "Preciso assumir tarefas fora da minha função sem orientação clara.",
+   "invertida": true
+  },
+  {
+   "id": "6a84950d-3580-436d-ab3d-0efca9a86658",
+   "codigo": "SUP.1",
+   "dimensao_id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "ordem": 1,
+   "texto": "Quando preciso, recebo ajuda da minha chefia imediata.",
+   "invertida": false
+  },
+  {
+   "id": "7f68fc67-53a9-4d6c-962e-54a6823f56d1",
+   "codigo": "SUP.2",
+   "dimensao_id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "ordem": 2,
+   "texto": "Quando preciso, recebo ajuda dos colegas.",
+   "invertida": false
+  },
+  {
+   "id": "b2be447f-ba33-4096-bc4d-8eabe6f14cb2",
+   "codigo": "SUP.3",
+   "dimensao_id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "ordem": 3,
+   "texto": "Tenho os recursos, ferramentas e informações necessários para fazer bem o meu trabalho.",
+   "invertida": false
+  },
+  {
+   "id": "c477ab3f-b4b9-4f0f-a14c-15c7300958dc",
+   "codigo": "SUP.4",
+   "dimensao_id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "ordem": 4,
+   "texto": "Recebo treinamento adequado para as tarefas que executo.",
+   "invertida": false
+  },
+  {
+   "id": "a25b5913-d8f9-453f-9451-e1826a5e01ce",
+   "codigo": "SUP.5",
+   "dimensao_id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "ordem": 5,
+   "texto": "Posso falar com a chefia sobre dificuldades no trabalho sem receio.",
+   "invertida": false
+  },
+  {
+   "id": "dfe3ac76-3857-461f-bba4-f084763d5e38",
+   "codigo": "REC.1",
+   "dimensao_id": "2c72480a-fb46-4069-9d16-5e0e93830beb",
+   "ordem": 1,
+   "texto": "Meu trabalho é reconhecido e valorizado pela chefia.",
+   "invertida": false
+  },
+  {
+   "id": "3a77a3b6-78b8-4d68-860b-4e23075bf9c4",
+   "codigo": "REC.2",
+   "dimensao_id": "2c72480a-fb46-4069-9d16-5e0e93830beb",
+   "ordem": 2,
+   "texto": "Considero minha remuneração compatível com o trabalho que realizo.",
+   "invertida": false
+  },
+  {
+   "id": "aba37410-afd5-40c5-bff8-98f75afdb10f",
+   "codigo": "REC.3",
+   "dimensao_id": "2c72480a-fb46-4069-9d16-5e0e93830beb",
+   "ordem": 3,
+   "texto": "Recebo retorno sobre o que faço bem, e não apenas sobre os erros.",
+   "invertida": false
+  },
+  {
+   "id": "db791493-b995-446e-bd42-6880847436ae",
+   "codigo": "REC.4",
+   "dimensao_id": "2c72480a-fb46-4069-9d16-5e0e93830beb",
+   "ordem": 4,
+   "texto": "Tenho perspectivas de crescimento ou desenvolvimento nesta organização.",
+   "invertida": false
+  },
+  {
+   "id": "cf9804d8-c87b-41be-a7ef-b898ae4ab700",
+   "codigo": "JUS.1",
+   "dimensao_id": "e0f9eb13-733c-4b65-876f-98baf1e82aca",
+   "ordem": 1,
+   "texto": "As decisões que afetam os trabalhadores são tomadas de forma justa.",
+   "invertida": false
+  },
+  {
+   "id": "c1c43163-01a2-41ce-9cec-83573d2a2728",
+   "codigo": "JUS.2",
+   "dimensao_id": "e0f9eb13-733c-4b65-876f-98baf1e82aca",
+   "ordem": 2,
+   "texto": "As regras valem igualmente para todos, sem favorecimentos.",
+   "invertida": false
+  },
+  {
+   "id": "b19e2a14-8e53-4764-b991-3700f690727b",
+   "codigo": "JUS.3",
+   "dimensao_id": "e0f9eb13-733c-4b65-876f-98baf1e82aca",
+   "ordem": 3,
+   "texto": "Reclamações e conflitos são tratados com imparcialidade.",
+   "invertida": false
+  },
+  {
+   "id": "ca3b4e2a-7d99-4d53-ac16-13dd012f53be",
+   "codigo": "JUS.4",
+   "dimensao_id": "e0f9eb13-733c-4b65-876f-98baf1e82aca",
+   "ordem": 4,
+   "texto": "Recebo explicações claras sobre as decisões que me afetam.",
+   "invertida": false
+  },
+  {
+   "id": "5a34ffbd-8b13-4ccb-986c-08692837791f",
+   "codigo": "MUD.1",
+   "dimensao_id": "ede83443-7091-4b01-b27d-9612addc6ba0",
+   "ordem": 1,
+   "texto": "Sou informado(a) com antecedência sobre mudanças que afetam o meu trabalho.",
+   "invertida": false
+  },
+  {
+   "id": "e269214b-54e7-4d3b-bc06-e3c7e13f1bee",
+   "codigo": "MUD.2",
+   "dimensao_id": "ede83443-7091-4b01-b27d-9612addc6ba0",
+   "ordem": 2,
+   "texto": "Os trabalhadores participam do planejamento das mudanças.",
+   "invertida": false
+  },
+  {
+   "id": "cfdf3a2b-7507-423a-973f-b40a354b7586",
+   "codigo": "MUD.3",
+   "dimensao_id": "ede83443-7091-4b01-b27d-9612addc6ba0",
+   "ordem": 3,
+   "texto": "Recebo tempo e treinamento para me adaptar a novos sistemas, processos ou metas.",
+   "invertida": false
+  },
+  {
+   "id": "de950b6b-d548-487f-a14a-04ee853a6211",
+   "codigo": "MUD.4",
+   "dimensao_id": "ede83443-7091-4b01-b27d-9612addc6ba0",
+   "ordem": 4,
+   "texto": "Mudanças importantes acontecem de repente e sem explicação.",
+   "invertida": true
+  },
+  {
+   "id": "0a5ee11d-da9c-40b5-bccf-4209733c87ad",
+   "codigo": "REL.1",
+   "dimensao_id": "efe4ab27-a578-4c90-baca-9e6ac4237e5f",
+   "ordem": 1,
+   "texto": "Há conflitos ou desentendimentos frequentes na minha equipe.",
+   "invertida": false
+  },
+  {
+   "id": "e3d568a2-62c7-41ed-8dda-05b6689adf8b",
+   "codigo": "REL.2",
+   "dimensao_id": "efe4ab27-a578-4c90-baca-9e6ac4237e5f",
+   "ordem": 2,
+   "texto": "Existe competição prejudicial ou falta de cooperação entre colegas.",
+   "invertida": false
+  },
+  {
+   "id": "d931b9ff-953e-409b-8219-d820c5c8c910",
+   "codigo": "REL.3",
+   "dimensao_id": "efe4ab27-a578-4c90-baca-9e6ac4237e5f",
+   "ordem": 3,
+   "texto": "Minha relação com a chefia imediata é tensa ou difícil.",
+   "invertida": false
+  },
+  {
+   "id": "e196bde8-07a0-410d-bcc8-98dfdb33af93",
+   "codigo": "REL.4",
+   "dimensao_id": "efe4ab27-a578-4c90-baca-9e6ac4237e5f",
+   "ordem": 4,
+   "texto": "Há respeito mútuo entre as pessoas do meu setor.",
+   "invertida": true
+  },
+  {
+   "id": "c7cc1f44-fa51-4c95-873e-9a43a8a8caa9",
+   "codigo": "COM.1",
+   "dimensao_id": "8547ac66-2b09-44a8-9388-1fe577d4d266",
+   "ordem": 1,
+   "texto": "Recebo as informações de que preciso no tempo certo.",
+   "invertida": false
+  },
+  {
+   "id": "76924bd7-4452-46d9-b6eb-614a9442f66b",
+   "codigo": "COM.2",
+   "dimensao_id": "8547ac66-2b09-44a8-9388-1fe577d4d266",
+   "ordem": 2,
+   "texto": "Consigo falar com colegas e chefia quando preciso, mesmo em turnos, plantões ou locais diferentes.",
+   "invertida": false
+  },
+  {
+   "id": "11609df6-85d2-48de-8955-dfa5ac6bbf18",
+   "codigo": "COM.3",
+   "dimensao_id": "8547ac66-2b09-44a8-9388-1fe577d4d266",
+   "ordem": 3,
+   "texto": "As informações importantes chegam de forma clara, sem versões contraditórias.",
+   "invertida": false
+  },
+  {
+   "id": "21561867-4ff2-47de-8c11-2e24b7a3a8c5",
+   "codigo": "COM.4",
+   "dimensao_id": "8547ac66-2b09-44a8-9388-1fe577d4d266",
+   "ordem": 4,
+   "texto": "Ruído, distância, idioma ou falta de equipamentos dificultam a comunicação no meu trabalho.",
+   "invertida": true
+  },
+  {
+   "id": "dbf91dc9-c5ad-4e77-b091-ad97f5293b2a",
+   "codigo": "ISO.1",
+   "dimensao_id": "d26cfa68-ef6d-405e-8bad-26d3c04359f2",
+   "ordem": 1,
+   "texto": "Sinto-me isolado(a) da equipe por trabalhar a distância ou sozinho(a).",
+   "invertida": false
+  },
+  {
+   "id": "c400640e-c79e-48a0-ae82-2d5001732714",
+   "codigo": "ISO.2",
+   "dimensao_id": "d26cfa68-ef6d-405e-8bad-26d3c04359f2",
+   "ordem": 2,
+   "texto": "Em caso de problema ou emergência, sei que consigo ajuda rapidamente.",
+   "invertida": true
+  },
+  {
+   "id": "783e84f2-454c-4d1a-aaa2-89122f38d1a2",
+   "codigo": "ISO.3",
+   "dimensao_id": "d26cfa68-ef6d-405e-8bad-26d3c04359f2",
+   "ordem": 3,
+   "texto": "Os limites entre horário de trabalho e de descanso ficam indefinidos.",
+   "invertida": false
+  },
+  {
+   "id": "a4732721-8a86-4187-aefb-1a9b289b13a6",
+   "codigo": "ISO.4",
+   "dimensao_id": "d26cfa68-ef6d-405e-8bad-26d3c04359f2",
+   "ordem": 4,
+   "texto": "Sou procurado(a) por assuntos de trabalho fora do meu horário.",
+   "invertida": false
+  },
+  {
+   "id": "42cfbfdf-b3ca-4714-b462-2bf52e96c2e8",
+   "codigo": "EVT.1",
+   "dimensao_id": "193eb84c-d617-4f3f-ac93-d04d8042f67a",
+   "ordem": 1,
+   "texto": "Sofri agressão física ou ameaça de agressão no trabalho, de qualquer pessoa.",
+   "invertida": false
+  },
+  {
+   "id": "abff50a8-f75c-47ae-8229-eb35d65f1555",
+   "codigo": "EVT.2",
+   "dimensao_id": "193eb84c-d617-4f3f-ac93-d04d8042f67a",
+   "ordem": 2,
+   "texto": "Fui vítima de assalto, roubo ou outro ato violento durante o trabalho.",
+   "invertida": false
+  },
+  {
+   "id": "e1f2ee7e-ecbc-43d2-875f-4b4b060a6a72",
+   "codigo": "EVT.3",
+   "dimensao_id": "193eb84c-d617-4f3f-ac93-d04d8042f67a",
+   "ordem": 3,
+   "texto": "Presenciei acidente grave, morte, violência ou outra situação traumática no trabalho.",
+   "invertida": false
+  },
+  {
+   "id": "74dfa8a3-ffe7-4145-8340-421006d1d861",
+   "codigo": "EVT.4",
+   "dimensao_id": "193eb84c-d617-4f3f-ac93-d04d8042f67a",
+   "ordem": 4,
+   "texto": "Fiquei exposto(a) a situações com risco de morte no exercício da função.",
+   "invertida": false
+  },
+  {
+   "id": "9f54ba95-734b-4e29-a7b0-e44105bd9290",
+   "codigo": "ASS.1",
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "ordem": 1,
+   "texto": "Fui humilhado(a), ridicularizado(a) ou exposto(a) a constrangimento no trabalho.",
+   "invertida": false
+  },
+  {
+   "id": "968ced39-036b-4abc-9e79-1b9faed6c999",
+   "codigo": "ASS.2",
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "ordem": 2,
+   "texto": "Fui alvo de gritos, ofensas, ameaças de demissão ou intimidação.",
+   "invertida": false
+  },
+  {
+   "id": "9ab5a5d3-56ef-4ddb-b89a-6d5682129e57",
+   "codigo": "ASS.3",
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "ordem": 3,
+   "texto": "Fui isolado(a), ignorado(a) ou tive tarefas retiradas sem justificativa, de forma repetida.",
+   "invertida": false
+  },
+  {
+   "id": "e0127faa-cc15-4e36-8944-baff88da0246",
+   "codigo": "ASS.4",
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "ordem": 4,
+   "texto": "Recebi comentários, contatos, convites ou propostas de natureza sexual que não desejava.",
+   "invertida": false
+  },
+  {
+   "id": "a12d436f-248f-46da-bdfe-a8e4a9993c5e",
+   "codigo": "ASS.5",
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "ordem": 5,
+   "texto": "Sofri discriminação por gênero, raça, idade, orientação sexual, religião, deficiência ou outra condição.",
+   "invertida": false
+  },
+  {
+   "id": "470a776d-9336-4c07-aa87-c977a1e67f8a",
+   "codigo": "ASS.6",
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "ordem": 6,
+   "texto": "Presenciei colegas sendo alvo de humilhação, assédio ou discriminação.",
+   "invertida": false
+  },
+  {
+   "id": "e0dce6e7-462b-482a-a404-a35459c31033",
+   "codigo": "EMO.1",
+   "dimensao_id": "e546eb10-8107-44b9-9abb-03df2f275922",
+   "ordem": 1,
+   "texto": "Meu trabalho me coloca em contato com sofrimento, conflitos ou agressividade de outras pessoas.",
+   "invertida": false
+  },
+  {
+   "id": "af3ca9ff-f3b2-4145-8302-c5369da80259",
+   "codigo": "EMO.2",
+   "dimensao_id": "e546eb10-8107-44b9-9abb-03df2f275922",
+   "ordem": 2,
+   "texto": "Preciso esconder ou controlar minhas emoções para fazer o meu trabalho.",
+   "invertida": false
+  },
+  {
+   "id": "d6019836-22a0-47b1-9150-5f54bab0fed1",
+   "codigo": "EMO.3",
+   "dimensao_id": "e546eb10-8107-44b9-9abb-03df2f275922",
+   "ordem": 3,
+   "texto": "Atendo pessoas insatisfeitas, exigentes ou hostis.",
+   "invertida": false
+  },
+  {
+   "id": "5b9b68e2-a7dd-4c7e-848a-67b101194d0f",
+   "codigo": "EMO.4",
+   "dimensao_id": "e546eb10-8107-44b9-9abb-03df2f275922",
+   "ordem": 4,
+   "texto": "Lido com situações que me deixam emocionalmente abalado(a).",
+   "invertida": false
+  },
+  {
+   "id": "4af84e01-e89c-41e5-9c46-8681d66e3312",
+   "codigo": "JOR.1",
+   "dimensao_id": "e10282dd-832a-4e20-bf2d-92f3c520994f",
+   "ordem": 1,
+   "texto": "O trabalho consome energia que eu gostaria de dedicar à família e à vida pessoal.",
+   "invertida": false
+  },
+  {
+   "id": "dcfda9f6-05b5-48e9-81de-f88cf33a64ef",
+   "codigo": "JOR.2",
+   "dimensao_id": "e10282dd-832a-4e20-bf2d-92f3c520994f",
+   "ordem": 2,
+   "texto": "Meus horários dificultam compromissos familiares e sociais.",
+   "invertida": false
+  },
+  {
+   "id": "9fd30e18-a9ae-42a5-b45c-fb7939f38542",
+   "codigo": "JOR.3",
+   "dimensao_id": "e10282dd-832a-4e20-bf2d-92f3c520994f",
+   "ordem": 3,
+   "texto": "Consigo descansar o suficiente entre uma jornada e outra.",
+   "invertida": true
+  },
+  {
+   "id": "8e056460-4aa2-4fdf-8eb5-32230b2cc960",
+   "codigo": "JOR.4",
+   "dimensao_id": "e10282dd-832a-4e20-bf2d-92f3c520994f",
+   "ordem": 4,
+   "texto": "Turnos, plantões ou escalas prejudicam o meu sono.",
+   "invertida": false
+  },
+  {
+   "id": "c7f70be7-199f-4dce-bb3f-b0122af1954f",
+   "codigo": "INS.1",
+   "dimensao_id": "3d7134ce-79fc-4a86-9fd6-3602f787a2af",
+   "ordem": 1,
+   "texto": "Preocupo-me com a possibilidade de perder o emprego.",
+   "invertida": false
+  },
+  {
+   "id": "8fcab7ae-38b7-42c1-8adc-83ba23e4c4be",
+   "codigo": "INS.2",
+   "dimensao_id": "3d7134ce-79fc-4a86-9fd6-3602f787a2af",
+   "ordem": 2,
+   "texto": "Preocupo-me com mudanças indesejadas de função, setor, horário ou salário.",
+   "invertida": false
+  },
+  {
+   "id": "91da13ea-1c93-4df7-a7c0-7835a91f32b2",
+   "codigo": "INS.3",
+   "dimensao_id": "3d7134ce-79fc-4a86-9fd6-3602f787a2af",
+   "ordem": 3,
+   "texto": "Sinto que o meu vínculo de trabalho é instável.",
+   "invertida": false
+  },
+  {
+   "id": "707d6e6d-c17c-40b5-a4bc-1d6249ed26cb",
+   "codigo": "ESG.1",
+   "dimensao_id": "818219a9-9e27-4c2b-8247-de59f297f030",
+   "ordem": 1,
+   "texto": "Sinto-me esgotado(a), física ou emocionalmente, ao final da jornada.",
+   "invertida": false
+  },
+  {
+   "id": "da1983af-13ed-44c7-bb3a-cdb1600c976d",
+   "codigo": "ESG.2",
+   "dimensao_id": "818219a9-9e27-4c2b-8247-de59f297f030",
+   "ordem": 2,
+   "texto": "Tenho dificuldade para dormir por causa de preocupações com o trabalho.",
+   "invertida": false
+  },
+  {
+   "id": "5fad7fb3-8843-44a9-9ad0-ec35bf7f91cc",
+   "codigo": "ESG.3",
+   "dimensao_id": "818219a9-9e27-4c2b-8247-de59f297f030",
+   "ordem": 3,
+   "texto": "Sinto-me irritado(a), ansioso(a) ou desanimado(a) por causa do trabalho.",
+   "invertida": false
+  },
+  {
+   "id": "d24807c4-f7eb-4ccf-8269-145443916dc5",
+   "codigo": "ESG.4",
+   "dimensao_id": "818219a9-9e27-4c2b-8247-de59f297f030",
+   "ordem": 4,
+   "texto": "Penso em deixar o emprego por causa do desgaste que ele me causa.",
+   "invertida": false
+  },
+  {
+   "id": "43edd2c6-9501-4492-a746-f125d751931c",
+   "codigo": "ESG.5",
+   "dimensao_id": "818219a9-9e27-4c2b-8247-de59f297f030",
+   "ordem": 5,
+   "texto": "Tenho dores no corpo (costas, pescoço, braços, cabeça) que relaciono ao trabalho.",
+   "invertida": false
+  }
+ ],
+ "medidas": [
+  {
+   "id": "c4e51e49-8285-46c2-8d75-fc7041c6af7f",
+   "dimensao_id": "0418325c-4577-4438-aa43-74ef96aa01f1",
+   "hierarquia": "ADMINISTRATIVA",
+   "titulo": "Descrever funções e critérios de avaliação",
+   "descricao": "Atualizar descrição de cargos, responsabilidades e critérios de desempenho, e apresentá-los à equipe.",
+   "indicador_eficacia": "% de cargos com descrição atualizada; nova medição",
+   "ordem": 1
+  },
+  {
+   "id": "e102c52d-8891-4ec1-93f2-fe169c812872",
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "hierarquia": "ADMINISTRATIVA",
+   "titulo": "Política de prevenção ao assédio e canal de denúncias",
+   "descricao": "Política formal, canal com garantia de anonimato e procedimento de apuração (Lei 14.457/2022, NR-5).",
+   "indicador_eficacia": "Denúncias recebidas e apuradas; prazo médio de apuração",
+   "ordem": 1
+  },
+  {
+   "id": "726ffcc1-23c0-437f-bd5f-accf2a56d51a",
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "hierarquia": "ADMINISTRATIVA",
+   "titulo": "Capacitação anual sobre assédio e violência",
+   "descricao": "Ações de capacitação e sensibilização para todos os níveis hierárquicos, com a CIPA.",
+   "indicador_eficacia": "% de trabalhadores capacitados no ano",
+   "ordem": 2
+  },
+  {
+   "id": "18b82080-a88c-4eff-97f2-70cbba86c0e4",
+   "dimensao_id": "193eb84c-d617-4f3f-ac93-d04d8042f67a",
+   "hierarquia": "ELIMINACAO",
+   "titulo": "Reduzir exposição a situações violentas",
+   "descricao": "Rever processos de atendimento, manuseio de valores e trabalho noturno; controle de acesso.",
+   "indicador_eficacia": "Ocorrências registradas",
+   "ordem": 1
+  },
+  {
+   "id": "7c78059b-fc82-4cd1-a3ec-19b292592186",
+   "dimensao_id": "193eb84c-d617-4f3f-ac93-d04d8042f67a",
+   "hierarquia": "ADMINISTRATIVA",
+   "titulo": "Protocolo pós-incidente e apoio psicológico",
+   "descricao": "Acolhimento imediato, encaminhamento e acompanhamento de trabalhadores expostos a eventos traumáticos.",
+   "indicador_eficacia": "Tempo até o primeiro acolhimento; casos acompanhados",
+   "ordem": 2
+  },
+  {
+   "id": "32e96713-9069-4c12-b5e8-4ecc3d30fda8",
+   "dimensao_id": "2c72480a-fb46-4069-9d16-5e0e93830beb",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Política de reconhecimento e desenvolvimento",
+   "descricao": "Critérios transparentes de reconhecimento, progressão e desenvolvimento profissional.",
+   "indicador_eficacia": "Nova medição; rotatividade voluntária",
+   "ordem": 1
+  },
+  {
+   "id": "b6e60417-4311-4bbb-b83c-ea6781fa2ce1",
+   "dimensao_id": "3d7134ce-79fc-4a86-9fd6-3602f787a2af",
+   "hierarquia": "ADMINISTRATIVA",
+   "titulo": "Comunicação transparente sobre o futuro da organização",
+   "descricao": "Informar periodicamente a situação e os planos que afetam o emprego, evitando boatos.",
+   "indicador_eficacia": "Nova medição da dimensão",
+   "ordem": 1
+  },
+  {
+   "id": "89f0b781-b93f-4ba7-97c8-d018167e0e30",
+   "dimensao_id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Dimensionar equipe e metas pela capacidade real",
+   "descricao": "Revisar quadro, metas e prazos com base em dados de demanda e produtividade do setor, com participação dos trabalhadores.",
+   "indicador_eficacia": "Horas extras por trabalhador; % de metas revistas; nova medição da dimensão",
+   "ordem": 1
+  },
+  {
+   "id": "f7336d69-3160-48a5-9bc8-218209477b2f",
+   "dimensao_id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "hierarquia": "ADMINISTRATIVA",
+   "titulo": "Garantir pausas e limitar horas extras",
+   "descricao": "Formalizar pausas, bloquear sobrejornada habitual e monitorar banco de horas.",
+   "indicador_eficacia": "Média mensal de horas extras; registros de pausa",
+   "ordem": 2
+  },
+  {
+   "id": "254177c9-d2d9-46f1-8f27-d2ab32253ab9",
+   "dimensao_id": "818219a9-9e27-4c2b-8247-de59f297f030",
+   "hierarquia": "INDIVIDUAL",
+   "titulo": "Acolhimento e encaminhamento",
+   "descricao": "Divulgar o canal de escuta psicológica e a rede de cuidado (SUS, CAPS, plano de saúde).",
+   "indicador_eficacia": "Pedidos de acolhimento; encaminhamentos",
+   "ordem": 1
+  },
+  {
+   "id": "cec4f17b-3ede-4a26-a795-3a32ee284aa9",
+   "dimensao_id": "8547ac66-2b09-44a8-9388-1fe577d4d266",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Canais e rotinas de comunicação",
+   "descricao": "Definir canais oficiais, passagem de turno estruturada e meios de contato em campo.",
+   "indicador_eficacia": "Falhas de comunicação registradas; nova medição",
+   "ordem": 1
+  },
+  {
+   "id": "ade3975b-b2ad-4b44-9860-9e58dabaf400",
+   "dimensao_id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Ampliar a margem de decisão",
+   "descricao": "Permitir que a equipe defina ordem de tarefas, forma de execução e pausas dentro de limites acordados.",
+   "indicador_eficacia": "Nova medição da dimensão",
+   "ordem": 1
+  },
+  {
+   "id": "5c6351fb-5a10-4a04-857b-a78459b38854",
+   "dimensao_id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "hierarquia": "ADMINISTRATIVA",
+   "titulo": "Consulta prévia sobre mudanças no posto",
+   "descricao": "Instituir rotina de consulta aos trabalhadores antes de alterar métodos, metas ou ferramentas.",
+   "indicador_eficacia": "Registros de consulta (registros_participacao)",
+   "ordem": 2
+  },
+  {
+   "id": "20e0a6e9-28d1-4ffa-baef-f0b3a0cf564b",
+   "dimensao_id": "d26cfa68-ef6d-405e-8bad-26d3c04359f2",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Contato regular e direito à desconexão",
+   "descricao": "Agenda de contato com a equipe, política de horários de contato e protocolo de emergência para trabalho isolado.",
+   "indicador_eficacia": "Nova medição; incidentes sem resposta",
+   "ordem": 1
+  },
+  {
+   "id": "6a7462dc-e14f-4adf-81f9-fe63f4c408c4",
+   "dimensao_id": "dfd5aad2-2f5c-4cca-a414-7cd2f784cf95",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Enriquecer e redistribuir tarefas",
+   "descricao": "Rodízio de funções, projetos de melhoria e redistribuição de demanda entre setores.",
+   "indicador_eficacia": "Nova medição da dimensão; participação em projetos",
+   "ordem": 1
+  },
+  {
+   "id": "5fc6c09a-fb17-489c-9420-0c1505ea731f",
+   "dimensao_id": "e0f9eb13-733c-4b65-876f-98baf1e82aca",
+   "hierarquia": "ADMINISTRATIVA",
+   "titulo": "Regras transparentes e instância de recurso",
+   "descricao": "Publicar critérios de decisões (escalas, promoções, avaliações) e criar via para contestação.",
+   "indicador_eficacia": "Reclamações registradas e resolvidas; nova medição",
+   "ordem": 1
+  },
+  {
+   "id": "d1b75c05-b4b6-435e-9748-71614ff9acb6",
+   "dimensao_id": "e10282dd-832a-4e20-bf2d-92f3c520994f",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Revisar escalas e turnos",
+   "descricao": "Respeitar intervalos de descanso, limitar trocas de última hora e considerar preferências na escala.",
+   "indicador_eficacia": "Violações de interjornada; nova medição",
+   "ordem": 1
+  },
+  {
+   "id": "4094bd7f-e5e4-4b14-a91f-61213c1c4395",
+   "dimensao_id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Fortalecer o apoio da liderança",
+   "descricao": "Reuniões periódicas individuais e de equipe, com canal aberto para dificuldades.",
+   "indicador_eficacia": "Frequência de reuniões; nova medição da dimensão",
+   "ordem": 1
+  },
+  {
+   "id": "f7dfe629-a1ae-4c88-a899-f3d8fbff4964",
+   "dimensao_id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "hierarquia": "ADMINISTRATIVA",
+   "titulo": "Capacitar lideranças em gestão de pessoas e saúde mental",
+   "descricao": "Formação de chefias em comunicação, feedback e identificação de sofrimento no trabalho.",
+   "indicador_eficacia": "% de lideranças capacitadas",
+   "ordem": 2
+  },
+  {
+   "id": "56ddfa67-694f-41c2-9b1e-c11204e016d6",
+   "dimensao_id": "e546eb10-8107-44b9-9abb-03df2f275922",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Suporte para trabalho emocionalmente exigente",
+   "descricao": "Supervisão técnica, rodízio em atendimentos difíceis e protocolos para situações de agressividade.",
+   "indicador_eficacia": "Nova medição; afastamentos",
+   "ordem": 1
+  },
+  {
+   "id": "2df7bdd5-0cc5-4a1d-a20b-218d455f8714",
+   "dimensao_id": "ede83443-7091-4b01-b27d-9612addc6ba0",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Protocolo de gestão de mudanças",
+   "descricao": "Comunicar com antecedência, envolver trabalhadores no planejamento, prever transição e treinamento.",
+   "indicador_eficacia": "% de mudanças com plano de comunicação; nova medição",
+   "ordem": 1
+  },
+  {
+   "id": "f7cbf9ad-fa7c-4945-ad15-354d9dd2d05b",
+   "dimensao_id": "efe4ab27-a578-4c90-baca-9e6ac4237e5f",
+   "hierarquia": "ADMINISTRATIVA",
+   "titulo": "Mediação de conflitos",
+   "descricao": "Procedimento de mediação com profissional capacitado e acompanhamento dos casos.",
+   "indicador_eficacia": "Conflitos mediados; nova medição da dimensão",
+   "ordem": 1
+  },
+  {
+   "id": "67ea7807-4987-4a38-8545-6efffd9400e8",
+   "dimensao_id": "efe4ab27-a578-4c90-baca-9e6ac4237e5f",
+   "hierarquia": "ORGANIZACIONAL",
+   "titulo": "Pactos de convivência da equipe",
+   "descricao": "Construção coletiva de acordos de convivência e cooperação.",
+   "indicador_eficacia": "Nova medição da dimensão",
+   "ordem": 2
+  }
+ ]
+}

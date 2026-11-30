@@ -116,7 +116,9 @@ export function classificarDimensao(
   const alertas: Alerta[] = [];
   if (dimensao.critica && prevalenciaRelato >= c.alertaDimensaoCriticaPct) alertas.push("DIMENSAO_CRITICA_COM_RELATOS");
   if (desvio > c.limiarDispersao) alertas.push("GRUPO_POLARIZADO");
-  const adesaoPct = totalColaboradores && totalColaboradores > 0 ? arred((100 * n) / totalColaboradores, 1) : null;
+  // Adesão é do grupo (quem respondeu o questionário), não da dimensão: dimensões condicionais
+  // como trabalho remoto têm menos respondentes por desenho e não indicam baixa adesão.
+  const adesaoPct = totalColaboradores && totalColaboradores > 0 ? arred((100 * grupo.nRespondentes) / totalColaboradores, 1) : null;
   if (adesaoPct !== null && adesaoPct < c.adesaoMinimaPct) alertas.push("BAIXA_ADESAO");
   if (grupo.escopo === "AGRUPADO" || grupo.escopo === "DEMAIS_SETORES") alertas.push("RESULTADO_AGRUPADO");
   const tipo = dimensao.tipo ?? "FATOR_RISCO";

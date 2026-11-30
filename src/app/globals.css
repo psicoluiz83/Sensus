@@ -62,3 +62,6 @@ h1,h2,h3,h4{font-family:var(--font-d);font-weight:800;letter-spacing:-.025em;lin
 .btn:hover{filter:brightness(1.07)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media print{html,body{background:#fff!important;color:#000}@page{size:A4;margin:14mm}}
+.inventario table{page-break-inside:auto}.inventario tr{page-break-inside:avoid}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
