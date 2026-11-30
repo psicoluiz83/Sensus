@@ -22,10 +22,9 @@ Ver `docs/arquitetura.md` (estrutura de pastas, perfis, decisões de sigilo e mo
 
 ## Banco de dados
 Por enquanto, o Supabase compartilhado da Sagitas (projeto `xyqhwcanlmfbsifseqni`, o mesmo de Hórus, Aptus e Pleitus), com tudo isolado no schema `sensus` (tabelas, funções, tipos) e buckets prefixados (`sensus-evidencias`, `sensus-inventarios`). Nada é criado no `public`.
-Para ativar:
-1. SQL Editor do Supabase: rodar `supabase/migrations/20261130000001_schema_inicial.sql` e depois `supabase/seed.sql`.
-2. Settings > API > Exposed schemas: incluir `sensus`.
-3. Vercel: cadastrar `SUPABASE_SERVICE_ROLE_KEY` (Sensitive, só produção e preview).
+Situação em 30/11/2026: migração e seed aplicados no projeto `notus-laguna` (`xyqhwcanlmfbsifseqni`, sa-east-1), com 21 tabelas, todas com RLS, e `sensus` incluído nos schemas expostos da API (junto de `public` e `graphql_public`).
+Pendente: cadastrar `SUPABASE_SERVICE_ROLE_KEY` na Vercel (Sensitive, produção e preview) quando o motor de consolidação for ao ar. A chave fica em Supabase > Project Settings > API Keys.
+Novas migrações: aplicar pelo SQL Editor ou pela API de gerenciamento, sempre em transação.
 Migração futura para projeto próprio: como o schema é autocontido, basta aplicar os mesmos arquivos no projeto novo, copiar os dados do schema `sensus` e trocar as variáveis na Vercel. Recomendado antes de dados reais em escala, por se tratar de dado sensível de saúde (LGPD, art. 11).
 
 ## Instrumento
