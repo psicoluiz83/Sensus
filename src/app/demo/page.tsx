@@ -17,7 +17,7 @@ const PERFIS = [
   {
     href: "/demo/colaborador",
     titulo: "Trabalhador",
-    texto: "Termo LGPD, questionário por etapas no celular e o botão de apoio psicológico. Um pedido feito aqui aparece na tela da clínica.",
+    texto: "Termo LGPD, questionário por etapas no celular e o botão de apoio psicológico. A sua resposta entra no painel do RH, e um pedido de apoio aparece na tela da clínica.",
     passo: "Experimente responder",
   },
 ];
@@ -28,7 +28,7 @@ export default function HubDemo() {
       <span className="eyebrow">Demonstração</span>
       <h1 className="mt-4 text-3xl sm:text-4xl">{EMPRESA_DEMO.nome}, uma empresa fictícia com 149 trabalhadores</h1>
       <p className="mt-3 max-w-3xl text-muted">
-        Os resultados foram calculados pelo motor de risco real do Sensus, a partir de 108 respostas sintéticas ao questionário de 73 perguntas. Alguns setores têm menos de 5 respostas, para você ver o agrupamento automático em ação.
+        Os resultados foram calculados pelo motor de risco real do Sensus, a partir de 108 respostas sintéticas ao questionário de 73 perguntas. Alguns setores têm menos de 5 respostas, para você ver o agrupamento automático em ação. Tudo o que você fizer aqui (respostas, ajustes, assinatura, plano de ação, pedidos de apoio) fica salvo neste navegador e é apagado todos os dias às 23:59.
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {PERFIS.map((p, i) => (

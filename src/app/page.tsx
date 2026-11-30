@@ -31,7 +31,7 @@ export default function Inicio() {
             <Link href="/demo" className="btn">Abrir a demonstração</Link>
             <Link href="/r/teste-sensus-2026" className="rounded-full border border-line px-5 py-3 font-bold hover:border-acc">Responder ao questionário de teste</Link>
           </div>
-          <p className="mt-3 text-sm text-muted">Versão de testes. A demonstração usa uma empresa fictícia; o questionário de teste grava respostas anônimas numa campanha de teste.</p>
+          <p className="mt-3 text-sm text-muted">Versão de testes. A demonstração usa uma empresa fictícia e guarda o que você fizer só neste navegador, com renovação todos os dias às 23:59. O questionário de teste grava respostas anônimas numa campanha de teste no servidor.</p>
         </section>
 
         <section className="grid gap-4 sm:grid-cols-3">

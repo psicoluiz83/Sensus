@@ -11,7 +11,7 @@ import { EMPRESA_DEMO, PERFIS } from "@/lib/demo/gerador";
 import { dimPorId } from "@/lib/instrumento";
 
 export default function PainelEmpresa() {
-  const { saida, resultados, estado, salvarPlano } = useDemo();
+  const { saida, resultados, estado, salvarPlano, respondentesPorGhe, respostasEnviadas } = useDemo();
   const grupos = useMemo(
     () => [...new Map(resultados.map((r) => [r.grupo.chave, r.grupo])).values()].sort((a, b) => (a.escopo === "EMPRESA" ? -1 : b.escopo === "EMPRESA" ? 1 : b.nRespondentes - a.nRespondentes)),
     [resultados],
@@ -47,6 +47,12 @@ export default function PainelEmpresa() {
         </Aviso>
       )}
 
+      {respostasEnviadas > 0 && (
+        <Aviso>
+          {respostasEnviadas === 1 ? "1 resposta enviada" : `${respostasEnviadas} respostas enviadas`} pelo questionário de teste deste navegador já {respostasEnviadas === 1 ? "entrou" : "entraram"} nos números abaixo, somadas às respostas fictícias e sob as mesmas regras de anonimato.
+        </Aviso>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Indicador rotulo="Adesão" valor={`${Math.round((100 * totalResp) / totalColab)}%`} detalhe={`${totalResp} de ${totalColab} trabalhadores`} />
         <Indicador rotulo="Grupos exibidos" valor={saida.agrupamento.grupos.length} detalhe={`${saida.agrupamento.ghesAgrupados.length} setores agrupados por anonimato`} />
@@ -60,13 +66,14 @@ export default function PainelEmpresa() {
           {PERFIS.map((p) => {
             const grupo = saida.agrupamento.grupos.find((g) => g.ghesIncluidos.includes(p.ghe.id));
             const isolado = grupo?.escopo === "GHE";
-            const pct = Math.round((100 * p.respondentes) / p.ghe.totalColaboradoresAtivos);
+            const resp = respondentesPorGhe.get(p.ghe.id) ?? 0;
+            const pct = Math.min(100, Math.round((100 * resp) / p.ghe.totalColaboradoresAtivos));
             return (
               <div key={p.ghe.id} className="grid grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 text-sm">
                 <span className="truncate">{p.ghe.nome}</span>
                 <div className="h-2 overflow-hidden rounded-full bg-surface2"><div className="h-full rounded-full" style={{ width: `${pct}%`, background: "var(--sensus)" }} /></div>
                 <span className="w-56 text-right text-xs text-muted">
-                  <span className="font-mono">{p.respondentes}/{p.ghe.totalColaboradoresAtivos}</span> · {isolado ? "resultado próprio" : `🔒 em ${grupo?.rotulo ?? "Geral"}`}
+                  <span className="font-mono">{resp}/{p.ghe.totalColaboradoresAtivos}</span> · {isolado ? "resultado próprio" : `🔒 em ${grupo?.rotulo ?? "Geral"}`}
                 </span>
               </div>
             );

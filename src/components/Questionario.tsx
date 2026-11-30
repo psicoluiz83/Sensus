@@ -17,10 +17,12 @@ interface Props {
   textoTeste?: string;
   onEnviar: (r: RespostaEnvio[]) => Promise<void>;
   onApoio: (d: { nome: string; contato: string; motivo: string }) => Promise<void>;
+  /** Conteúdo extra exibido na tela de conclusão. */
+  posEnvio?: React.ReactNode;
 }
 
 /** Questionário do trabalhador: mobile-first, por etapas, uma dimensão por tela. */
-export function Questionario({ empresa, setor, modoTeste, textoTeste, onEnviar, onApoio }: Props) {
+export function Questionario({ empresa, setor, modoTeste, textoTeste, onEnviar, onApoio, posEnvio }: Props) {
   const [etapa, setEtapa] = useState<"termo" | "filtro" | "itens" | "enviando" | "fim" | "erro">("termo");
   const [aceite, setAceite] = useState(false);
   const [filtro, setFiltro] = useState<boolean | null>(null);
@@ -182,6 +184,7 @@ export function Questionario({ empresa, setor, modoTeste, textoTeste, onEnviar, 
           <h1 className="text-2xl">Obrigado pela participação</h1>
           <p className="text-muted">Suas respostas foram gravadas sem nenhuma informação que identifique você, e o link de acesso foi invalidado. Os resultados serão analisados pela clínica parceira e apresentados somados, por grupo.</p>
           <p className="text-sm">Se precisar conversar com um psicólogo, use o botão abaixo a qualquer momento.</p>
+          {posEnvio}
         </section>
       )}
 
