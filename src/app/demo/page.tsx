@@ -27,7 +27,7 @@ export default function HubDemo() {
       <span className="eyebrow">Demonstração</span>
       <h1 className="mt-4 text-3xl sm:text-4xl">{EMPRESA_DEMO.nome}, uma empresa fictícia com 149 trabalhadores</h1>
       <p className="mt-3 max-w-3xl text-muted">
-        Os resultados foram calculados pelo motor de risco real do Sensus, a partir de 108 respostas sintéticas. Escolha um perfil no menu ou nos cartões abaixo. Tudo o que você fizer fica salvo neste navegador e é apagado todos os dias às 23:59.
+        No menu lateral, troque o plano simulado (Base, Profissional ou Integral) para ver quais módulos cada um libera; veja os <Link href="/planos" className="font-bold underline">planos e preços</Link>. Os resultados foram calculados pelo motor de risco real do Sensus, a partir de 108 respostas sintéticas. Escolha um perfil no menu ou nos cartões abaixo. Tudo o que você fizer fica salvo neste navegador e é apagado todos os dias às 23:59.
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {PERFIS.map((p, i) => (

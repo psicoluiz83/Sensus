@@ -9,12 +9,15 @@ import { Shell, type SecaoMenu } from "@/components/Shell";
 import { Marca } from "@/components/ui";
 import { ROTULO_PAPEL, msgErro, useAuth, type Papel } from "@/lib/auth";
 import { menuAdmin, menuClinica, menuEmpresa, menuLider } from "@/lib/menus";
+import { BloqueioPlano, GatePlano } from "@/components/Planos";
+import type { Modulo } from "@/lib/planos";
+import { usePathname } from "next/navigation";
 
-const MENUS: Record<Papel, () => SecaoMenu[]> = {
+const MENUS: Record<Papel, (m: Modulo[] | null) => SecaoMenu[]> = {
   SUPER_ADMIN: menuAdmin,
-  GESTOR_RH: () => menuEmpresa("/app/empresa"),
+  GESTOR_RH: (m) => menuEmpresa("/app/empresa", { modulos: m }),
   PSICOLOGO: () => menuClinica("/app/clinica"),
-  LIDER: () => menuLider("/app/lider"),
+  LIDER: (m) => menuLider("/app/lider", m),
 };
 
 export const INICIO: Record<Papel, string> = {
@@ -35,9 +38,33 @@ export function Guarda({ children }: { children: React.ReactNode }) {
   if (!perfil) return <SolicitarAcesso />;
   if (!perfil.ativo) return <Mensagem titulo="Acesso desativado" texto="Seu acesso foi desativado. Fale com a Sagitas se achar que é um engano." />;
 
+  return <Area>{children}</Area>;
+}
+
+/** Módulos do plano da empresa do usuário (null = todos). */
+function usePlanoEmpresa() {
+  const { sb, perfil } = useAuth();
+  const [modulos, setModulos] = useState<Modulo[] | null>(null);
+  useEffect(() => {
+    if (!perfil?.tenant_id) return;
+    sb.from("tenants").select("plano:planos(codigo, modulos)").eq("id", perfil.tenant_id).maybeSingle()
+      .then(({ data }) => {
+        const pl = (data as unknown as { plano: { modulos: Modulo[] } | { modulos: Modulo[] }[] | null } | null)?.plano;
+        setModulos((Array.isArray(pl) ? pl[0]?.modulos : pl?.modulos) ?? null);
+      });
+  }, [sb, perfil?.tenant_id]);
+  return modulos;
+}
+
+function Area({ children }: { children: React.ReactNode }) {
+  const { perfil } = useAuth();
+  const modulos = usePlanoEmpresa();
+  const caminho = usePathname();
+  if (!perfil) return null;
+  const liderBloqueado = perfil.role === "LIDER" && modulos && !modulos.includes("lider") && caminho.startsWith("/app/lider") && !caminho.endsWith("/ajuda");
   return (
     <Shell
-      secoes={MENUS[perfil.role]()}
+      secoes={MENUS[perfil.role](modulos)}
       contexto={
         <div className="rounded-xl bg-surface2 px-3 py-2.5 text-xs">
           <span className="block font-bold uppercase tracking-wider text-acc-ink">{ROTULO_PAPEL[perfil.role]}</span>
@@ -55,7 +82,9 @@ export function Guarda({ children }: { children: React.ReactNode }) {
       }
     >
       <GuiaRota />
-      {children}
+      {liderBloqueado ? <BloqueioPlano modulo="lider" hrefPlanos="/planos" /> : (
+        <GatePlano base="/app/empresa" modulos={perfil.role === "GESTOR_RH" ? modulos : null} hrefPlanos="/app/empresa/assinatura">{children}</GatePlano>
+      )}
     </Shell>
   );
 }

@@ -6,6 +6,7 @@ import { dimensoesMotor, perguntasMotor, MEDIDAS, dimPorId } from "@/lib/instrum
 import { aplicarAjusteClinico, calcularMatrizRisco, type RespostaBruta, type ResultadoDimensao, type SaidaMotor } from "@/lib/risco";
 import { ACOLHIMENTOS_DEMO, GHES_DEMO, PERFIS, gerarRespostasDemo } from "./gerador";
 import { modulosIniciais, type ModulosDemo } from "./modulosDemo";
+import type { CodigoPlano } from "@/lib/planos";
 
 export type StatusPlano = "PENDENTE" | "EM_ANDAMENTO" | "CONCLUIDO";
 export interface ItemPlano {
@@ -65,6 +66,8 @@ interface EstadoPersistido {
   respostasExtras: RespostaBruta[];
   /** Denúncias, afastamentos, capacitação, retorno e selo. */
   modulos: ModulosDemo;
+  /** Plano simulado na demonstração. */
+  planoContratado: CodigoPlano;
   /** Momento (ms) em que os dados de teste são apagados: as 23:59 do dia em que foram criados. */
   expiraEm: number;
 }
@@ -127,6 +130,7 @@ function estadoInicial(): EstadoPersistido {
     ],
     respostasExtras: [],
     modulos: modulosIniciais(),
+    planoContratado: "PROFISSIONAL",
     expiraEm: proximaRenovacao(),
   };
 }
@@ -167,6 +171,7 @@ interface Contexto {
   aferir: (id: string) => void;
   registrarParticipacao: (r: Omit<RegistroParticipacao, "id">) => void;
   mudarModulos: (f: (m: ModulosDemo) => ModulosDemo) => void;
+  definirPlano: (p: CodigoPlano) => void;
   reiniciar: () => void;
 }
 
@@ -324,6 +329,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       }), false),
     registrarParticipacao: (r) => muda((e) => ({ ...e, participacao: [{ ...r, id: `pt${Date.now()}` }, ...e.participacao] }), false),
     mudarModulos: (f) => muda((e) => ({ ...e, modulos: f(e.modulos) }), false),
+    definirPlano: (p) => muda((e) => ({ ...e, planoContratado: p }), false),
     reiniciar: () => {
       try {
         localStorage.removeItem(CHAVE);

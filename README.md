@@ -68,3 +68,5 @@ Todas as áreas (sistema e demonstração) usam menu lateral, com guia contextua
 | `/certificado/[codigo]`, `/selo/[codigo]` | qualquer pessoa | Verificação pública |
 
 Testes da migração 0004: `supabase/tests/produtos.sql`.
+
+

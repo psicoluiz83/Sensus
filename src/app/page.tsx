@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Topo } from "@/components/ui";
+import { MODULOS } from "@/lib/planos";
 
 const perfis = [
   { titulo: "Empresa (RH, SESMT, SST)", texto: "Cadastra setores e GHEs, dispara a pesquisa, acompanha a adesão e conduz o plano de ação com evidências.", href: "/demo/empresa" },
@@ -19,6 +20,7 @@ export default function Inicio() {
     <>
       <Topo>
         <a href="https://sagitas.com.br/sensus/" className="hidden rounded-full px-3 py-2 text-sm text-muted hover:text-ink sm:inline">Conheça o Sensus</a>
+        <Link href="/planos" className="hidden rounded-full px-3 py-2 text-sm text-muted hover:text-ink sm:inline">Planos</Link>
         <Link href="/entrar" className="rounded-full border border-line px-3 py-2 text-sm">Entrar</Link>
       </Topo>
       <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
@@ -53,6 +55,18 @@ export default function Inicio() {
                 <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-acc" />
                 <span>{g}</span>
               </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-16">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="text-2xl">Tudo o que a NR-1 pede, em um só lugar</h2>
+            <Link href="/planos" className="text-sm font-bold underline">Ver planos e preços</Link>
+          </div>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {MODULOS.filter((m) => m.id !== "ajuda").map((m) => (
+              <li key={m.id} className="card p-4 text-sm"><b className="block">{m.nome}</b><span className="text-muted">{m.descricao}</span></li>
             ))}
           </ul>
         </section>

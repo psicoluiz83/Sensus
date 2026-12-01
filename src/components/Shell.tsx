@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, type LucideIcon } from "lucide-react";
+import { Lock, Menu, X, type LucideIcon } from "lucide-react";
 import { BotaoTema } from "./BotaoTema";
 import { Logo } from "./ui";
 
@@ -17,6 +17,8 @@ export interface ItemMenu {
   selo?: string | number;
   /** Etiqueta "novo" ou similar. */
   etiqueta?: string;
+  /** Nome do plano que libera o módulo, quando o plano atual não inclui. */
+  bloqueado?: string;
 }
 export interface SecaoMenu {
   titulo?: string;
@@ -73,10 +75,11 @@ export function Shell({
                     href={item.href}
                     aria-current={on ? "page" : undefined}
                     className="group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors"
-                    style={{ background: on ? "var(--acc-soft)" : undefined, color: on ? "var(--acc-ink)" : "var(--muted)" }}
+                    style={{ background: on ? "var(--acc-soft)" : undefined, color: on ? "var(--acc-ink)" : "var(--muted)", opacity: item.bloqueado && !on ? 0.62 : 1 }}
                   >
                     <Icone size={18} strokeWidth={on ? 2.4 : 2} aria-hidden className="shrink-0" />
                     <span className="flex-1 truncate group-hover:text-ink" style={{ color: on ? "var(--acc-ink)" : undefined }}>{item.rotulo}</span>
+                    {item.bloqueado && <span title={`Disponível no plano ${item.bloqueado}`} className="flex items-center gap-1 text-[10px] font-semibold uppercase text-muted"><Lock size={12} aria-label={`Disponível no plano ${item.bloqueado}`} /></span>}
                     {item.etiqueta && <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase" style={{ background: "var(--acc)", color: "var(--on-acc)" }}>{item.etiqueta}</span>}
                     {item.selo !== undefined && item.selo !== 0 && item.selo !== "" && (
                       <span className="min-w-5 rounded-full px-1.5 text-center font-mono text-[11px] font-bold" style={{ background: "var(--acc)", color: "var(--on-acc)" }}>{item.selo}</span>

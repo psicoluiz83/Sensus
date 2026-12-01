@@ -1,13 +1,27 @@
 import {
-  Activity, BadgeCheck, BarChart3, Building2, ClipboardCheck, ClipboardList, Compass, FileArchive, GraduationCap, HandHeart,
+  Activity, BadgeCheck, CreditCard, BarChart3, Building2, ClipboardCheck, ClipboardList, Compass, FileArchive, GraduationCap, HandHeart,
   HeartHandshake, HelpCircle, Inbox, KeyRound, Landmark, LifeBuoy, Megaphone, Plug, ShieldAlert, Stethoscope, UserCog, Users,
   UsersRound, Wallet,
 } from "lucide-react";
 import type { SecaoMenu } from "@/components/Shell";
+import { moduloDaRota, planoMinimo, type Modulo } from "@/lib/planos";
+
+/** Marca como bloqueados os itens cujo módulo não está no plano. */
+function aplicarPlano(secoes: SecaoMenu[], base: string, modulos?: Modulo[] | null): SecaoMenu[] {
+  if (!modulos) return secoes;
+  return secoes.map((s) => ({
+    ...s,
+    itens: s.itens.map((i) => {
+      const seg = i.href === base ? undefined : i.href.slice(base.length + 1).split("/")[0];
+      const m = moduloDaRota(seg);
+      return m && !modulos.includes(m) ? { ...i, bloqueado: planoMinimo(m).nome } : i;
+    }),
+  }));
+}
 
 /** Menu da empresa (RH, SESMT, SST). As mesmas rotas valem para /app/empresa e /demo/empresa. */
-export function menuEmpresa(b: string, extra: { denunciasNovas?: number } = {}): SecaoMenu[] {
-  return [
+export function menuEmpresa(b: string, extra: { denunciasNovas?: number; modulos?: Modulo[] | null } = {}): SecaoMenu[] {
+  return aplicarPlano([
     { itens: [{ href: b, rotulo: "Jornada NR-1", icone: Compass, exato: true }] },
     {
       titulo: "Diagnóstico",
@@ -43,8 +57,14 @@ export function menuEmpresa(b: string, extra: { denunciasNovas?: number } = {}):
         { href: `${b}/integracoes`, rotulo: "Integração SST e PGR", icone: Plug },
       ],
     },
-    { titulo: "Ajuda", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] },
-  ];
+    {
+      titulo: "Conta",
+      itens: [
+        { href: `${b}/assinatura`, rotulo: "Meu plano", icone: CreditCard },
+        { href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle },
+      ],
+    },
+  ], b, extra.modulos);
 }
 
 /** Menu da clínica parceira (psicólogo). */
@@ -66,7 +86,8 @@ export function menuClinica(b: string, extra: { escutaNovas?: number; denunciasN
   ];
 }
 
-export function menuLider(b: string): SecaoMenu[] {
+export function menuLider(b: string, modulos?: Modulo[] | null): SecaoMenu[] {
+  if (modulos && !modulos.includes("lider")) return [{ itens: [{ href: b, rotulo: "Minha equipe", icone: Users, exato: true, bloqueado: planoMinimo("lider").nome }] }, { titulo: "Ajuda", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] }];
   return [
     { itens: [{ href: b, rotulo: "Minha equipe", icone: Users, exato: true }] },
     { titulo: "Desenvolvimento", itens: [{ href: `${b}/capacita`, rotulo: "Cursos para líderes", icone: GraduationCap }] },

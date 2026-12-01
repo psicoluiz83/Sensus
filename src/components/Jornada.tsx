@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, ChevronDown, Circle, CircleDashed, Scale } from "lucide-react";
+import { ArrowRight, BellRing, CheckCircle2, ChevronDown, Circle, CircleDashed, Lock, Scale } from "lucide-react";
 import { montarJornada, progresso, type DadosJornada, type Etapa } from "@/lib/jornada";
 
 const ICONE = {
@@ -12,7 +12,9 @@ const ICONE = {
 } as const;
 
 /** Página inicial guiada do RH: progresso, próximo passo e as etapas do ciclo NR-1. */
-export function JornadaNR1({ dados, base }: { dados: DadosJornada; base: string }) {
+export interface Pendencia { texto: string; rota: string; urgente?: boolean }
+
+export function JornadaNR1({ dados, base, bloqueio, pendencias = [] }: { dados: DadosJornada; base: string; bloqueio?: (rota: string) => string | null; pendencias?: Pendencia[] }) {
   const etapas = montarJornada(dados);
   const { pct, proxima } = progresso(etapas);
   const [abertaId, setAbertaId] = useState<string | null>(proxima?.id ?? null);
@@ -54,12 +56,28 @@ export function JornadaNR1({ dados, base }: { dados: DadosJornada; base: string 
         </div>
       </section>
 
+      {pendencias.length > 0 && (
+        <section className="card p-5">
+          <h2 className="flex items-center gap-2 text-base"><BellRing size={18} className="text-acc-ink" /> Pendências</h2>
+          <ul className="mt-3 divide-y divide-[var(--line)]">
+            {pendencias.map((p, i) => (
+              <li key={i}>
+                <Link href={base + p.rota} className="flex items-center justify-between gap-3 py-2.5 text-sm hover:text-acc-ink">
+                  <span className="flex items-center gap-2"><span className="h-2 w-2 shrink-0 rounded-full" style={{ background: p.urgente ? "var(--risco-critico)" : "var(--risco-medio)" }} />{p.texto}</span>
+                  <ArrowRight size={15} className="shrink-0 text-muted" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {fases.map((f) => (
         <section key={f}>
           <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.14em] text-muted">{f}</h2>
           <ol className="space-y-2">
             {etapas.filter((e) => e.fase === f).map((e) => (
-              <LinhaEtapa key={e.id} e={e} n={etapas.indexOf(e) + 1} base={base} aberta={abertaId === e.id} alternar={() => setAbertaId(abertaId === e.id ? null : e.id)} destaque={proxima?.id === e.id} />
+              <LinhaEtapa key={e.id} e={e} n={etapas.indexOf(e) + 1} base={base} aberta={abertaId === e.id} alternar={() => setAbertaId(abertaId === e.id ? null : e.id)} destaque={proxima?.id === e.id} plano={bloqueio?.(e.rota) ?? null} />
             ))}
           </ol>
         </section>
@@ -68,7 +86,7 @@ export function JornadaNR1({ dados, base }: { dados: DadosJornada; base: string 
   );
 }
 
-function LinhaEtapa({ e, n, base, aberta, alternar, destaque }: { e: Etapa; n: number; base: string; aberta: boolean; alternar: () => void; destaque: boolean }) {
+function LinhaEtapa({ e, n, base, aberta, alternar, destaque, plano }: { e: Etapa; n: number; base: string; aberta: boolean; alternar: () => void; destaque: boolean; plano: string | null }) {
   const { I, cor, rot } = ICONE[e.situacao];
   return (
     <li className="card overflow-hidden" style={destaque ? { borderColor: "var(--acc)" } : undefined}>
@@ -78,6 +96,7 @@ function LinhaEtapa({ e, n, base, aberta, alternar, destaque }: { e: Etapa; n: n
           <span className="block font-semibold"><span className="mr-1.5 font-mono text-xs text-muted">{String(n).padStart(2, "0")}</span>{e.titulo}</span>
           <span className="block text-xs text-muted">{e.detalhe}</span>
         </span>
+        {plano && <span className="flex items-center gap-1 rounded-full bg-surface2 px-2 py-0.5 text-[11px] font-bold text-muted"><Lock size={11} /> Plano {plano}</span>}
         {destaque && <span className="hidden rounded-full px-2 py-0.5 text-[11px] font-bold sm:inline" style={{ background: "var(--acc-soft)", color: "var(--acc-ink)" }}>Próximo passo</span>}
         <ChevronDown size={18} aria-hidden className="shrink-0 text-muted transition-transform" style={{ transform: aberta ? "rotate(180deg)" : undefined }} />
       </button>

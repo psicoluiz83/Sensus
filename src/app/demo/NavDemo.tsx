@@ -9,6 +9,8 @@ import { Shell, type SecaoMenu } from "@/components/Shell";
 import { useDemo } from "@/lib/demo/estado";
 import { EMPRESA_DEMO } from "@/lib/demo/gerador";
 import { menuClinica, menuEmpresa, menuLider } from "@/lib/menus";
+import { BloqueioPlano, GatePlano } from "@/components/Planos";
+import { PLANOS, planoMinimo, planoPorCodigo, reais, type CodigoPlano, type Modulo } from "@/lib/planos";
 
 const PERFIS = [
   { id: "empresa", rotulo: "Empresa (RH, SESMT)" },
@@ -17,14 +19,14 @@ const PERFIS = [
   { id: "colaborador", rotulo: "Trabalhador" },
 ] as const;
 
-const menuTrabalhador = (b: string): SecaoMenu[] => [
+const menuTrabalhador = (b: string, modulos: Modulo[]): SecaoMenu[] => [
   {
     titulo: "Trabalhador",
     itens: [
       { href: b, rotulo: "Responder à pesquisa", icone: ClipboardPen, exato: true },
       { href: `${b}/apoio`, rotulo: "Pedir apoio psicológico", icone: HandHeart },
-      { href: `${b}/denuncia`, rotulo: "Canal de denúncias", icone: ShieldAlert },
-      { href: `${b}/cursos`, rotulo: "Cursos", icone: GraduationCap },
+      { href: `${b}/denuncia`, rotulo: "Canal de denúncias", icone: ShieldAlert, bloqueado: modulos.includes("denuncias") ? undefined : planoMinimo("denuncias").nome },
+      { href: `${b}/cursos`, rotulo: "Cursos", icone: GraduationCap, bloqueado: modulos.includes("capacita") ? undefined : planoMinimo("capacita").nome },
     ],
   },
 ];
@@ -33,7 +35,8 @@ const menuTrabalhador = (b: string): SecaoMenu[] => [
 export function NavDemo({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
   const router = useRouter();
-  const { reiniciar, estado, salvo } = useDemo();
+  const { reiniciar, estado, salvo, definirPlano } = useDemo();
+  const modulos = planoPorCodigo.get(estado.planoContratado)!.modulos;
   const [pronto, setPronto] = useState(false);
   useEffect(() => setPronto(true), []);
   if (caminho === "/demo/inventario" || caminho.startsWith("/demo/certificado")) return <>{children}</>;
@@ -42,10 +45,10 @@ export function NavDemo({ children }: { children: React.ReactNode }) {
   const novasDen = estado.modulos.denuncias.filter((d) => d.status === "RECEBIDA").length;
   const novasEsc = estado.acolhimentos.filter((a) => a.status === "NOVA").length;
   const secoes: SecaoMenu[] =
-    perfil === "empresa" ? menuEmpresa("/demo/empresa", { denunciasNovas: estado.modulos.operador === "EMPRESA" ? novasDen : 0 })
+    perfil === "empresa" ? menuEmpresa("/demo/empresa", { denunciasNovas: estado.modulos.operador === "EMPRESA" ? novasDen : 0, modulos })
     : perfil === "clinica" ? menuClinica("/demo/clinica", { escutaNovas: novasEsc, denunciasNovas: estado.modulos.operador === "CLINICA" ? novasDen : 0 })
-    : perfil === "lider" ? menuLider("/demo/lider")
-    : perfil === "colaborador" ? menuTrabalhador("/demo/colaborador")
+    : perfil === "lider" ? menuLider("/demo/lider", modulos)
+    : perfil === "colaborador" ? menuTrabalhador("/demo/colaborador", modulos)
     : [{ titulo: "Demonstração", itens: [{ href: "/demo", rotulo: "Início da demonstração", icone: Home, exato: true }] }, { titulo: "Escolha um perfil", itens: [
         { href: "/demo/empresa", rotulo: "Empresa (RH, SESMT)", icone: BookOpen },
         { href: "/demo/clinica", rotulo: "Clínica parceira", icone: BookOpen },
@@ -74,6 +77,12 @@ export function NavDemo({ children }: { children: React.ReactNode }) {
               {PERFIS.map((p) => <option key={p.id} value={p.id}>{p.rotulo}</option>)}
             </select>
           </label>
+          <label className="block rounded-xl border border-line px-3 py-2 text-xs">
+            <span className="flex items-center justify-between font-bold uppercase tracking-wider text-muted">Plano simulado <Link href="/planos" className="normal-case tracking-normal underline">comparar</Link></span>
+            <select value={estado.planoContratado} onChange={(e) => definirPlano(e.target.value as CodigoPlano)} className="mt-1 w-full bg-transparent text-sm font-semibold text-ink">
+              {PLANOS.map((p) => <option key={p.codigo} value={p.codigo}>{p.nome} · {reais(p.preco)}/mês</option>)}
+            </select>
+          </label>
           <p className="px-1 text-xs text-muted">{EMPRESA_DEMO.nome} · empresa fictícia</p>
         </div>
       }
@@ -87,7 +96,16 @@ export function NavDemo({ children }: { children: React.ReactNode }) {
       }
     >
       <GuiaRota />
-      {children}
+      <GateDemo perfil={perfil} modulos={modulos} definirPlano={definirPlano}>{children}</GateDemo>
     </Shell>
   );
+}
+
+function GateDemo({ perfil, modulos, definirPlano, children }: { perfil: string; modulos: Modulo[]; definirPlano: (c: CodigoPlano) => void; children: React.ReactNode }) {
+  const caminho = usePathname();
+  const testar = (c: CodigoPlano) => definirPlano(c);
+  if (perfil === "lider" && !modulos.includes("lider") && !caminho.endsWith("/ajuda")) return <BloqueioPlano modulo="lider" hrefPlanos="/planos" onTestar={testar} />;
+  if (perfil === "colaborador" && caminho.startsWith("/demo/colaborador/denuncia") && !modulos.includes("denuncias")) return <BloqueioPlano modulo="denuncias" hrefPlanos="/planos" onTestar={testar} />;
+  if (perfil === "colaborador" && caminho.startsWith("/demo/colaborador/cursos") && !modulos.includes("capacita")) return <BloqueioPlano modulo="capacita" hrefPlanos="/planos" onTestar={testar} />;
+  return <GatePlano base="/demo/empresa" modulos={modulos} hrefPlanos="/demo/empresa/assinatura" onTestar={testar}>{children}</GatePlano>;
 }
