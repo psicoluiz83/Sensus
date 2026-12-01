@@ -12,13 +12,13 @@ const COLUNAS: { id: StatusPlano; nome: string }[] = [
   { id: "CONCLUIDO", nome: "Concluído" },
 ];
 
-const vazio = { dimensaoId: "", grupo: "", oQue: "", porQue: "", quem: "", quando: "", como: "" };
+const vazio: { dimensaoId: string; grupo: string; oQue: string; porQue: string; quem: string; quando: string; como: string; linhaBase?: number } = { dimensaoId: "", grupo: "", oQue: "", porQue: "", quem: "", quando: "", como: "" };
 
 /** Plano de ação 5W2H em quadro Kanban. */
-export function Kanban({ itens, onChange, riscos }: { itens: ItemPlano[]; onChange: (i: ItemPlano[]) => void; riscos: ResultadoDimensao[] }) {
+export function Kanban({ itens, onChange, riscos, onAferir }: { itens: ItemPlano[]; onChange: (i: ItemPlano[]) => void; riscos: ResultadoDimensao[]; onAferir?: (id: string) => void }) {
   const [novo, setNovo] = useState<typeof vazio | null>(null);
   const mover = (id: string, status: StatusPlano) =>
-    onChange(itens.map((i) => (i.id === id ? { ...i, status, evidencia: status === "CONCLUIDO" ? i.evidencia ?? "evidencia-exemplo.pdf" : i.evidencia } : i)));
+    onChange(itens.map((i) => (i.id === id ? { ...i, status, evidencia: status === "CONCLUIDO" ? i.evidencia ?? "evidencia-exemplo.pdf" : i.evidencia, concluidoEm: status === "CONCLUIDO" ? new Date().toISOString().slice(0, 10) : undefined } : i)));
 
   const prioridades = riscos
     .filter((r) => r.tipo === "FATOR_RISCO" && (r.nivelRisco === "ALTO" || r.nivelRisco === "CRITICO"))
@@ -35,6 +35,7 @@ export function Kanban({ itens, onChange, riscos }: { itens: ItemPlano[]; onChan
       quem: "",
       quando: "",
       como: m ? `${m.descricao} Medida ${ROTULO_HIERARQUIA[m.hierarquia].toLowerCase()}. Aferição: ${m.indicador_eficacia}.` : "",
+      linhaBase: r.mediaScore,
     });
   }
 
@@ -76,6 +77,20 @@ export function Kanban({ itens, onChange, riscos }: { itens: ItemPlano[]; onChan
                       <summary className="cursor-pointer text-muted">Como fazer</summary>
                       <p className="mt-1">{i.como}</p>
                     </details>
+                    {i.status === "CONCLUIDO" && i.linhaBase !== undefined && onAferir && (
+                      <div className="mt-2 rounded-lg border border-line p-2 text-xs">
+                        {i.eficacia ? (
+                          <>
+                            <b style={{ color: i.eficacia === "EFICAZ" ? "var(--risco-baixo)" : i.eficacia === "PARCIAL" ? "var(--risco-medio)" : "var(--risco-critico)" }}>
+                              {i.eficacia === "EFICAZ" ? "Eficaz" : i.eficacia === "PARCIAL" ? "Parcialmente eficaz" : "Ineficaz: rever a ação"}
+                            </b>
+                            <span className="block font-mono">Exposição: {i.linhaBase.toFixed(2)} → {i.resultado?.toFixed(2)}</span>
+                          </>
+                        ) : (
+                          <button type="button" onClick={() => onAferir(i.id)} className="underline">Simular aferição de eficácia (pulso 90 dias depois)</button>
+                        )}
+                      </div>
+                    )}
                     <div className="mt-3 flex flex-wrap gap-1.5">
                       {COLUNAS.filter((x) => x.id !== i.status).map((x) => (
                         <button key={x.id} type="button" onClick={() => mover(i.id, x.id)} className="rounded-full border border-line px-2.5 py-1 text-xs hover:border-acc">

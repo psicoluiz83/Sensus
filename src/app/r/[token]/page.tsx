@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Questionario } from "@/components/Questionario";
 import { criarClienteNavegador } from "@/lib/supabase/client";
 
@@ -11,11 +12,15 @@ interface Campanha {
   empresa: string;
   setor: string;
   codigo_acolhimento: string;
+  tipo: string;
+  dimensoes: string[] | null;
+  coletivo: boolean;
 }
 
 /** Questionário real: abre pelo token (convite de uso único ou QR Code do setor) e grava via RPC. */
 export default function ResponderPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = use(params);
+  const busca = useSearchParams();
   const [camp, setCamp] = useState<Campanha | null>(null);
   const [erro, setErro] = useState<string | null>(null);
 
@@ -45,6 +50,8 @@ export default function ResponderPage({ params }: { params: Promise<{ token: str
       empresa={camp.empresa}
       setor={camp.setor}
       modoTeste={teste}
+      dimensoes={camp.dimensoes}
+      totem={camp.coletivo && busca.get("modo") === "tablet"}
       textoTeste="Campanha de teste do Sensus: as respostas são gravadas de verdade no banco, sem nada que identifique você."
       onEnviar={async (respostas) => {
         const { error } = await criarClienteNavegador().rpc("registrar_respostas", {

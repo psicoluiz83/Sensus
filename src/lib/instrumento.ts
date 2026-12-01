@@ -74,3 +74,10 @@ export const ROTULO_HIERARQUIA: Record<MedidaInstrumento["hierarquia"], string> 
   ADMINISTRATIVA: "Administrativa",
   INDIVIDUAL: "Individual",
 };
+
+export interface AcaoLideranca {
+  dimensao_id: string;
+  texto: string;
+  ordem: number;
+}
+export const ACOES_LIDERANCA = (dados as unknown as { acoes_lideranca: AcaoLideranca[] }).acoes_lideranca;

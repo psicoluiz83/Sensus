@@ -19,6 +19,7 @@ export default function Inicio() {
     <>
       <Topo>
         <a href="https://sagitas.com.br/sensus/" className="hidden rounded-full px-3 py-2 text-sm text-muted hover:text-ink sm:inline">Conheça o Sensus</a>
+        <Link href="/entrar" className="rounded-full border border-line px-3 py-2 text-sm">Entrar</Link>
       </Topo>
       <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <section className="py-16 sm:py-24">
@@ -31,6 +32,7 @@ export default function Inicio() {
             <Link href="/demo" className="btn">Abrir a demonstração</Link>
             <Link href="/r/teste-sensus-2026" className="rounded-full border border-line px-5 py-3 font-bold hover:border-acc">Responder ao questionário de teste</Link>
           </div>
+          <p className="mt-4 text-sm">Micro ou pequena empresa? Use o <Link href="/essencial" className="font-bold underline">Sensus Essencial</Link>, grátis até 10 trabalhadores.</p>
           <p className="mt-3 text-sm text-muted">Versão de testes. A demonstração usa uma empresa fictícia e guarda o que você fizer só neste navegador, com renovação todos os dias às 23:59. O questionário de teste grava respostas anônimas numa campanha de teste no servidor.</p>
         </section>
 

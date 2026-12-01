@@ -238,7 +238,7 @@ join (values
   ('ASS',2,'Fui alvo de gritos, ofensas, ameaças de demissão ou intimidação.',false),
   ('ASS',3,'Fui isolado(a), ignorado(a) ou tive tarefas retiradas sem justificativa, de forma repetida.',false),
   ('ASS',4,'Recebi comentários, contatos, convites ou propostas de natureza sexual que não desejava.',false),
-  ('ASS',5,'Sofri discriminação por gênero, raça, idade, orientação sexual, religião, deficiência ou outra condição.',false),
+  ('ASS',5,'Sofri discriminação por gênero, raça, idade, orientação sexual, religião, deficiência, nacionalidade ou outra condição.',false),
   ('ASS',6,'Presenciei colegas sendo alvo de humilhação, assédio ou discriminação.',false),
 
   ('EMO',1,'Meu trabalho me coloca em contato com sofrimento, conflitos ou agressividade de outras pessoas.',false),

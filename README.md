@@ -35,3 +35,19 @@ Vercel, projeto `sensus` (time luiz-77be), integração Git com este repositóri
 
 ## Variáveis de ambiente
 Ver `.env.example`. `SUPABASE_SERVICE_ROLE_KEY` só no servidor; ela é usada pelo motor de consolidação e nunca vai ao navegador.
+
+## Áreas do sistema (etapas 1, 2 e 4 do plano)
+| Rota | Quem usa | O que faz |
+|---|---|---|
+| `/entrar`, `/redefinir` | todos | Login, criação de conta, recuperação de senha e verificação em duas etapas (TOTP) |
+| `/app` | conta nova | Solicitação de acesso; a Sagitas aprova e define o perfil |
+| `/app/admin` | Super Admin | Acessos, empresas, clínicas e usuários |
+| `/app/empresa` | RH / SST | Painel, setores (com importação de planilha), campanhas (QR Code, cartazes, convites por WhatsApp, SMS e e-mail), plano de ação com evidências e Ciclo de Eficácia, pulsos com tendência, participação e Dossiê do Auditor |
+| `/app/clinica` | Psicólogo | Fila, consolidação pelo motor, auditoria com ajuste justificado, PDF do inventário com SHA-256 e assinatura, canal de escuta |
+| `/app/lider` | Liderança | Resultado agregado da própria equipe e ações práticas por fator |
+| `/r/[token]` | trabalhador | Questionário acessível: 4 idiomas, leitura em voz alta, escala com ícones, letra maior, VLibras, modo tablet (`?modo=tablet`) |
+| `/dossie/[token]` | auditor | Dossiê somente leitura, com prazo e registro de acesso |
+| `/essencial` | ME e EPP | Avaliação preliminar gratuita (até 10 trabalhadores), sem login |
+| `/demo` | visitante | Demonstração com dados no navegador, renovada às 23:59 |
+
+O primeiro Super Admin é criado pela tabela `sensus.admins_pre_autorizados`, preenchida direto no banco (nunca no repositório): ao solicitar acesso, o e-mail listado vira Super Admin.

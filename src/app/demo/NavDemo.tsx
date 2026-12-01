@@ -9,6 +9,7 @@ import { useDemo } from "@/lib/demo/estado";
 const LINKS = [
   { href: "/demo/empresa", rotulo: "Empresa (RH)" },
   { href: "/demo/clinica", rotulo: "Clínica" },
+  { href: "/demo/lider", rotulo: "Liderança" },
   { href: "/demo/colaborador", rotulo: "Trabalhador" },
 ];
 

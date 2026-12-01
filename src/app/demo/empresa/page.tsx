@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { Checklist } from "@/components/Checklist";
 import { Kanban } from "@/components/Kanban";
+import { PulsosDemo } from "./PulsosDemo";
+import { checklistNR1 } from "@/lib/dossie";
 import { MatrizRisco } from "@/components/MatrizRisco";
 import { RadarDimensoes } from "@/components/RadarDimensoes";
 import { Aviso, Cartao, Indicador, ROTULO_ALERTA, SeloNivel } from "@/components/ui";
@@ -11,7 +14,7 @@ import { EMPRESA_DEMO, PERFIS } from "@/lib/demo/gerador";
 import { dimPorId } from "@/lib/instrumento";
 
 export default function PainelEmpresa() {
-  const { saida, resultados, estado, salvarPlano, respondentesPorGhe, respostasEnviadas } = useDemo();
+  const { saida, resultados, estado, salvarPlano, respondentesPorGhe, respostasEnviadas, aferir, registrarParticipacao } = useDemo();
   const grupos = useMemo(
     () => [...new Map(resultados.map((r) => [r.grupo.chave, r.grupo])).values()].sort((a, b) => (a.escopo === "EMPRESA" ? -1 : b.escopo === "EMPRESA" ? 1 : b.nRespondentes - a.nRespondentes)),
     [resultados],
@@ -131,7 +134,35 @@ export default function PainelEmpresa() {
       </Cartao>
 
       <Cartao titulo="Plano de ação (5W2H)">
-        <Kanban itens={estado.plano} onChange={salvarPlano} riscos={particao} />
+        <Kanban itens={estado.plano} onChange={salvarPlano} riscos={particao} onAferir={aferir} />
+      </Cartao>
+
+      <PulsosDemo />
+
+      <Cartao titulo="Dossiê do Auditor: prontidão para a fiscalização">
+        <Checklist
+          comAcoes={false}
+          itens={checklistNR1({
+            ghes: PERFIS.map(() => ({ ativo: true, descricao_atividades: "ok", descricao_processos_ambientes: "ok" })),
+            avaliacaoConsolidada: true,
+            inventario: estado.assinatura ? { status: "VALIDADO_E_ASSINADO", revisar_ate: new Date(Date.now() + 730 * 864e5).toISOString().slice(0, 10) } : { status: "EM_ANALISE_CLINICA", revisar_ate: null },
+            riscosAltos: particao.filter((r) => r.tipo === "FATOR_RISCO" && r.nivelRisco !== "BAIXO").map((r) => ({ id: `${r.grupo.chave}${r.dimensaoId}`, temAcao: estado.plano.some((p) => p.dimensaoId === r.dimensaoId && p.grupo === r.grupo.rotulo) })),
+            planos: estado.plano.map((p) => ({
+              status: p.status, quando_prazo: p.quando, url_evidencia_storage: p.evidencia ?? null, dimensao_id: p.dimensaoId,
+              // na demonstração, a ação concluída conta como concluída há 90 dias, para liberar a aferição
+              concluido_em: p.concluidoEm ? new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10) : null,
+              eficacia: p.eficacia ?? "PENDENTE",
+            })),
+            participacao: estado.participacao.map((x) => ({ tipo: x.tipo, data_registro: x.data })),
+            canalEscutaAtivo: true,
+            ultimoPulso: new Date(Date.now() - 75 * 864e5).toISOString().slice(0, 10),
+          })}
+        />
+        <div className="mt-4 flex flex-wrap gap-2 text-sm">
+          {!estado.participacao.some((x) => x.tipo === "GRUPO_FOCAL") && <button type="button" className="rounded-full border border-line px-3 py-1.5" onClick={() => registrarParticipacao({ tipo: "GRUPO_FOCAL", data: new Date().toISOString().slice(0, 10), descricao: "Grupo focal com o Atendimento sobre exigências emocionais.", participantes: 8 })}>+ Registrar grupo focal (exemplo)</button>}
+          {!estado.participacao.some((x) => x.tipo === "COMUNICACAO_RESULTADOS") && <button type="button" className="rounded-full border border-line px-3 py-1.5" onClick={() => registrarParticipacao({ tipo: "COMUNICACAO_RESULTADOS", data: new Date().toISOString().slice(0, 10), descricao: "Apresentação dos resultados e do plano de ação em reunião geral.", participantes: 96 })}>+ Registrar comunicação dos resultados (exemplo)</button>}
+        </div>
+        <p className="mt-3 text-xs text-muted">No sistema real, o dossiê gera um link temporário para o auditor ou perito, com inventário, plano, evidências, participação e trilha de auditoria, e registra cada acesso.</p>
       </Cartao>
 
       <Cartao titulo="Inventário de Riscos Psicossociais">

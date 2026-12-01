@@ -872,7 +872,7 @@
    "codigo": "ASS.5",
    "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
    "ordem": 5,
-   "texto": "Sofri discriminação por gênero, raça, idade, orientação sexual, religião, deficiência ou outra condição.",
+   "texto": "Sofri discriminação por gênero, raça, idade, orientação sexual, religião, deficiência, nacionalidade ou outra condição.",
    "invertida": false
   },
   {
@@ -1219,6 +1219,263 @@
    "descricao": "Construção coletiva de acordos de convivência e cooperação.",
    "indicador_eficacia": "Nova medição da dimensão",
    "ordem": 2
+  }
+ ],
+ "acoes_lideranca": [
+  {
+   "dimensao_id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "texto": "Revise com a equipe a lista de tarefas da semana e combine o que pode ser adiado, delegado ou eliminado.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "texto": "Antes de aceitar uma demanda nova, pergunte o prazo real e negocie com quem pediu.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "657ca1a7-d7bd-4a6b-aab5-1a41f03a327f",
+   "texto": "Acompanhe horas extras e pausas não feitas; leve os números à gerência quando o volume for estrutural.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "dfd5aad2-2f5c-4cca-a414-7cd2f784cf95",
+   "texto": "Converse individualmente sobre o que cada pessoa gostaria de aprender ou assumir.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "dfd5aad2-2f5c-4cca-a414-7cd2f784cf95",
+   "texto": "Distribua tarefas de melhoria ou projetos curtos nos períodos de menor demanda.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "dfd5aad2-2f5c-4cca-a414-7cd2f784cf95",
+   "texto": "Faça rodízio de funções quando o trabalho for repetitivo.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "texto": "Deixe a equipe decidir a ordem das tarefas sempre que o resultado final não mudar.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "texto": "Consulte quem executa antes de mudar métodos, metas ou ferramentas.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "cffde378-7170-44f8-9843-2d5bd48d4a48",
+   "texto": "Combine regras claras para pausas curtas, sem precisar pedir permissão a cada vez.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "0418325c-4577-4438-aa43-74ef96aa01f1",
+   "texto": "Escreva com cada pessoa, em uma página, as suas responsabilidades principais.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "0418325c-4577-4438-aa43-74ef96aa01f1",
+   "texto": "Explique como o desempenho é avaliado e dê retorno pelo menos uma vez por mês.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "0418325c-4577-4438-aa43-74ef96aa01f1",
+   "texto": "Quando duas pessoas pedirem coisas diferentes, defina a prioridade e comunique.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "texto": "Reserve 15 minutos semanais com cada pessoa para dificuldades e pedidos de ajuda.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "texto": "Garanta que ferramentas, acessos e informações estejam disponíveis antes de cobrar resultado.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "e1514775-61d1-493a-ae1e-568db825fd63",
+   "texto": "Incentive a ajuda entre colegas e reconheça quem apoia o time.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "2c72480a-fb46-4069-9d16-5e0e93830beb",
+   "texto": "Dê retorno sobre o que foi bem feito, de forma específica e no mesmo dia.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "2c72480a-fb46-4069-9d16-5e0e93830beb",
+   "texto": "Torne públicos os resultados da equipe e quem contribuiu para eles.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "2c72480a-fb46-4069-9d16-5e0e93830beb",
+   "texto": "Converse sobre perspectivas de crescimento e leve pedidos de reajuste à gerência.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "e0f9eb13-733c-4b65-876f-98baf1e82aca",
+   "texto": "Explique o critério de decisões que afetam a equipe (escalas, folgas, promoções).",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "e0f9eb13-733c-4b65-876f-98baf1e82aca",
+   "texto": "Aplique as mesmas regras a todos e evite exceções sem justificativa.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "e0f9eb13-733c-4b65-876f-98baf1e82aca",
+   "texto": "Ouça os dois lados antes de decidir um conflito e registre o combinado.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "ede83443-7091-4b01-b27d-9612addc6ba0",
+   "texto": "Comunique mudanças com antecedência, explicando o motivo e o que muda para cada um.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "ede83443-7091-4b01-b27d-9612addc6ba0",
+   "texto": "Envolva a equipe no planejamento da mudança e teste antes de aplicar a todos.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "ede83443-7091-4b01-b27d-9612addc6ba0",
+   "texto": "Garanta tempo e treinamento para adaptação a sistemas, processos ou metas novas.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "efe4ab27-a578-4c90-baca-9e6ac4237e5f",
+   "texto": "Trate conflitos cedo, em conversa reservada, antes que se agravem.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "efe4ab27-a578-4c90-baca-9e6ac4237e5f",
+   "texto": "Construa com a equipe acordos de convivência e retome-os quando forem quebrados.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "efe4ab27-a578-4c90-baca-9e6ac4237e5f",
+   "texto": "Não tolere piadas, apelidos ou exclusões; atitudes repetidas podem configurar assédio.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "8547ac66-2b09-44a8-9388-1fe577d4d266",
+   "texto": "Defina um canal oficial para avisos e evite informações importantes só no boca a boca.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "8547ac66-2b09-44a8-9388-1fe577d4d266",
+   "texto": "Faça uma passagem de turno estruturada, com o que ficou pendente.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "8547ac66-2b09-44a8-9388-1fe577d4d266",
+   "texto": "Confirme que todos entenderam as informações importantes, inclusive quem está em campo.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "d26cfa68-ef6d-405e-8bad-26d3c04359f2",
+   "texto": "Mantenha contato regular com quem trabalha a distância ou sozinho, não só para cobrar.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "d26cfa68-ef6d-405e-8bad-26d3c04359f2",
+   "texto": "Respeite o horário de descanso: evite mensagens de trabalho fora da jornada.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "d26cfa68-ef6d-405e-8bad-26d3c04359f2",
+   "texto": "Garanta um protocolo claro de ajuda em emergência para quem trabalha isolado.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "193eb84c-d617-4f3f-ac93-d04d8042f67a",
+   "texto": "Depois de um evento violento ou traumático, acolha a equipe no mesmo dia e acione o apoio psicológico.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "193eb84c-d617-4f3f-ac93-d04d8042f67a",
+   "texto": "Registre toda agressão ou ameaça e leve à segurança do trabalho.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "193eb84c-d617-4f3f-ac93-d04d8042f67a",
+   "texto": "Revise com a equipe o que pode ser mudado para reduzir a exposição a situações de risco.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "texto": "Deixe claro, em palavras simples, que humilhação, assédio e discriminação não são tolerados.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "texto": "Divulgue o canal de denúncias e garanta que ninguém sofra retaliação por usá-lo.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "04eacea2-82ff-4ade-b5ec-8929b9306432",
+   "texto": "Se souber de um caso, não investigue sozinho: encaminhe ao canal e à área responsável.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "e546eb10-8107-44b9-9abb-03df2f275922",
+   "texto": "Combine pausas depois de atendimentos difíceis e faça rodízio nas situações mais pesadas.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "e546eb10-8107-44b9-9abb-03df2f275922",
+   "texto": "Crie um momento seguro para a equipe falar sobre situações que mexeram com as emoções.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "e546eb10-8107-44b9-9abb-03df2f275922",
+   "texto": "Tenha um protocolo para lidar com clientes agressivos, com apoio imediato da liderança.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "e10282dd-832a-4e20-bf2d-92f3c520994f",
+   "texto": "Monte escalas com antecedência e evite trocas de última hora.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "e10282dd-832a-4e20-bf2d-92f3c520994f",
+   "texto": "Respeite o intervalo entre jornadas e as folgas combinadas.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "e10282dd-832a-4e20-bf2d-92f3c520994f",
+   "texto": "Considere as necessidades familiares da equipe ao definir horários, quando possível.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "3d7134ce-79fc-4a86-9fd6-3602f787a2af",
+   "texto": "Informe a equipe sobre a situação da área e os planos, sem esconder o que é incerto.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "3d7134ce-79fc-4a86-9fd6-3602f787a2af",
+   "texto": "Desmonte boatos rapidamente com informação oficial.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "3d7134ce-79fc-4a86-9fd6-3602f787a2af",
+   "texto": "Converse sobre mudanças de função, horário ou setor antes que elas aconteçam.",
+   "ordem": 3
+  },
+  {
+   "dimensao_id": "818219a9-9e27-4c2b-8247-de59f297f030",
+   "texto": "Observe sinais de cansaço extremo, irritação e isolamento, e converse em particular.",
+   "ordem": 1
+  },
+  {
+   "dimensao_id": "818219a9-9e27-4c2b-8247-de59f297f030",
+   "texto": "Divulgue o canal de escuta psicológica e lembre que ele é sigiloso.",
+   "ordem": 2
+  },
+  {
+   "dimensao_id": "818219a9-9e27-4c2b-8247-de59f297f030",
+   "texto": "Reveja a carga de quem está esgotado antes que vire afastamento.",
+   "ordem": 3
   }
  ]
 }

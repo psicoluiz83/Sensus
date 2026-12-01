@@ -3,11 +3,14 @@ import type { NextConfig } from "next";
 const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
-  "font-src 'self' data:",
-  `img-src 'self' data: blob: ${supabase}`,
-  `connect-src 'self' ${supabase} ${supabase.replace("https://", "wss://")}`,
+  // VLibras (governo federal) na coleta acessível
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://vlibras.gov.br https://*.vlibras.gov.br",
+  "style-src 'self' 'unsafe-inline' https://vlibras.gov.br https://*.vlibras.gov.br",
+  "font-src 'self' data: https://vlibras.gov.br https://*.vlibras.gov.br",
+  `img-src 'self' data: blob: ${supabase} https://vlibras.gov.br https://*.vlibras.gov.br`,
+  `connect-src 'self' ${supabase} ${supabase.replace("https://", "wss://")} https://vlibras.gov.br https://*.vlibras.gov.br`,
+  "media-src 'self' blob: https://vlibras.gov.br https://*.vlibras.gov.br",
+  "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

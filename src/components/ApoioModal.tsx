@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
  * Botão fixo "Preciso de apoio psicológico" e modal confidencial.
  * O pedido vai só para a clínica, sem qualquer vínculo com as respostas.
  */
-export function BotaoApoio({ onEnviar, modoTeste }: { onEnviar: (d: { nome: string; contato: string; motivo: string }) => Promise<void>; modoTeste: boolean }) {
+export function BotaoApoio({ onEnviar, modoTeste, rotulo = "Preciso de apoio psicológico" }: { onEnviar: (d: { nome: string; contato: string; motivo: string }) => Promise<void>; modoTeste: boolean; rotulo?: string }) {
   const [aberto, setAberto] = useState(false);
   const [nome, setNome] = useState("");
   const [contato, setContato] = useState("");
@@ -37,10 +37,10 @@ export function BotaoApoio({ onEnviar, modoTeste }: { onEnviar: (d: { nome: stri
       <button
         type="button"
         onClick={() => setAberto(true)}
-        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold shadow-lg"
+        className="fixed bottom-4 left-4 z-40 sm:left-auto sm:right-4 flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold shadow-lg"
         style={{ background: "var(--sensus)", color: "#fff" }}
       >
-        <span aria-hidden>♥</span> Preciso de apoio psicológico
+        <span aria-hidden>♥</span> {rotulo}
       </button>
       <dialog
         ref={dialogo}

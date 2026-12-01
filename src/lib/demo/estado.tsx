@@ -18,6 +18,18 @@ export interface ItemPlano {
   como: string;
   status: StatusPlano;
   evidencia?: string;
+  /** Ciclo de Eficácia (simulado na demonstração) */
+  linhaBase?: number;
+  resultado?: number;
+  eficacia?: "EFICAZ" | "PARCIAL" | "INEFICAZ";
+  concluidoEm?: string;
+}
+export interface RegistroParticipacao {
+  id: string;
+  tipo: string;
+  data: string;
+  descricao: string;
+  participantes: number;
 }
 export interface Ajuste {
   probabilidade: number;
@@ -47,6 +59,7 @@ interface EstadoPersistido {
   assinatura: Assinatura | null;
   plano: ItemPlano[];
   acolhimentos: Acolhimento[];
+  participacao: RegistroParticipacao[];
   /** Respostas enviadas pelo questionário da demonstração (somadas às sintéticas). */
   respostasExtras: RespostaBruta[];
   /** Momento (ms) em que os dados de teste são apagados: as 23:59 do dia em que foram criados. */
@@ -92,6 +105,7 @@ function planoInicial(saida: SaidaMotor): ItemPlano[] {
       quando: ["2026-12-20", "2027-01-31", "2027-02-28"][i],
       como: m?.descricao ?? "",
       status: (["EM_ANDAMENTO", "PENDENTE", "PENDENTE"] as StatusPlano[])[i],
+      linhaBase: r.mediaScore,
     };
   });
 }
@@ -105,6 +119,9 @@ function estadoInicial(): EstadoPersistido {
     assinatura: null,
     plano: planoInicial(SAIDA_BASE),
     acolhimentos: ACOLHIMENTOS_DEMO,
+    participacao: [
+      { id: "pt1", tipo: "CONSULTA_PREVIA", data: "2026-10-20", descricao: "Apresentação da pesquisa à CIPA e às lideranças, com explicação do anonimato.", participantes: 14 },
+    ],
     respostasExtras: [],
     expiraEm: proximaRenovacao(),
   };
@@ -143,6 +160,8 @@ interface Contexto {
   novoAcolhimento: (a: Omit<Acolhimento, "id" | "status" | "criado">) => void;
   atualizarAcolhimento: (id: string, status: string) => void;
   adicionarRespostas: (gheId: string, r: { pergunta_id: string; valor: number }[]) => void;
+  aferir: (id: string) => void;
+  registrarParticipacao: (r: Omit<RegistroParticipacao, "id">) => void;
   reiniciar: () => void;
 }
 
@@ -287,6 +306,18 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
         const novas = lista.map((r) => ({ tokenAnonimo: token, gheId, perguntaId: r.pergunta_id, valor: r.valor }));
         return { ...e, respostasExtras: [...e.respostasExtras, ...novas] };
       }),
+    aferir: (id) =>
+      muda((e) => ({
+        ...e,
+        plano: e.plano.map((p) => {
+          if (p.id !== id) return p;
+          const base = p.linhaBase ?? 2.2;
+          const resultado = Math.max(0, Math.round((base - (0.05 + Math.random() * 0.6)) * 100) / 100);
+          const queda = base - resultado;
+          return { ...p, resultado, eficacia: queda >= 0.3 ? "EFICAZ" : queda >= 0.1 ? "PARCIAL" : "INEFICAZ" };
+        }),
+      }), false),
+    registrarParticipacao: (r) => muda((e) => ({ ...e, participacao: [{ ...r, id: `pt${Date.now()}` }, ...e.participacao] }), false),
     reiniciar: () => {
       try {
         localStorage.removeItem(CHAVE);
