@@ -16,6 +16,7 @@ export interface Tenant {
   clinica_parceira_id: string | null;
   k_minimo: number;
   codigo_acolhimento: string;
+  canal_denuncia_operador: "CLINICA" | "EMPRESA";
 }
 export interface Clinica { id: string; razao_social: string; nome_fantasia: string | null; cnpj: string; ativa: boolean }
 export interface Ghe {
@@ -189,3 +190,10 @@ export const somarDias = (dias: number, base = new Date()) => {
 export const dataBR = (s: string | null | undefined) => (s ? new Date(s.length === 10 ? `${s}T12:00` : s).toLocaleDateString("pt-BR") : "");
 
 export const ENTRADA = "w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm";
+
+/** Endereço do site, resolvido depois da hidratação (evita diferença entre servidor e navegador). */
+export function useOrigem(padrao = "https://sensus.sagitas.com.br") {
+  const [o, setO] = useState(padrao);
+  useEffect(() => setO(window.location.origin), []);
+  return o;
+}

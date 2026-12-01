@@ -51,3 +51,20 @@ Ver `.env.example`. `SUPABASE_SERVICE_ROLE_KEY` só no servidor; ela é usada pe
 | `/demo` | visitante | Demonstração com dados no navegador, renovada às 23:59 |
 
 O primeiro Super Admin é criado pela tabela `sensus.admins_pre_autorizados`, preenchida direto no banco (nunca no repositório): ao solicitar acesso, o e-mail listado vira Super Admin.
+
+## Menu lateral, Jornada NR-1 e produtos complementares (migração 0004)
+Todas as áreas (sistema e demonstração) usam menu lateral, com guia contextual em cada tela (por que importa, como fazer e base normativa). A página inicial do RH é a Jornada NR-1, com 11 etapas, situação calculada e próximo passo.
+
+| Rota | Quem usa | O que faz |
+|---|---|---|
+| `/app/empresa/denuncias`, `/app/clinica/denuncias` | RH ou clínica (conforme a empresa escolher) | Canal de denúncias da Lei 14.457/2022: protocolo e senha, conversa com o denunciante, apuração e indicadores |
+| `/app/empresa/escuta` | RH | Pedidos de apoio por mês, com supressão de contagens 1 e 2 |
+| `/app/empresa/retorno`, `/app/clinica/retorno` | RH e clínica | Plano de retorno ao trabalho; observações clínicas só para a clínica |
+| `/app/empresa/custos` | RH | Afastamentos agregados (espécie e grupo de CID), custo estimado, RAT × FAP |
+| `/app/empresa/capacita` | RH | Sensus Capacita: 4 cursos com avaliação e certificado verificável |
+| `/app/empresa/selo` | RH | Selo Sensus com critérios calculados no banco e página pública |
+| `/app/empresa/integracoes` | RH | Exportação CSV e JSON e texto para o PGR |
+| `/denuncia/[codigo]`, `/apoio/[codigo]`, `/capacita/[codigo]` | trabalhador | Páginas públicas pelo código da empresa |
+| `/certificado/[codigo]`, `/selo/[codigo]` | qualquer pessoa | Verificação pública |
+
+Testes da migração 0004: `supabase/tests/produtos.sql`.

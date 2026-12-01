@@ -1,0 +1,92 @@
+import {
+  Activity, BadgeCheck, BarChart3, Building2, ClipboardCheck, ClipboardList, Compass, FileArchive, GraduationCap, HandHeart,
+  HeartHandshake, HelpCircle, Inbox, KeyRound, Landmark, LifeBuoy, Megaphone, Plug, ShieldAlert, Stethoscope, UserCog, Users,
+  UsersRound, Wallet,
+} from "lucide-react";
+import type { SecaoMenu } from "@/components/Shell";
+
+/** Menu da empresa (RH, SESMT, SST). As mesmas rotas valem para /app/empresa e /demo/empresa. */
+export function menuEmpresa(b: string, extra: { denunciasNovas?: number } = {}): SecaoMenu[] {
+  return [
+    { itens: [{ href: b, rotulo: "Jornada NR-1", icone: Compass, exato: true }] },
+    {
+      titulo: "Diagnóstico",
+      itens: [
+        { href: `${b}/setores`, rotulo: "Setores e GHEs", icone: Building2 },
+        { href: `${b}/campanhas`, rotulo: "Campanhas e coleta", icone: Megaphone },
+        { href: `${b}/resultados`, rotulo: "Resultados e matriz", icone: BarChart3 },
+        { href: `${b}/pulsos`, rotulo: "Pulsos e tendência", icone: Activity },
+      ],
+    },
+    {
+      titulo: "Gestão do risco",
+      itens: [
+        { href: `${b}/plano`, rotulo: "Plano de ação", icone: ClipboardList },
+        { href: `${b}/participacao`, rotulo: "Participação", icone: UsersRound },
+        { href: `${b}/dossie`, rotulo: "Dossiê do auditor", icone: FileArchive },
+      ],
+    },
+    {
+      titulo: "Saúde e prevenção",
+      itens: [
+        { href: `${b}/denuncias`, rotulo: "Canal de denúncias", icone: ShieldAlert, selo: extra.denunciasNovas },
+        { href: `${b}/escuta`, rotulo: "Canal de escuta", icone: HandHeart },
+        { href: `${b}/retorno`, rotulo: "Retorno ao trabalho", icone: HeartHandshake },
+        { href: `${b}/custos`, rotulo: "Custo e previdência", icone: Wallet },
+        { href: `${b}/capacita`, rotulo: "Sensus Capacita", icone: GraduationCap },
+      ],
+    },
+    {
+      titulo: "Resultados para fora",
+      itens: [
+        { href: `${b}/selo`, rotulo: "Selo Sensus", icone: BadgeCheck },
+        { href: `${b}/integracoes`, rotulo: "Integração SST e PGR", icone: Plug },
+      ],
+    },
+    { titulo: "Ajuda", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] },
+  ];
+}
+
+/** Menu da clínica parceira (psicólogo). */
+export function menuClinica(b: string, extra: { escutaNovas?: number; denunciasNovas?: number } = {}): SecaoMenu[] {
+  return [
+    {
+      titulo: "Avaliação técnica",
+      itens: [{ href: b, rotulo: "Fila e auditoria", icone: ClipboardCheck, exato: true }],
+    },
+    {
+      titulo: "Atendimento",
+      itens: [
+        { href: `${b}/acolhimento`, rotulo: "Canal de escuta", icone: LifeBuoy, selo: extra.escutaNovas },
+        { href: `${b}/denuncias`, rotulo: "Denúncias", icone: ShieldAlert, selo: extra.denunciasNovas },
+        { href: `${b}/retorno`, rotulo: "Retorno ao trabalho", icone: Stethoscope },
+      ],
+    },
+    { titulo: "Ajuda", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] },
+  ];
+}
+
+export function menuLider(b: string): SecaoMenu[] {
+  return [
+    { itens: [{ href: b, rotulo: "Minha equipe", icone: Users, exato: true }] },
+    { titulo: "Desenvolvimento", itens: [{ href: `${b}/capacita`, rotulo: "Cursos para líderes", icone: GraduationCap }] },
+    { titulo: "Ajuda", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] },
+  ];
+}
+
+export function menuAdmin(): SecaoMenu[] {
+  return [
+    {
+      titulo: "Administração",
+      itens: [
+        { href: "/app/admin", rotulo: "Solicitações de acesso", icone: Inbox, exato: true },
+        { href: "/app/admin/empresas", rotulo: "Empresas", icone: Landmark },
+        { href: "/app/admin/clinicas", rotulo: "Clínicas", icone: Stethoscope },
+        { href: "/app/admin/usuarios", rotulo: "Usuários", icone: UserCog },
+      ],
+    },
+    { titulo: "Ajuda", itens: [{ href: "/app/ajuda", rotulo: "Central de ajuda", icone: HelpCircle }] },
+  ];
+}
+
+export const ICONE_CONTA = KeyRound;

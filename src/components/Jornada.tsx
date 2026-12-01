@@ -1,0 +1,113 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { ArrowRight, CheckCircle2, ChevronDown, Circle, CircleDashed, Scale } from "lucide-react";
+import { montarJornada, progresso, type DadosJornada, type Etapa } from "@/lib/jornada";
+
+const ICONE = {
+  CONCLUIDA: { I: CheckCircle2, cor: "var(--risco-baixo)", rot: "Concluída" },
+  ANDAMENTO: { I: CircleDashed, cor: "var(--risco-medio)", rot: "Em andamento" },
+  PENDENTE: { I: Circle, cor: "var(--muted)", rot: "Pendente" },
+} as const;
+
+/** Página inicial guiada do RH: progresso, próximo passo e as etapas do ciclo NR-1. */
+export function JornadaNR1({ dados, base }: { dados: DadosJornada; base: string }) {
+  const etapas = montarJornada(dados);
+  const { pct, proxima } = progresso(etapas);
+  const [abertaId, setAbertaId] = useState<string | null>(proxima?.id ?? null);
+  const fases = ["Planejar", "Avaliar", "Agir", "Acompanhar"] as const;
+
+  return (
+    <div className="space-y-6">
+      <section className="card overflow-hidden">
+        <div className="grid gap-6 p-6 md:grid-cols-[auto_1fr] md:items-center">
+          <Anel pct={pct} />
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Seu progresso no ciclo NR-1</p>
+            {proxima ? (
+              <>
+                <h2 className="mt-1 text-xl">Próximo passo: {proxima.titulo}</h2>
+                <p className="mt-1 text-sm text-muted">{proxima.resumo}</p>
+                <Link href={base + proxima.rota} className="btn mt-4 text-sm">{proxima.acao} <ArrowRight size={16} aria-hidden /></Link>
+              </>
+            ) : (
+              <>
+                <h2 className="mt-1 text-xl">Ciclo completo</h2>
+                <p className="mt-1 text-sm text-muted">Todas as etapas obrigatórias estão concluídas. Mantenha os pulsos de acompanhamento e programe a próxima revisão.</p>
+                <Link href={base + "/selo"} className="btn mt-4 text-sm">Ver o Selo Sensus <ArrowRight size={16} aria-hidden /></Link>
+              </>
+            )}
+          </div>
+        </div>
+        <div className="flex border-t border-line">
+          {fases.map((f) => {
+            const doGrupo = etapas.filter((e) => e.fase === f && e.id !== "selo");
+            const feitas = doGrupo.filter((e) => e.situacao === "CONCLUIDA").length;
+            return (
+              <div key={f} className="flex-1 border-r border-line px-3 py-3 text-center last:border-r-0">
+                <div className="text-xs font-bold uppercase tracking-wider text-muted">{f}</div>
+                <div className="mt-1 font-mono text-sm">{feitas}/{doGrupo.length}</div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {fases.map((f) => (
+        <section key={f}>
+          <h2 className="mb-3 text-sm font-bold uppercase tracking-[0.14em] text-muted">{f}</h2>
+          <ol className="space-y-2">
+            {etapas.filter((e) => e.fase === f).map((e) => (
+              <LinhaEtapa key={e.id} e={e} n={etapas.indexOf(e) + 1} base={base} aberta={abertaId === e.id} alternar={() => setAbertaId(abertaId === e.id ? null : e.id)} destaque={proxima?.id === e.id} />
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function LinhaEtapa({ e, n, base, aberta, alternar, destaque }: { e: Etapa; n: number; base: string; aberta: boolean; alternar: () => void; destaque: boolean }) {
+  const { I, cor, rot } = ICONE[e.situacao];
+  return (
+    <li className="card overflow-hidden" style={destaque ? { borderColor: "var(--acc)" } : undefined}>
+      <button type="button" onClick={alternar} aria-expanded={aberta} className="flex w-full items-center gap-4 px-4 py-3.5 text-left">
+        <I size={22} aria-label={rot} style={{ color: cor }} className="shrink-0" />
+        <span className="flex-1">
+          <span className="block font-semibold"><span className="mr-1.5 font-mono text-xs text-muted">{String(n).padStart(2, "0")}</span>{e.titulo}</span>
+          <span className="block text-xs text-muted">{e.detalhe}</span>
+        </span>
+        {destaque && <span className="hidden rounded-full px-2 py-0.5 text-[11px] font-bold sm:inline" style={{ background: "var(--acc-soft)", color: "var(--acc-ink)" }}>Próximo passo</span>}
+        <ChevronDown size={18} aria-hidden className="shrink-0 text-muted transition-transform" style={{ transform: aberta ? "rotate(180deg)" : undefined }} />
+      </button>
+      {aberta && (
+        <div className="grid gap-4 border-t border-line px-4 py-4 text-sm md:grid-cols-[1fr_1fr_auto] md:items-start">
+          <div><b className="block text-xs uppercase tracking-wider text-muted">O que fazer</b><p className="mt-1">{e.resumo}</p></div>
+          <div>
+            <b className="block text-xs uppercase tracking-wider text-muted">Por que importa</b><p className="mt-1">{e.porque}</p>
+            <p className="mt-2 flex gap-1.5 text-xs text-muted"><Scale size={14} aria-hidden className="mt-0.5 shrink-0" />{e.norma}</p>
+          </div>
+          <Link href={base + e.rota} className="inline-flex items-center gap-1.5 self-center rounded-full border border-line px-4 py-2 font-semibold hover:border-acc">{e.acao} <ArrowRight size={15} aria-hidden /></Link>
+        </div>
+      )}
+    </li>
+  );
+}
+
+function Anel({ pct }: { pct: number }) {
+  const r = 42;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative mx-auto h-28 w-28">
+      <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden>
+        <circle cx="50" cy="50" r={r} fill="none" stroke="var(--surface2)" strokeWidth="10" />
+        <circle cx="50" cy="50" r={r} fill="none" stroke="var(--acc)" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${(c * pct) / 100} ${c}`} />
+      </svg>
+      <span className="absolute inset-0 flex flex-col items-center justify-center">
+        <b className="font-mono text-2xl">{pct}%</b>
+        <span className="text-[10px] uppercase tracking-wider text-muted">concluído</span>
+      </span>
+    </div>
+  );
+}

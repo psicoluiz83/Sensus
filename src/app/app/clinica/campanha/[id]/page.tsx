@@ -1,9 +1,11 @@
 "use client";
 
+import { AssistenteParecer } from "@/components/modulos/Apoio";
+
 import { use, useMemo, useState } from "react";
 import { Aviso, Cartao, ROTULO_ALERTA, SeloNivel } from "@/components/ui";
 import { msgErro, useAuth } from "@/lib/auth";
-import { ENTRADA, STATUS_CAMPANHA, ok, useCarga, type AvaliacaoLinha, type Campanha, type Ghe, type Inventario, type PlanoAcao, type Tenant } from "@/lib/dados";
+import { ENTRADA, STATUS_CAMPANHA, ok, useCarga, type AvaliacaoLinha, type Campanha, type Ghe, type Inventario, type PlanoAcao, type Tenant, paraResultado } from "@/lib/dados";
 import { dimPorId } from "@/lib/instrumento";
 import { gerarPdfInventario } from "@/lib/pdfInventario";
 import { nivelPorScore, resolverCriterios } from "@/lib/risco";
@@ -168,6 +170,19 @@ export default function Auditoria({ params }: { params: Promise<{ id: string }> 
           <label className="block">Metodologia (questionário e métodos qualitativos usados)<textarea disabled={travado} rows={2} value={t.metodologia} onChange={(e) => setTexto({ ...t, metodologia: e.target.value })} placeholder="Ex.: questionário SENSUS-FPT-v1; 2 grupos focais com Produção e Atendimento; observação do posto; dados de afastamento" className={ENTRADA} /></label>
           <label className="block">Critérios de avaliação e tomada de decisão (em branco usa o padrão do Sensus)<textarea disabled={travado} rows={2} value={t.criterios} onChange={(e) => setTexto({ ...t, criterios: e.target.value })} className={ENTRADA} /></label>
           <label className="block">Parecer técnico geral (mínimo de 40 caracteres)<textarea disabled={travado} rows={6} value={t.parecer} onChange={(e) => setTexto({ ...t, parecer: e.target.value })} className={ENTRADA} /></label>
+          {!travado && (
+            <AssistenteParecer
+              resultados={dados.aval.map(paraResultado)}
+              contexto={{
+                empresa: dados.tenant.nome_fantasia ?? dados.tenant.razao_social,
+                campanha: dados.camp.titulo,
+                respondentes: dados.aval.find((a) => a.escopo === "EMPRESA")?.n_respondentes ?? 0,
+                trabalhadores: dados.ghes.reduce((s, g) => s + g.total_colaboradores_ativos, 0),
+                setoresAgrupados: new Set(dados.aval.filter((a) => a.escopo === "AGRUPADO" || a.escopo === "DEMAIS_SETORES").flatMap((a) => a.ghes_incluidos)).size,
+              }}
+              onUsar={(texto) => setTexto({ ...t, parecer: texto })}
+            />
+          )}
           {!travado && texto && <button type="button" onClick={salvarTexto} className="rounded-full border border-line px-4 py-2">Salvar rascunho</button>}
         </div>
       </Cartao>

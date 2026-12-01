@@ -1,33 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LogOut, UserRound } from "lucide-react";
 import { BotaoTema } from "@/components/BotaoTema";
+import { GuiaRota } from "@/components/GuiaRota";
+import { Shell, type SecaoMenu } from "@/components/Shell";
 import { Marca } from "@/components/ui";
 import { ROTULO_PAPEL, msgErro, useAuth, type Papel } from "@/lib/auth";
+import { menuAdmin, menuClinica, menuEmpresa, menuLider } from "@/lib/menus";
 
-const MENUS: Record<Papel, { href: string; rotulo: string }[]> = {
-  SUPER_ADMIN: [
-    { href: "/app/admin", rotulo: "Acessos" },
-    { href: "/app/admin/empresas", rotulo: "Empresas" },
-    { href: "/app/admin/clinicas", rotulo: "Clínicas" },
-    { href: "/app/admin/usuarios", rotulo: "Usuários" },
-  ],
-  GESTOR_RH: [
-    { href: "/app/empresa", rotulo: "Painel" },
-    { href: "/app/empresa/setores", rotulo: "Setores" },
-    { href: "/app/empresa/campanhas", rotulo: "Campanhas" },
-    { href: "/app/empresa/plano", rotulo: "Plano de ação" },
-    { href: "/app/empresa/pulsos", rotulo: "Pulsos" },
-    { href: "/app/empresa/participacao", rotulo: "Participação" },
-    { href: "/app/empresa/dossie", rotulo: "Dossiê" },
-  ],
-  PSICOLOGO: [
-    { href: "/app/clinica", rotulo: "Fila" },
-    { href: "/app/clinica/acolhimento", rotulo: "Canal de escuta" },
-  ],
-  LIDER: [{ href: "/app/lider", rotulo: "Minha equipe" }],
+const MENUS: Record<Papel, () => SecaoMenu[]> = {
+  SUPER_ADMIN: menuAdmin,
+  GESTOR_RH: () => menuEmpresa("/app/empresa"),
+  PSICOLOGO: () => menuClinica("/app/clinica"),
+  LIDER: () => menuLider("/app/lider"),
 };
 
 export const INICIO: Record<Papel, string> = {
@@ -39,7 +26,6 @@ export const INICIO: Record<Papel, string> = {
 
 export function Guarda({ children }: { children: React.ReactNode }) {
   const { carregando, sessao, perfil } = useAuth();
-  const caminho = usePathname();
 
   useEffect(() => {
     if (!carregando && !sessao) window.location.href = "/entrar";
@@ -49,35 +35,37 @@ export function Guarda({ children }: { children: React.ReactNode }) {
   if (!perfil) return <SolicitarAcesso />;
   if (!perfil.ativo) return <Mensagem titulo="Acesso desativado" texto="Seu acesso foi desativado. Fale com a Sagitas se achar que é um engano." />;
 
-  const menu = MENUS[perfil.role];
   return (
-    <>
-      <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur print:hidden">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex flex-wrap items-center gap-4">
-            <Marca />
-            <nav aria-label="Seções" className="flex flex-wrap gap-1">
-              {menu.map((m) => {
-                const ativo = caminho === m.href || (m.href !== INICIO[perfil.role] && caminho.startsWith(m.href));
-                return (
-                  <Link key={m.href} href={m.href} aria-current={ativo ? "page" : undefined} className="rounded-full px-3 py-1.5 text-sm font-medium"
-                    style={{ background: ativo ? "var(--acc-soft)" : undefined, color: ativo ? "var(--acc-ink)" : "var(--muted)" }}>
-                    {m.rotulo}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <Link href="/app/conta" className="rounded-full px-3 py-1.5 text-muted hover:text-ink" title={perfil.email}>
-              {perfil.nome.split(" ")[0]} · {ROTULO_PAPEL[perfil.role]}
-            </Link>
-            <BotaoTema />
-          </div>
+    <Shell
+      secoes={MENUS[perfil.role]()}
+      contexto={
+        <div className="rounded-xl bg-surface2 px-3 py-2.5 text-xs">
+          <span className="block font-bold uppercase tracking-wider text-acc-ink">{ROTULO_PAPEL[perfil.role]}</span>
+          <span className="mt-0.5 block truncate text-muted">{perfil.nome}</span>
         </div>
-      </header>
+      }
+      rodape={
+        <div className="flex items-center gap-1">
+          <Link href="/app/conta" className="flex flex-1 items-center gap-2 truncate rounded-lg px-2 py-1.5 text-sm text-muted hover:text-ink" title={perfil.email}>
+            <UserRound size={17} aria-hidden /> Minha conta
+          </Link>
+          <BotaoTema />
+          <SairBotao />
+        </div>
+      }
+    >
+      <GuiaRota />
       {children}
-    </>
+    </Shell>
+  );
+}
+
+function SairBotao() {
+  const { sair } = useAuth();
+  return (
+    <button type="button" onClick={sair} className="rounded-lg p-2 text-muted hover:text-ink" aria-label="Sair" title="Sair">
+      <LogOut size={17} />
+    </button>
   );
 }
 

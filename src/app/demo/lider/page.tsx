@@ -13,7 +13,7 @@ export default function LiderDemo() {
   const grupo = equipe[0]?.grupo;
   const prioridades = equipe.filter((r) => r.tipo === "FATOR_RISCO").sort((a, b) => b.scoreRisco - a.scoreRisco || b.mediaScore - a.mediaScore).slice(0, 3);
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-8 sm:py-8">
       <div>
         <h1 className="text-2xl">Minha equipe</h1>
         <p className="text-sm text-muted">Exemplo: líder do Atendimento ao cliente. O líder vê só o grupo da própria equipe (com 5 respostas ou mais) e o geral da empresa, nunca outras equipes nem respostas individuais.</p>

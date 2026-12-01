@@ -4,14 +4,13 @@ import { NavDemo } from "./NavDemo";
 
 export const metadata: Metadata = {
   title: "Demonstração",
-  description: "Demonstração do Sensus com uma empresa fictícia: painel do RH, backoffice da clínica e questionário do trabalhador.",
+  description: "Demonstração do Sensus com uma empresa fictícia: Jornada NR-1, resultados, plano de ação, canais de denúncia e escuta, custos, capacitação, retorno ao trabalho e Selo Sensus.",
 };
 
 export default function LayoutDemo({ children }: { children: React.ReactNode }) {
   return (
     <DemoProvider>
-      <NavDemo />
-      {children}
+      <NavDemo>{children}</NavDemo>
     </DemoProvider>
   );
 }

@@ -4,18 +4,17 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Aviso, Cartao, ROTULO_ALERTA, SeloNivel } from "@/components/ui";
 import { useDemo } from "@/lib/demo/estado";
-import { EMPRESA_DEMO, FILA_DEMO } from "@/lib/demo/gerador";
+import { EMPRESA_DEMO, FILA_DEMO, PERFIS } from "@/lib/demo/gerador";
+import { AssistenteParecer } from "@/components/modulos/Apoio";
 import { dimPorId } from "@/lib/instrumento";
 import { nivelPorScore, resolverCriterios } from "@/lib/risco";
 
 const crit = resolverCriterios();
 const STATUS: Record<string, string> = { EM_ANALISE_CLINICA: "Aguardando revisão", EM_COLETA: "Em coleta", VALIDADO_E_ASSINADO: "Assinado" };
-const STATUS_ACOLHIMENTO = ["NOVA", "EM_TRIAGEM", "AGENDADA", "ATENDIDA", "ENCAMINHADA", "ENCERRADA"];
 
 export default function PortalClinica() {
   const demo = useDemo();
   const { resultados, saida, estado, chave } = demo;
-  const [aba, setAba] = useState<"auditoria" | "acolhimento">("auditoria");
   const grupos = useMemo(() => [...new Map(resultados.filter((r) => r.grupo.escopo !== "EMPRESA").map((r) => [r.grupo.chave, r.grupo])).values()], [resultados]);
   const [grupoSel, setGrupoSel] = useState(grupos[0]?.chave ?? "");
   const [editando, setEditando] = useState<string | null>(null);
@@ -28,7 +27,6 @@ export default function PortalClinica() {
   const revisadas = todas.filter((r) => estado.revisadas[chave(r)]).length;
   const assinado = !!estado.assinatura;
   const podeAssinar = !assinado && revisadas === todas.length && estado.parecerGeral.trim().length >= 40 && /^\d{2}\/\d{3,6}$/.test(crp) && nome.trim().length > 3;
-  const novos = estado.acolhimentos.filter((a) => a.status === "NOVA").length;
 
   function abrirEdicao(k: string, p: number, s: number) {
     const a = estado.ajustes[k];
@@ -37,7 +35,7 @@ export default function PortalClinica() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-8 sm:py-8">
       <div>
         <p className="text-sm text-muted">{EMPRESA_DEMO.clinica} · backoffice clínico</p>
         <h1 className="text-2xl sm:text-3xl">Portal do psicólogo</h1>
@@ -54,15 +52,6 @@ export default function PortalClinica() {
         </ul>
       </Cartao>
 
-      <div className="flex gap-2" role="tablist">
-        {([["auditoria", "Auditoria e assinatura"], ["acolhimento", `Canal de escuta${novos ? ` (${novos})` : ""}`]] as const).map(([id, rot]) => (
-          <button key={id} role="tab" aria-selected={aba === id} type="button" onClick={() => setAba(id)} className="rounded-full px-4 py-2 text-sm font-semibold"
-            style={{ background: aba === id ? "var(--acc-soft)" : "var(--surface2)", color: aba === id ? "var(--acc-ink)" : "var(--muted)" }}>{rot}</button>
-        ))}
-      </div>
-
-      {aba === "auditoria" && (
-        <>
           {assinado && <Aviso>Inventário assinado em {estado.assinatura!.em}. A classificação está travada: para mudar, é preciso revogar e gerar nova versão.</Aviso>}
           <Cartao
             titulo={`Auditoria: ${EMPRESA_DEMO.nome}`}
@@ -157,6 +146,12 @@ export default function PortalClinica() {
                 placeholder="Ex.: A análise quantitativa, somada aos grupos focais com Produção e Atendimento, confirma sobrecarga e exigências emocionais elevadas..."
                 className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2" />
             </label>
+            {!assinado && (
+              <div className="mt-3">
+                <AssistenteParecer resultados={resultados} onUsar={demo.definirParecerGeral}
+                  contexto={{ empresa: EMPRESA_DEMO.nome, campanha: EMPRESA_DEMO.campanha, respondentes: saida.agrupamento.geral?.nRespondentes ?? 0, trabalhadores: PERFIS.reduce((s, p) => s + p.ghe.totalColaboradoresAtivos, 0), setoresAgrupados: saida.agrupamento.ghesAgrupados.length }} />
+              </div>
+            )}
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <label className="text-sm">Nome do psicólogo responsável<input disabled={assinado} value={nome} onChange={(e) => setNome(e.target.value)} className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2" /></label>
               <label className="text-sm">CRP (região/número)<input disabled={assinado} value={crp} onChange={(e) => setCrp(e.target.value)} className="mt-1 w-full rounded-lg border border-line bg-surface px-3 py-2 font-mono" /></label>
@@ -177,27 +172,7 @@ export default function PortalClinica() {
             </div>
             <p className="mt-3 text-xs text-muted">Na demonstração, a assinatura registra nome, CRP, data e o SHA-256 do conteúdo. Em produção, o PDF é gravado no armazenamento da clínica e o banco trava a versão; a assinatura ICP-Brasil está prevista.</p>
           </Cartao>
-        </>
-      )}
 
-      {aba === "acolhimento" && (
-        <Cartao titulo="Canal de escuta">
-          <p className="mb-3 text-sm text-muted">Visível apenas para psicólogos da clínica. Nem a empresa nem a Sagitas têm acesso. Os pedidos não têm ligação com as respostas do questionário.</p>
-          <ul className="space-y-3">
-            {estado.acolhimentos.map((a) => (
-              <li key={a.id} className="rounded-xl bg-surface2 p-4 text-sm">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <span><b>{a.nome}</b><span className="block text-xs text-muted">{a.contato} · {a.criado}</span></span>
-                  <select value={a.status} onChange={(e) => demo.atualizarAcolhimento(a.id, e.target.value)} className="rounded-lg border border-line bg-surface px-2 py-1 text-xs">
-                    {STATUS_ACOLHIMENTO.map((s) => <option key={s} value={s}>{s.replace("_", " ").toLowerCase()}</option>)}
-                  </select>
-                </div>
-                {a.motivo && <p className="mt-2">{a.motivo}</p>}
-              </li>
-            ))}
-          </ul>
-        </Cartao>
-      )}
     </main>
   );
 }
