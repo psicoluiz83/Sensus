@@ -7,6 +7,7 @@ import { msgErro, useAuth } from "@/lib/auth";
 import { STATUS_CAMPANHA, dataBR, ok, useCarga, type Campanha, type Ghe, type Tenant } from "@/lib/dados";
 import { dimensoesMotor, perguntasMotor } from "@/lib/instrumento";
 import { calcularMatrizRisco, type RespostaBruta } from "@/lib/risco";
+import { CabecalhoPagina } from "@/components/Shell";
 
 /** Fila da clínica: campanhas das empresas atendidas, consolidação e acesso à auditoria. */
 export default function Fila() {
@@ -72,7 +73,7 @@ export default function Fila() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Fila de empresas</h1>
+      <CabecalhoPagina grupo="Avaliação técnica" titulo="Fila de empresas" />
       {msg && <Aviso>{msg}</Aviso>}
       {dados && dados.tenants.length === 0 && <Aviso>Nenhuma empresa vinculada à sua clínica ainda.</Aviso>}
       <Cartao>

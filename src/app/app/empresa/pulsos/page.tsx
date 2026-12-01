@@ -8,6 +8,7 @@ import { useAuth } from "@/lib/auth";
 import { STATUS_CAMPANHA, TIPO_CAMPANHA, dataBR, useCarga } from "@/lib/dados";
 import { dimPorId } from "@/lib/instrumento";
 import { useEmpresa } from "../contexto";
+import { CabecalhoPagina } from "@/components/Shell";
 
 interface Linha { escopo: "GHE" | "GERAL"; ghe_id: string | null; dimensao_id: string; n: number; media: number }
 const CORES = ["var(--sensus)", "#2F6FA8", "#2E8060", "#C29234", "#7A52A8", "#B5483A"];
@@ -37,13 +38,7 @@ export default function Pulsos() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl">Pulsos e aferições</h1>
-          <p className="text-sm text-muted">Pesquisas curtas entre as avaliações completas. Exposição de 0 (nenhuma) a 4 (máxima): quanto menor, melhor.</p>
-        </div>
-        <Link href="/app/empresa/campanhas" className="btn text-sm">Novo pulso</Link>
-      </div>
+      <CabecalhoPagina grupo="Diagnóstico" titulo="Pulsos e aferições" descricao="Pesquisas curtas entre as avaliações completas. Exposição de 0 (nenhuma) a 4 (máxima): quanto menor, melhor." acoes={<Link href="/app/empresa/campanhas" className="btn text-sm">Novo pulso</Link>} />
 
       {pulsos.length === 0 && <Aviso>Nenhum pulso ainda. Crie um em Campanhas, escolhendo até 6 fatores; a sugestão é a cada três meses.</Aviso>}
 

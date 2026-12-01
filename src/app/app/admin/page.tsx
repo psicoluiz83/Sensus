@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Aviso, Cartao } from "@/components/ui";
 import { msgErro, useAuth } from "@/lib/auth";
 import { ENTRADA, dataBR, ok, useCarga, type Clinica, type Ghe, type Tenant } from "@/lib/dados";
+import { CabecalhoPagina } from "@/components/Shell";
 
 interface Solic {
   id: string; email: string; nome: string; perfil_desejado: string; organizacao: string | null; cnpj: string | null;
@@ -25,7 +26,7 @@ export default function Acessos() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Solicitações de acesso</h1>
+      <CabecalhoPagina grupo="Administração" titulo="Solicitações de acesso" />
       {erro && <Aviso tom="alerta">{erro}</Aviso>}
       {dados && pend.length === 0 && <Aviso>Nenhuma solicitação pendente.</Aviso>}
       {dados && pend.map((s) => <Aprovar key={s.id} s={s} tenants={dados.tenants} clinicas={dados.clinicas} aoConcluir={recarregar} />)}

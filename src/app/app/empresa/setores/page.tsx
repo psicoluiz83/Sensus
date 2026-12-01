@@ -5,6 +5,7 @@ import { Aviso, Cartao } from "@/components/ui";
 import { msgErro, useAuth } from "@/lib/auth";
 import { ENTRADA, type Ghe } from "@/lib/dados";
 import { useEmpresa } from "../contexto";
+import { CabecalhoPagina } from "@/components/Shell";
 
 const vazio = { id: "", nome_setor: "", ghe_pai_id: "", total_colaboradores_ativos: "0", descricao_atividades: "", descricao_processos_ambientes: "", medidas_prevencao_existentes: "" };
 
@@ -83,7 +84,7 @@ export default function Setores() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Setores e GHEs</h1>
+      <CabecalhoPagina grupo="Diagnóstico" titulo="Setores e GHEs" />
       <p className="text-sm text-muted">Setores com menos de 5 respostas são agrupados no setor superior. Descreva atividades, processos e medidas existentes: esses campos entram no inventário e no dossiê.</p>
       {incompletos > 0 && <Aviso>{incompletos} setor(es) sem descrição de atividades ou de processos e ambientes. O inventário da NR-1 pede essa caracterização.</Aviso>}
 

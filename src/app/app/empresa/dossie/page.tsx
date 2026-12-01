@@ -8,6 +8,7 @@ import { ENTRADA, dataBR, ok, useCarga, type AvaliacaoLinha, type Inventario, ty
 import { checklistNR1 } from "@/lib/dossie";
 import { dimPorId } from "@/lib/instrumento";
 import { useEmpresa } from "../contexto";
+import { CabecalhoPagina } from "@/components/Shell";
 
 interface LinkDossie { id: string; destinatario: string | null; expira_em: string; revogado: boolean; acessos: number; created_at: string }
 
@@ -66,10 +67,7 @@ export default function Dossie() {
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
-      <div>
-        <h1 className="text-2xl">Dossiê do Auditor</h1>
-        <p className="text-sm text-muted">Tudo o que a fiscalização costuma pedir, num pacote só: caracterização dos setores, avaliação, inventário assinado, plano com evidências e eficácia, participação dos trabalhadores e trilha de auditoria.</p>
-      </div>
+      <CabecalhoPagina grupo="Gestão do risco" titulo="Dossiê do Auditor" descricao={<>Tudo o que a fiscalização costuma pedir, num pacote só: caracterização dos setores, avaliação, inventário assinado, plano com evidências e eficácia, participação dos trabalhadores e trilha de auditoria.</>} />
       <Cartao titulo="Checklist da NR-1 para riscos psicossociais">{dados ? <Checklist itens={itens} /> : <p className="text-sm text-muted">Carregando…</p>}</Cartao>
       <Cartao titulo="Link seguro para auditor, perito ou cliente">
         <p className="mb-3 text-sm text-muted">O link abre o dossiê só para leitura, expira sozinho (até 30 dias) e cada acesso fica registrado na trilha de auditoria. Não inclui respostas individuais, convites nem pedidos de acolhimento.</p>

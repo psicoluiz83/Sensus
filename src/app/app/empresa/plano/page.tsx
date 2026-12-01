@@ -7,6 +7,7 @@ import { msgErro, useAuth } from "@/lib/auth";
 import { ENTRADA, dataBR, hoje, ok, somarDias, useCarga, type AvaliacaoLinha, type PlanoAcao } from "@/lib/dados";
 import { MEDIDAS, ROTULO_HIERARQUIA, dimPorId } from "@/lib/instrumento";
 import { useEmpresa } from "../contexto";
+import { CabecalhoPagina } from "@/components/Shell";
 
 const COLUNAS: { id: PlanoAcao["status"]; nome: string }[] = [
   { id: "PENDENTE", nome: "Pendente" },
@@ -124,7 +125,7 @@ export default function PlanoAcaoPage() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Plano de ação (5W2H)</h1>
+      <CabecalhoPagina grupo="Gestão do risco" titulo="Plano de ação (5W2H)" />
       {msg && <Aviso>{msg}</Aviso>}
 
       {nova && (

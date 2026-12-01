@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth";
 import { STATUS_CAMPANHA, dataBR, ok, paraResultado, useCarga, type AvaliacaoLinha, type Inventario } from "@/lib/dados";
 import { dimPorId } from "@/lib/instrumento";
 import { useEmpresa } from "../contexto";
+import { CabecalhoPagina } from "@/components/Shell";
 
 interface Adesao { ghe_id: string; nome_setor: string; colaboradores_ativos: number; convites_enviados: number; respondentes: number; adesao_pct: number | null }
 
@@ -60,15 +61,9 @@ export default function PainelEmpresa() {
 
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-muted">{tenant.nome_fantasia ?? tenant.razao_social}</p>
-          <h1 className="text-2xl sm:text-3xl">Painel de riscos psicossociais</h1>
-        </div>
-        <select value={campId} onChange={(e) => setCampId(e.target.value)} className="rounded-lg border border-line bg-surface px-3 py-2 text-sm">
+      <CabecalhoPagina grupo="Diagnóstico" titulo="Resultados e matriz de risco" descricao={tenant.nome_fantasia ?? tenant.razao_social} acoes={<select value={campId} onChange={(e) => setCampId(e.target.value)} className="rounded-lg border border-line bg-surface px-3 py-2 text-sm">
           {completas.map((c) => <option key={c.id} value={c.id}>{c.titulo} · {STATUS_CAMPANHA[c.status]}</option>)}
-        </select>
-      </div>
+        </select>} />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Indicador rotulo="Adesão" valor={totalColab ? `${Math.round((100 * totalResp) / totalColab)}%` : "—"} detalhe={`${totalResp} de ${totalColab} trabalhadores`} />

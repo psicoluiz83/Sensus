@@ -24,7 +24,7 @@ export function menuEmpresa(b: string, extra: { denunciasNovas?: number; modulos
   return aplicarPlano([
     { itens: [{ href: b, rotulo: "Jornada NR-1", icone: Compass, exato: true }] },
     {
-      titulo: "Diagnóstico",
+      titulo: "Diagnóstico", cor: "var(--c-diag)",
       itens: [
         { href: `${b}/setores`, rotulo: "Setores e GHEs", icone: Building2 },
         { href: `${b}/campanhas`, rotulo: "Campanhas e coleta", icone: Megaphone },
@@ -33,7 +33,7 @@ export function menuEmpresa(b: string, extra: { denunciasNovas?: number; modulos
       ],
     },
     {
-      titulo: "Gestão do risco",
+      titulo: "Gestão do risco", cor: "var(--c-gestao)",
       itens: [
         { href: `${b}/plano`, rotulo: "Plano de ação", icone: ClipboardList },
         { href: `${b}/participacao`, rotulo: "Participação", icone: UsersRound },
@@ -41,7 +41,7 @@ export function menuEmpresa(b: string, extra: { denunciasNovas?: number; modulos
       ],
     },
     {
-      titulo: "Saúde e prevenção",
+      titulo: "Saúde e prevenção", cor: "var(--c-saude)",
       itens: [
         { href: `${b}/denuncias`, rotulo: "Canal de denúncias", icone: ShieldAlert, selo: extra.denunciasNovas },
         { href: `${b}/escuta`, rotulo: "Canal de escuta", icone: HandHeart },
@@ -51,14 +51,14 @@ export function menuEmpresa(b: string, extra: { denunciasNovas?: number; modulos
       ],
     },
     {
-      titulo: "Resultados para fora",
+      titulo: "Resultados para fora", cor: "var(--c-fora)",
       itens: [
         { href: `${b}/selo`, rotulo: "Selo Sensus", icone: BadgeCheck },
         { href: `${b}/integracoes`, rotulo: "Integração SST e PGR", icone: Plug },
       ],
     },
     {
-      titulo: "Conta",
+      titulo: "Conta", cor: "var(--c-conta)",
       itens: [
         { href: `${b}/assinatura`, rotulo: "Meu plano", icone: CreditCard },
         { href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle },
@@ -71,34 +71,34 @@ export function menuEmpresa(b: string, extra: { denunciasNovas?: number; modulos
 export function menuClinica(b: string, extra: { escutaNovas?: number; denunciasNovas?: number } = {}): SecaoMenu[] {
   return [
     {
-      titulo: "Avaliação técnica",
+      titulo: "Avaliação técnica", cor: "var(--c-diag)",
       itens: [{ href: b, rotulo: "Fila e auditoria", icone: ClipboardCheck, exato: true }],
     },
     {
-      titulo: "Atendimento",
+      titulo: "Atendimento", cor: "var(--c-saude)",
       itens: [
         { href: `${b}/acolhimento`, rotulo: "Canal de escuta", icone: LifeBuoy, selo: extra.escutaNovas },
         { href: `${b}/denuncias`, rotulo: "Denúncias", icone: ShieldAlert, selo: extra.denunciasNovas },
         { href: `${b}/retorno`, rotulo: "Retorno ao trabalho", icone: Stethoscope },
       ],
     },
-    { titulo: "Ajuda", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] },
+    { titulo: "Ajuda", cor: "var(--c-conta)", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] },
   ];
 }
 
 export function menuLider(b: string, modulos?: Modulo[] | null): SecaoMenu[] {
-  if (modulos && !modulos.includes("lider")) return [{ itens: [{ href: b, rotulo: "Minha equipe", icone: Users, exato: true, bloqueado: planoMinimo("lider").nome }] }, { titulo: "Ajuda", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] }];
+  if (modulos && !modulos.includes("lider")) return [{ itens: [{ href: b, rotulo: "Minha equipe", icone: Users, exato: true, bloqueado: planoMinimo("lider").nome }] }, { titulo: "Ajuda", cor: "var(--c-conta)", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] }];
   return [
     { itens: [{ href: b, rotulo: "Minha equipe", icone: Users, exato: true }] },
-    { titulo: "Desenvolvimento", itens: [{ href: `${b}/capacita`, rotulo: "Cursos para líderes", icone: GraduationCap }] },
-    { titulo: "Ajuda", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] },
+    { titulo: "Desenvolvimento", cor: "var(--c-gestao)", itens: [{ href: `${b}/capacita`, rotulo: "Cursos para líderes", icone: GraduationCap }] },
+    { titulo: "Ajuda", cor: "var(--c-conta)", itens: [{ href: `${b}/ajuda`, rotulo: "Central de ajuda", icone: HelpCircle }] },
   ];
 }
 
 export function menuAdmin(): SecaoMenu[] {
   return [
     {
-      titulo: "Administração",
+      titulo: "Administração", cor: "var(--c-diag)",
       itens: [
         { href: "/app/admin", rotulo: "Solicitações de acesso", icone: Inbox, exato: true },
         { href: "/app/admin/empresas", rotulo: "Empresas", icone: Landmark },
@@ -106,7 +106,7 @@ export function menuAdmin(): SecaoMenu[] {
         { href: "/app/admin/usuarios", rotulo: "Usuários", icone: UserCog },
       ],
     },
-    { titulo: "Ajuda", itens: [{ href: "/app/ajuda", rotulo: "Central de ajuda", icone: HelpCircle }] },
+    { titulo: "Ajuda", cor: "var(--c-conta)", itens: [{ href: "/app/ajuda", rotulo: "Central de ajuda", icone: HelpCircle }] },
   ];
 }
 

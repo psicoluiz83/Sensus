@@ -24,23 +24,23 @@ export default function Inicio() {
         <Link href="/entrar" className="rounded-full border border-line px-3 py-2 text-sm">Entrar</Link>
       </Topo>
       <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-        <section className="py-16 sm:py-24">
+        <section className="faixa mt-6 px-6 py-14 sm:px-12 sm:py-20" style={{ ["--cor" as string]: "var(--sensus)" }}>
           <span className="eyebrow">NR-1 · GRO · PGR</span>
-          <h1 className="mt-5 max-w-3xl text-4xl sm:text-6xl">Riscos psicossociais medidos com método, sigilo e assinatura técnica.</h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted">
+          <h1 className="mt-5 max-w-3xl text-4xl sm:text-6xl">Riscos psicossociais medidos com <em className="degrade not-italic">método, sigilo e assinatura técnica.</em></h1>
+          <p className="faixa-sub mt-6 max-w-2xl text-lg">
             O Sensus une software e clínica: a empresa coleta e acompanha, o psicólogo valida e assina, e o trabalhador participa sem se expor.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/demo" className="btn">Abrir a demonstração</Link>
-            <Link href="/r/teste-sensus-2026" className="rounded-full border border-line px-5 py-3 font-bold hover:border-acc">Responder ao questionário de teste</Link>
+            <Link href="/r/teste-sensus-2026" className="rounded-full border px-5 py-3 font-bold" style={{ borderColor: "var(--band-line)" }}>Responder ao questionário de teste</Link>
           </div>
           <p className="mt-4 text-sm">Micro ou pequena empresa? Use o <Link href="/essencial" className="font-bold underline">Sensus Essencial</Link>, grátis até 10 trabalhadores.</p>
-          <p className="mt-3 text-sm text-muted">Versão de testes. A demonstração usa uma empresa fictícia e guarda o que você fizer só neste navegador, com renovação todos os dias às 23:59. O questionário de teste grava respostas anônimas numa campanha de teste no servidor.</p>
+          <p className="faixa-sub mt-3 text-sm">Versão de testes. A demonstração usa uma empresa fictícia e guarda o que você fizer só neste navegador, com renovação todos os dias às 23:59. O questionário de teste grava respostas anônimas numa campanha de teste no servidor.</p>
         </section>
 
-        <section className="grid gap-4 sm:grid-cols-3">
+        <section className="mt-8 grid gap-4 sm:grid-cols-3">
           {perfis.map((p) => (
-            <Link key={p.titulo} href={p.href} className="card block p-6 transition hover:-translate-y-0.5">
+            <Link key={p.titulo} href={p.href} className="card cartao-cor block p-6 transition hover:-translate-y-0.5" style={{ ["--cor" as string]: ["var(--c-diag)", "var(--c-saude)", "var(--c-gestao)"][perfis.indexOf(p)] }}>
               <h2 className="text-lg">{p.titulo}</h2>
               <p className="mt-2 text-muted">{p.texto}</p>
             </Link>
@@ -66,7 +66,7 @@ export default function Inicio() {
           </div>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {MODULOS.filter((m) => m.id !== "ajuda").map((m) => (
-              <li key={m.id} className="card p-4 text-sm"><b className="block">{m.nome}</b><span className="text-muted">{m.descricao}</span></li>
+              <li key={m.id} className="card cartao-cor p-4 text-sm" style={{ ["--cor" as string]: ["var(--c-inicio)", "var(--c-diag)", "var(--c-gestao)", "var(--c-saude)", "var(--c-fora)", "var(--c-conta)"][MODULOS.indexOf(m) % 6] }}><b className="block">{m.nome}</b><span className="text-muted">{m.descricao}</span></li>
             ))}
           </ul>
         </section>

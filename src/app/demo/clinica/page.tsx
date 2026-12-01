@@ -8,6 +8,7 @@ import { EMPRESA_DEMO, FILA_DEMO, PERFIS } from "@/lib/demo/gerador";
 import { AssistenteParecer } from "@/components/modulos/Apoio";
 import { dimPorId } from "@/lib/instrumento";
 import { nivelPorScore, resolverCriterios } from "@/lib/risco";
+import { CabecalhoPagina } from "@/components/Shell";
 
 const crit = resolverCriterios();
 const STATUS: Record<string, string> = { EM_ANALISE_CLINICA: "Aguardando revisão", EM_COLETA: "Em coleta", VALIDADO_E_ASSINADO: "Assinado" };
@@ -38,7 +39,7 @@ export default function PortalClinica() {
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-8 sm:py-8">
       <div>
         <p className="text-sm text-muted">{EMPRESA_DEMO.clinica} · backoffice clínico</p>
-        <h1 className="text-2xl sm:text-3xl">Portal do psicólogo</h1>
+        <CabecalhoPagina grupo="Avaliação técnica" titulo="Portal do psicólogo" />
       </div>
 
       <Cartao titulo="Fila de empresas">

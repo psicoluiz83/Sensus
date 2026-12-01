@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Aviso, Cartao } from "@/components/ui";
 import { msgErro, useAuth } from "@/lib/auth";
 import { ENTRADA, ok, useCarga, type Clinica } from "@/lib/dados";
+import { CabecalhoPagina } from "@/components/Shell";
 
 export default function Clinicas() {
   const { sb } = useAuth();
@@ -22,7 +23,7 @@ export default function Clinicas() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Clínicas parceiras</h1>
+      <CabecalhoPagina grupo="Administração" titulo="Clínicas parceiras" />
       <Cartao titulo="Nova clínica">
         <form onSubmit={criar} className="grid gap-3 sm:grid-cols-3">
           <label className="text-sm sm:col-span-2">Razão social<input required value={f.razao_social} onChange={(e) => setF({ ...f, razao_social: e.target.value })} className={ENTRADA} /></label>

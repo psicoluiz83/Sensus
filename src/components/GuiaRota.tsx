@@ -102,6 +102,13 @@ const GUIAS: Record<string, Guia> = {
   },
 };
 
+const COR_AREA: Record<string, string> = {
+  setores: "var(--c-diag)", campanhas: "var(--c-diag)", resultados: "var(--c-diag)", pulsos: "var(--c-diag)",
+  plano: "var(--c-gestao)", participacao: "var(--c-gestao)", dossie: "var(--c-gestao)",
+  denuncias: "var(--c-saude)", escuta: "var(--c-saude)", retorno: "var(--c-saude)", custos: "var(--c-saude)", capacita: "var(--c-saude)", acolhimento: "var(--c-saude)",
+  selo: "var(--c-fora)", integracoes: "var(--c-fora)", clinica: "var(--c-diag)",
+};
+
 export function GuiaRota() {
   const caminho = usePathname();
   const partes = caminho.split("/").filter(Boolean).slice(1); // remove "app" ou "demo"
@@ -111,7 +118,7 @@ export function GuiaRota() {
   if (!g) return null;
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-8 print:hidden">
-      <Orientacao id={chave} porque={g.porque} passos={g.passos} norma={g.norma} dica={g.dica} />
+      <Orientacao cor={COR_AREA[chave.split("/")[1] ?? chave] ?? (chave.startsWith("clinica") ? "var(--c-saude)" : "var(--c-gestao)")} id={chave} porque={g.porque} passos={g.passos} norma={g.norma} dica={g.dica} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { AssistenteParecer } from "@/components/modulos/Apoio";
+import { CabecalhoPagina } from "@/components/Shell";
 
 import { use, useMemo, useState } from "react";
 import { Aviso, Cartao, ROTULO_ALERTA, SeloNivel } from "@/components/ui";
@@ -114,10 +115,7 @@ export default function Auditoria({ params }: { params: Promise<{ id: string }> 
 
   return (
     <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
-      <div>
-        <p className="text-sm text-muted">{dados.tenant.nome_fantasia ?? dados.tenant.razao_social} · {STATUS_CAMPANHA[dados.camp.status]}</p>
-        <h1 className="text-2xl">Auditoria: {dados.camp.titulo}</h1>
-      </div>
+      <CabecalhoPagina grupo="Avaliação técnica" titulo={`Auditoria: ${dados.camp.titulo}`} descricao={<>{dados.tenant.nome_fantasia ?? dados.tenant.razao_social} · {STATUS_CAMPANHA[dados.camp.status]}</>} />
       {msg && <Aviso>{msg}</Aviso>}
       {travado && <Aviso>Inventário assinado por {dados.inv.nome_assinante}, CRP {dados.inv.crp_assinatura}. A classificação está travada. <button type="button" onClick={baixar} className="underline">Baixar PDF</button></Aviso>}
 

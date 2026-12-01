@@ -5,6 +5,7 @@ import { Aviso, Cartao } from "@/components/ui";
 import { msgErro, useAuth } from "@/lib/auth";
 import { ENTRADA, dataBR, hoje, ok, useCarga } from "@/lib/dados";
 import { useEmpresa } from "../contexto";
+import { CabecalhoPagina } from "@/components/Shell";
 
 const TIPOS: Record<string, string> = {
   CONSULTA_PREVIA: "Consulta prévia aos trabalhadores",
@@ -52,7 +53,7 @@ export default function Participacao() {
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Participação dos trabalhadores</h1>
+      <CabecalhoPagina grupo="Gestão do risco" titulo="Participação dos trabalhadores" />
       <Aviso>A NR-1 pede que os trabalhadores sejam ouvidos e informados. Registre aqui consultas, grupos focais, reuniões da CIPA e a comunicação dos resultados, com a lista de presença ou foto como evidência. Não registre nomes nem falas que identifiquem pessoas.</Aviso>
       <Cartao titulo="Novo registro">
         <form onSubmit={salvar} className="grid gap-3 sm:grid-cols-4">

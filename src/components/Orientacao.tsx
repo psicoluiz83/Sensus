@@ -13,7 +13,9 @@ export function Orientacao({
   passos,
   norma,
   dica,
+  cor = "var(--sensus)",
 }: {
+  cor?: string;
   id: string;
   porque: React.ReactNode;
   passos?: React.ReactNode[];
@@ -41,9 +43,9 @@ export function Orientacao({
   };
 
   return (
-    <section className="rounded-2xl border border-line" style={{ background: "color-mix(in srgb, var(--acc-soft) 55%, var(--surface))" }}>
+    <section className="rounded-2xl border" style={{ ["--cor" as string]: cor, borderColor: "color-mix(in srgb, var(--cor) 35%, var(--line))", background: "linear-gradient(135deg, color-mix(in srgb, var(--cor) 12%, var(--surface)), var(--surface) 70%)" }}>
       <button type="button" onClick={alternar} aria-expanded={aberto} className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left">
-        <span className="flex items-center gap-2 text-sm font-bold text-acc-ink"><BookOpen size={17} aria-hidden /> Guia desta etapa</span>
+        <span className="flex items-center gap-2 text-sm font-bold" style={{ color: "var(--cor)" }}><BookOpen size={17} aria-hidden /> Guia desta etapa</span>
         <ChevronDown size={18} aria-hidden className="text-muted transition-transform" style={{ transform: aberto ? "rotate(180deg)" : undefined }} />
       </button>
       {aberto && (
@@ -61,12 +63,12 @@ export function Orientacao({
               <ol className="mt-1.5 space-y-1.5">
                 {passos.map((p, i) => (
                   <li key={i} className="flex gap-2.5">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold" style={{ background: "var(--acc)", color: "var(--on-acc)" }}>{i + 1}</span>
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold" style={{ background: "var(--cor)", color: "var(--bg)" }}>{i + 1}</span>
                     <span>{p}</span>
                   </li>
                 ))}
               </ol>
-              {dica && <p className="mt-3 flex gap-2 text-xs"><Lightbulb size={15} aria-hidden className="mt-0.5 shrink-0 text-acc-ink" /><span>{dica}</span></p>}
+              {dica && <p className="mt-3 flex gap-2 text-xs"><Lightbulb size={15} aria-hidden className="mt-0.5 shrink-0" style={{ color: "var(--ouro)" }} /><span>{dica}</span></p>}
             </div>
           )}
         </div>

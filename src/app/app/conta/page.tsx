@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Cartao } from "@/components/ui";
 import { ROTULO_PAPEL, msgErro, useAuth } from "@/lib/auth";
+import { CabecalhoPagina } from "@/components/Shell";
 
 interface Fator { id: string; status: string; friendly_name?: string | null }
 
@@ -53,7 +54,7 @@ export default function Conta() {
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Minha conta</h1>
+      <CabecalhoPagina grupo="Conta" titulo="Minha conta" />
       <Cartao titulo="Dados">
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
           <dt className="text-muted">Nome</dt><dd>{perfil.nome}</dd>

@@ -22,6 +22,8 @@ export interface ItemMenu {
 }
 export interface SecaoMenu {
   titulo?: string;
+  /** Variável CSS da cor da área (ex.: "var(--c-diag)"). */
+  cor?: string;
   itens: ItemMenu[];
 }
 
@@ -63,8 +65,12 @@ export function Shell({
   const nav = (
     <nav aria-label="Menu principal" className="flex-1 space-y-5 overflow-y-auto px-3 pb-6">
       {secoes.map((s, i) => (
-        <div key={s.titulo ?? i}>
-          {s.titulo && <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-muted">{s.titulo}</p>}
+        <div key={s.titulo ?? i} style={{ ["--cor" as string]: s.cor ?? "var(--c-inicio)" }}>
+          {s.titulo && (
+            <p className="flex items-center gap-2 px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.14em]" style={{ color: "color-mix(in srgb, var(--cor) 75%, var(--muted))" }}>
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: "var(--cor)" }} />{s.titulo}
+            </p>
+          )}
           <ul className="space-y-0.5">
             {s.itens.map((item) => {
               const on = maisEspecifico?.href === item.href;
@@ -74,15 +80,17 @@ export function Shell({
                   <Link
                     href={item.href}
                     aria-current={on ? "page" : undefined}
-                    className="group flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors"
-                    style={{ background: on ? "var(--acc-soft)" : undefined, color: on ? "var(--acc-ink)" : "var(--muted)", opacity: item.bloqueado && !on ? 0.62 : 1 }}
+                    className="group flex items-center gap-3 rounded-xl px-2.5 py-1.5 text-sm font-medium transition-colors hover:bg-[color-mix(in_srgb,var(--cor)_8%,transparent)]"
+                    style={{ background: on ? "color-mix(in srgb, var(--cor) 16%, transparent)" : undefined, color: on ? "var(--ink)" : "var(--muted)", opacity: item.bloqueado && !on ? 0.62 : 1, boxShadow: on ? "inset 3px 0 0 var(--cor)" : undefined }}
                   >
-                    <Icone size={18} strokeWidth={on ? 2.4 : 2} aria-hidden className="shrink-0" />
-                    <span className="flex-1 truncate group-hover:text-ink" style={{ color: on ? "var(--acc-ink)" : undefined }}>{item.rotulo}</span>
+                    <span className="chip-icone h-7 w-7 shrink-0" style={on ? { background: "var(--cor)", color: "var(--bg)" } : undefined}>
+                      <Icone size={16} strokeWidth={on ? 2.4 : 2} aria-hidden />
+                    </span>
+                    <span className="flex-1 truncate group-hover:text-ink" style={{ fontWeight: on ? 700 : undefined }}>{item.rotulo}</span>
                     {item.bloqueado && <span title={`Disponível no plano ${item.bloqueado}`} className="flex items-center gap-1 text-[10px] font-semibold uppercase text-muted"><Lock size={12} aria-label={`Disponível no plano ${item.bloqueado}`} /></span>}
                     {item.etiqueta && <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase" style={{ background: "var(--acc)", color: "var(--on-acc)" }}>{item.etiqueta}</span>}
                     {item.selo !== undefined && item.selo !== 0 && item.selo !== "" && (
-                      <span className="min-w-5 rounded-full px-1.5 text-center font-mono text-[11px] font-bold" style={{ background: "var(--acc)", color: "var(--on-acc)" }}>{item.selo}</span>
+                      <span className="min-w-5 rounded-full px-1.5 text-center font-mono text-[11px] font-bold" style={{ background: "var(--cor)", color: "var(--bg)" }}>{item.selo}</span>
                     )}
                   </Link>
                 </li>
@@ -113,13 +121,13 @@ export function Shell({
   return (
     <div className="min-h-screen lg:pl-72">
       {/* Menu fixo (telas grandes) */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 border-r border-line bg-surface lg:block print:hidden">{painel}</aside>
+      <aside className="lateral fixed inset-y-0 left-0 z-40 hidden w-72 border-r border-line bg-surface lg:block print:hidden">{painel}</aside>
 
       {/* Gaveta (celular e tablet) */}
       {aberto && (
         <div className="fixed inset-0 z-50 lg:hidden print:hidden" role="dialog" aria-modal="true" aria-label="Menu">
           <button type="button" className="absolute inset-0 bg-black/50" aria-label="Fechar menu" onClick={() => setAberto(false)} />
-          <aside className="absolute inset-y-0 left-0 w-[86%] max-w-80 bg-surface shadow-2xl">{painel}</aside>
+          <aside className="lateral absolute inset-y-0 left-0 w-[86%] max-w-80 bg-surface shadow-2xl">{painel}</aside>
         </div>
       )}
 
@@ -136,16 +144,26 @@ export function Shell({
   );
 }
 
-/** Cabeçalho padrão de página, com trilha e ações. */
+const COR_GRUPO: Record<string, string> = {
+  "Diagnóstico": "var(--c-diag)", "Avaliação técnica": "var(--c-diag)",
+  "Gestão do risco": "var(--c-gestao)", "Desenvolvimento": "var(--c-gestao)",
+  "Saúde e prevenção": "var(--c-saude)", "Atendimento": "var(--c-saude)",
+  "Resultados para fora": "var(--c-fora)",
+  "Conta": "var(--c-conta)", "Ajuda": "var(--c-conta)",
+  "Liderança": "var(--c-gestao)", "Administração": "var(--c-diag)",
+};
+
+/** Cabeçalho padrão de página: faixa marinho com grade e brilho na cor da área, como no site Sagitas. */
 export function CabecalhoPagina({ grupo, titulo, descricao, acoes }: { grupo?: string; titulo: string; descricao?: React.ReactNode; acoes?: React.ReactNode }) {
+  const cor = (grupo && COR_GRUPO[grupo]) || "var(--c-inicio)";
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="faixa flex flex-wrap items-end justify-between gap-4 px-6 py-7 sm:px-8 sm:py-9" style={{ ["--cor" as string]: cor }}>
       <div className="max-w-3xl">
-        {grupo && <p className="text-xs font-bold uppercase tracking-[0.14em] text-acc-ink">{grupo}</p>}
-        <h1 className="mt-1 text-2xl sm:text-3xl">{titulo}</h1>
-        {descricao && <p className="mt-2 text-muted">{descricao}</p>}
+        {grupo && <p className="faixa-eyebrow flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em]"><span className="h-0.5 w-5 rounded" style={{ background: "currentColor" }} />{grupo}</p>}
+        <h1 className="mt-2 text-2xl sm:text-[2rem]">{titulo}</h1>
+        {descricao && <p className="faixa-sub mt-2">{descricao}</p>}
       </div>
-      {acoes && <div className="flex flex-wrap gap-2">{acoes}</div>}
+      {acoes && <div className="flex flex-wrap gap-2 text-ink">{acoes}</div>}
     </div>
   );
 }

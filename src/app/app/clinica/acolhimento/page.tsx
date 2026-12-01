@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Aviso, Cartao } from "@/components/ui";
 import { msgErro, useAuth } from "@/lib/auth";
 import { ENTRADA, dataBR, ok, useCarga, type Tenant } from "@/lib/dados";
+import { CabecalhoPagina } from "@/components/Shell";
 
 interface Pedido { id: string; tenant_id: string; nome_colaborador: string; contato: string; motivo_breve: string | null; status_atendimento: string; psicologo_atribuido_id: string | null; anotacoes_clinicas: string | null; created_at: string }
 const STATUS = ["NOVA", "EM_TRIAGEM", "AGENDADA", "ATENDIDA", "ENCAMINHADA", "ENCERRADA"];
@@ -32,7 +33,7 @@ export default function Acolhimento() {
 
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Canal de escuta</h1>
+      <CabecalhoPagina grupo="Atendimento" titulo="Canal de escuta" />
       <Aviso>Somente psicólogos da clínica veem estes pedidos. Eles não têm ligação com as respostas do questionário. Registre aqui apenas o necessário (Resolução CFP 01/2009); prontuário completo fica no sistema clínico da clínica.</Aviso>
       {msg && <Aviso tom="alerta">{msg}</Aviso>}
       {dados && abertos.length === 0 && <p className="text-sm text-muted">Nenhum pedido em aberto.</p>}

@@ -16,7 +16,15 @@
   --bg:#F5F7FA;--surface:#FFFFFF;--surface2:#EDF2F8;--ink:#0E1A2B;--muted:#4F5D73;--dim:#526078;--line:#DCE3EC;
   --band:#0A1A30;--band2:#0F2440;--on-band:#EAF1FB;--band-muted:#A9B8CC;
   --acc:var(--sensus);--acc-ink:var(--sensus-ink);--acc-soft:var(--sensus-soft);--acc-on:var(--sensus-on);--on-acc:#FFFFFF;
-  --ouro:#C9A24A;
+  --ouro:#C9A24A;--ciano:#0E7FA6;--band-line:rgba(148,180,220,.18);
+  /* Cores por área, as mesmas dos produtos Sagitas: Visus (diagnóstico), Aptus (gestão),
+     Sensus (saúde e prevenção), Plenus (resultados), Elus (conta) e ciano (início). */
+  --c-inicio:#0E7FA6;--c-inicio-soft:#E1F1F7;
+  --c-diag:#2F6FA8;--c-diag-soft:#E1ECF7;
+  --c-gestao:#2E8060;--c-gestao-soft:#E0F0E8;
+  --c-saude:#B0457A;--c-saude-soft:#F6E3EC;
+  --c-fora:#B0822A;--c-fora-soft:#F6EDD9;
+  --c-conta:#7A52A8;--c-conta-soft:#EEE7F7;
   /* Níveis de risco (matriz 5x5) */
   --risco-baixo:#2E8060;--risco-medio:#C29234;--risco-alto:#D2692A;--risco-critico:#B3261E;
   --font-d:'Manrope','Segoe UI',system-ui,sans-serif;--font-b:'Inter','Segoe UI',system-ui,sans-serif;--font-m:'IBM Plex Mono',ui-monospace,Consolas,monospace;
@@ -28,6 +36,13 @@
   --sensus:#D0659A;--sensus-ink:#E79BC0;--sensus-soft:#2C1622;
   --bg:#0B1424;--surface:#111E33;--surface2:#0E192B;--ink:#E6EDF7;--muted:#9DAEC5;--dim:#7F90A8;--line:#22324A;
   --band:#060F1E;--band2:#0B1A30;
+  --ciano:#2BA9D1;
+  --c-inicio:#5CD3F0;--c-inicio-soft:#10283A;
+  --c-diag:#7FB0DD;--c-diag-soft:#13233A;
+  --c-gestao:#6CC79E;--c-gestao-soft:#132A20;
+  --c-saude:#E79BC0;--c-saude-soft:#2C1622;
+  --c-fora:#E8BF6A;--c-fora-soft:#2A2213;
+  --c-conta:#B69BDB;--c-conta-soft:#221933;
   --risco-baixo:#4CC384;--risco-medio:#E8BF6A;--risco-alto:#F0995A;--risco-critico:#FF8A80;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.3);
   color-scheme:dark;
@@ -58,10 +73,37 @@ h1,h2,h3,h4{font-family:var(--font-d);font-weight:800;letter-spacing:-.025em;lin
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px var(--font-b);letter-spacing:.16em;text-transform:uppercase;color:var(--acc-ink)}
 .eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;background:var(--acc);color:var(--on-acc)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;background:linear-gradient(135deg,var(--sensus),color-mix(in srgb,var(--sensus) 70%,#7A52A8));color:var(--on-acc);box-shadow:0 6px 18px color-mix(in srgb,var(--sensus) 28%,transparent)}
 .btn:hover{filter:brightness(1.07)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @media print{html,body{background:#fff!important;color:#000}@page{size:A4;margin:14mm}}
 .inventario table{page-break-inside:auto}.inventario tr{page-break-inside:avoid}
 .btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+
+/* ---------------------------------------------------------------------------
+   Linguagem visual Sagitas: faixa marinho com grade e brilho, degradê com fio
+   dourado e uma cor por área (definida em --cor).
+--------------------------------------------------------------------------- */
+.faixa{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(135deg,var(--band) 0%,var(--band2) 100%);color:var(--on-band);border:1px solid var(--band-line);isolation:isolate}
+.faixa::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(148,180,220,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(148,180,220,.08) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 80% 20%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 80% 90% at 80% 20%,#000 25%,transparent 75%)}
+.faixa::after{content:"";position:absolute;z-index:-1;right:-160px;top:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cor,var(--sensus)) 38%,transparent),transparent 62%)}
+.faixa .faixa-sub{color:var(--band-muted)}
+.faixa .faixa-eyebrow{color:color-mix(in srgb,var(--cor,var(--sensus)) 60%,#fff)}
+:root[data-theme="light"] .faixa{background:linear-gradient(135deg,color-mix(in srgb,var(--cor,var(--sensus)) 13%,#fff) 0%,#F5F7FA 85%);color:var(--ink);border-color:var(--line)}
+:root[data-theme="light"] .faixa::before{background-image:linear-gradient(rgba(14,26,43,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(14,26,43,.05) 1px,transparent 1px)}
+:root[data-theme="light"] .faixa::after{background:radial-gradient(circle,color-mix(in srgb,var(--cor,var(--sensus)) 20%,transparent),transparent 62%)}
+:root[data-theme="light"] .faixa .faixa-sub{color:var(--muted)}
+:root[data-theme="light"] .faixa .faixa-eyebrow{color:color-mix(in srgb,var(--cor,var(--sensus)) 80%,#000)}
+.degrade{background:linear-gradient(90deg,var(--sensus-on,#EBA3C6),#9CC9E8 55%,var(--ouro));-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="light"] .degrade{background:linear-gradient(90deg,var(--sensus-ink),var(--sensus) 60%,#9A7420);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fio-ouro{height:3px;width:56px;border-radius:3px;background:linear-gradient(90deg,var(--cor,var(--sensus)),var(--ouro))}
+.ind{position:relative;overflow:hidden}
+.ind::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--cor,var(--sensus)),color-mix(in srgb,var(--cor,var(--sensus)) 30%,var(--ouro)))}
+.grid>.ind:nth-child(4n+1){--cor:var(--c-inicio)}
+.grid>.ind:nth-child(4n+2){--cor:var(--c-diag)}
+.grid>.ind:nth-child(4n+3){--cor:var(--c-saude)}
+.grid>.ind:nth-child(4n+4){--cor:var(--c-fora)}
+.chip-icone{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:color-mix(in srgb,var(--cor,var(--sensus)) 16%,transparent);color:var(--cor,var(--sensus))}
+.lateral{background:linear-gradient(180deg,color-mix(in srgb,var(--sensus) 9%,var(--surface)) 0,var(--surface) 220px)}
+.cartao-cor{border-top:3px solid var(--cor,var(--sensus))}

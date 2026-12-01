@@ -3,6 +3,7 @@
 import { Cartao } from "@/components/ui";
 import { ROTULO_PAPEL, msgErro, useAuth, type Perfil } from "@/lib/auth";
 import { ok, useCarga, type Clinica, type Tenant } from "@/lib/dados";
+import { CabecalhoPagina } from "@/components/Shell";
 
 export default function Usuarios() {
   const { sb, perfil: eu } = useAuth();
@@ -31,7 +32,7 @@ export default function Usuarios() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Usuários</h1>
+      <CabecalhoPagina grupo="Administração" titulo="Usuários" />
       <Cartao>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">

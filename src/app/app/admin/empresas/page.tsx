@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Aviso, Cartao } from "@/components/ui";
 import { msgErro, useAuth } from "@/lib/auth";
 import { ENTRADA, ok, useCarga, type Clinica, type Tenant } from "@/lib/dados";
+import { CabecalhoPagina } from "@/components/Shell";
 
 const vazio = { razao_social: "", nome_fantasia: "", cnpj: "", cnae: "", grau_risco: "2", clinica_parceira_id: "", plano_id: "" };
 
@@ -51,7 +52,7 @@ export default function Empresas() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Empresas clientes</h1>
+      <CabecalhoPagina grupo="Administração" titulo="Empresas clientes" />
       <Cartao titulo="Nova empresa">
         <form onSubmit={criar} className="grid gap-3 sm:grid-cols-3">
           <label className="text-sm sm:col-span-2">Razão social<input required value={f.razao_social} onChange={(e) => setF({ ...f, razao_social: e.target.value })} className={ENTRADA} /></label>

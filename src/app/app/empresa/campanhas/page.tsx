@@ -8,6 +8,7 @@ import { msgErro, useAuth } from "@/lib/auth";
 import { ENTRADA, STATUS_CAMPANHA, TIPO_CAMPANHA, dataBR, hoje, ok, somarDias, useCarga, type Campanha } from "@/lib/dados";
 import { DIMENSOES } from "@/lib/instrumento";
 import { useEmpresa } from "../contexto";
+import { CabecalhoPagina } from "@/components/Shell";
 
 interface Link_ { id: string; ghe_id: string; token: string | null; ativo: boolean; respostas_usadas: number; max_respostas: number }
 
@@ -34,7 +35,7 @@ export default function Campanhas() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <h1 className="text-2xl">Campanhas</h1>
+      <CabecalhoPagina grupo="Diagnóstico" titulo="Campanhas" />
       <Cartao titulo="Nova campanha">
         <form onSubmit={criar} className="grid gap-3 sm:grid-cols-4">
           <label className="text-sm sm:col-span-2">Título<input required value={f.titulo} onChange={(e) => setF({ ...f, titulo: e.target.value })} className={ENTRADA} /></label>

@@ -31,18 +31,18 @@ export default function HubDemo() {
       </p>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {PERFIS.map((p, i) => (
-          <Link key={p.href} href={p.href} className="card group flex flex-col p-6 transition hover:-translate-y-0.5">
+          <Link key={p.href} href={p.href} className="card cartao-cor group flex flex-col p-6 transition hover:-translate-y-0.5" style={{ ["--cor" as string]: ["var(--c-diag)", "var(--c-saude)", "var(--c-gestao)", "var(--c-fora)"][i] }}>
             <span className="font-mono text-xs text-muted">{i + 1} · {p.passo}</span>
             <h2 className="mt-2 text-xl">{p.titulo}</h2>
             <p className="mt-2 flex-1 text-sm text-muted">{p.texto}</p>
-            <span className="mt-4 text-sm font-bold text-acc-ink">Entrar →</span>
+            <span className="mt-4 text-sm font-bold" style={{ color: "var(--cor)" }}>Entrar →</span>
           </Link>
         ))}
       </div>
       <h2 className="mt-12 text-xl">O que você encontra</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {MODULOS.map(([t, d]) => (
-          <li key={t} className="card p-4 text-sm"><b className="block">{t}</b><span className="text-muted">{d}</span></li>
+          <li key={t} className="card cartao-cor p-4 text-sm" style={{ ["--cor" as string]: ["var(--c-inicio)", "var(--c-diag)", "var(--c-gestao)", "var(--c-saude)", "var(--c-fora)", "var(--c-conta)"][MODULOS.findIndex(([x]) => x === t) % 6] }}><b className="block">{t}</b><span className="text-muted">{d}</span></li>
         ))}
       </ul>
       <div className="card mt-10 p-6">

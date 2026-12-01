@@ -4,6 +4,7 @@ import { RadarDimensoes } from "@/components/RadarDimensoes";
 import { Aviso, Cartao, SeloNivel } from "@/components/ui";
 import { useDemo } from "@/lib/demo/estado";
 import { ACOES_LIDERANCA, dimPorId } from "@/lib/instrumento";
+import { CabecalhoPagina } from "@/components/Shell";
 
 /** Painel da Liderança na demonstração: líder do Atendimento ao cliente. */
 export default function LiderDemo() {
@@ -14,10 +15,7 @@ export default function LiderDemo() {
   const prioridades = equipe.filter((r) => r.tipo === "FATOR_RISCO").sort((a, b) => b.scoreRisco - a.scoreRisco || b.mediaScore - a.mediaScore).slice(0, 3);
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-8 sm:py-8">
-      <div>
-        <h1 className="text-2xl">Minha equipe</h1>
-        <p className="text-sm text-muted">Exemplo: líder do Atendimento ao cliente. O líder vê só o grupo da própria equipe (com 5 respostas ou mais) e o geral da empresa, nunca outras equipes nem respostas individuais.</p>
-      </div>
+      <CabecalhoPagina grupo="Liderança" titulo="Minha equipe" descricao={<>Exemplo: líder do Atendimento ao cliente. O líder vê só o grupo da própria equipe (com 5 respostas ou mais) e o geral da empresa, nunca outras equipes nem respostas individuais.</>} />
       {grupo ? (
         <>
           <Cartao titulo={`${grupo.rotulo} · ${grupo.nRespondentes} respostas`}>

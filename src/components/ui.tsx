@@ -78,7 +78,7 @@ export function Cartao({ titulo, children, className = "", acao }: { titulo?: st
 
 export function Indicador({ rotulo, valor, detalhe }: { rotulo: string; valor: React.ReactNode; detalhe?: string }) {
   return (
-    <div className="card p-4">
+    <div className="card ind p-4">
       <div className="text-xs font-semibold uppercase tracking-wider text-muted">{rotulo}</div>
       <div className="mt-1 font-mono text-3xl font-semibold">{valor}</div>
       {detalhe && <div className="mt-1 text-sm text-muted">{detalhe}</div>}

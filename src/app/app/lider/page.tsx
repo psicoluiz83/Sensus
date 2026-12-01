@@ -6,6 +6,7 @@ import { Aviso, Cartao, SeloNivel } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
 import { ok, paraResultado, useCarga, type AvaliacaoLinha, type Campanha, type Ghe } from "@/lib/dados";
 import { ACOES_LIDERANCA, dimPorId } from "@/lib/instrumento";
+import { CabecalhoPagina } from "@/components/Shell";
 
 /**
  * Painel da Liderança: o líder vê só o resultado agregado que inclui a sua equipe
@@ -33,10 +34,7 @@ export default function PainelLider() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-      <div>
-        <h1 className="text-2xl">Minha equipe</h1>
-        <p className="text-sm text-muted">{minhas.length ? `Equipes: ${minhas.join(", ")}` : "Nenhuma equipe vinculada ao seu perfil."}</p>
-      </div>
+      <CabecalhoPagina grupo="Liderança" titulo="Minha equipe" descricao={<>{minhas.length ? `Equipes: ${minhas.join(", ")}` : "Nenhuma equipe vinculada ao seu perfil."}</>} />
       {!camp && <Aviso>Ainda não há avaliação concluída para a sua equipe.</Aviso>}
       {camp && equipe.length === 0 && <Aviso>A sua equipe teve menos de 5 respostas, então os dados dela estão somados ao resultado geral da empresa, para proteger o anonimato.</Aviso>}
       {grupo && (

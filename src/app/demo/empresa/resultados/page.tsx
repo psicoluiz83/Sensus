@@ -8,6 +8,7 @@ import { Aviso, Cartao, Indicador, ROTULO_ALERTA, SeloNivel } from "@/components
 import { useDemo } from "@/lib/demo/estado";
 import { EMPRESA_DEMO, PERFIS } from "@/lib/demo/gerador";
 import { dimPorId } from "@/lib/instrumento";
+import { CabecalhoPagina } from "@/components/Shell";
 
 export default function ResultadosDemo() {
   const { saida, resultados, estado, respondentesPorGhe, respostasEnviadas } = useDemo();
@@ -30,15 +31,9 @@ export default function ResultadosDemo() {
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-8 sm:py-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-muted">{EMPRESA_DEMO.nome} ({EMPRESA_DEMO.observacao}) · {EMPRESA_DEMO.campanha}</p>
-          <h1 className="text-2xl sm:text-3xl">Painel de riscos psicossociais</h1>
-        </div>
-        <span className="rounded-full px-3 py-1.5 text-sm font-bold" style={{ background: assinado ? "color-mix(in srgb, var(--risco-baixo) 18%, transparent)" : "var(--surface2)", color: assinado ? "var(--risco-baixo)" : "var(--muted)" }}>
+      <CabecalhoPagina grupo="Diagnóstico" titulo="Resultados e matriz de risco" descricao={<>{EMPRESA_DEMO.nome} ({EMPRESA_DEMO.observacao}) · {EMPRESA_DEMO.campanha}</>} acoes={<span className="rounded-full px-3 py-1.5 text-sm font-bold" style={{ background: assinado ? "color-mix(in srgb, var(--risco-baixo) 18%, transparent)" : "var(--surface2)", color: assinado ? "var(--risco-baixo)" : "var(--muted)" }}>
           {assinado ? "Inventário validado e assinado" : "Em análise clínica"}
-        </span>
-      </div>
+        </span>} />
 
       {!assinado && (
         <Aviso>
